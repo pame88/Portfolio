@@ -6,7 +6,6 @@ import Text from "../components/typography/Text.astro";
 import ProjectGrid from "../components/portfolio/ProjectGrid.astro";
 import TideGreeting from "../components/portfolio/TideGreeting.astro";
 import { publishedProjects } from "../utils/projects";
-import { sitePath } from "../utils/routing";
 const featured = (await publishedProjects()).filter(
   ({ data }) => data.featured,
 );
@@ -33,18 +32,4 @@ const featured = (await publishedProjects()).filter(
     </Text>
     <ProjectGrid projects={featured} layout="rows" />
   </Section>
-  <div class="rule">
-    <Section>
-      <Heading as="h2" variant="m">
-        An evolving collection.
-      </Heading>
-      <Text>
-        UX case studies and image-first creative projects share a considered
-        foundation, with space for different kinds of storytelling.
-      </Text>
-      <Text>
-        <a href={sitePath("/about/")}>About this portfolio</a>
-      </Text>
-    </Section>
-  </div>
 </BaseLayout>

@@ -64,6 +64,9 @@
   --color-sky-light: #d7e8ee;
   --color-ocean-dark: #40596c;
   --color-on-tide: #ffffff;
+  --color-map-paper: #e5d2b3;
+  --color-map-land: #f2e3c6;
+  --color-map-ink: #59432e;
   --art-tide-foam: #ffffff;
   --art-tide-pearl: #edf7f9;
   --art-tide-mist: #d7eff3;
@@ -79,6 +82,7 @@
   --art-shell-lavender: #b3a0cf;
   --art-shell-sand: #cbb79f;
   --color-page: var(--color-sand-light);
+  --texture-sand: url("../assets/sand-texture.svg");
   --color-surface: var(--color-sand-light);
   --color-surface-warm: var(--color-grass-light);
   --color-surface-blue: var(--color-sky-light);

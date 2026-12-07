@@ -81,12 +81,16 @@ Set `priority` only for important above-the-fold imagery. Project-card thumbnail
 
 Existing root media folders are source material, not approval to publish. Select assets with the owner first.
 
-The About header uses the owner-approved `src/assets/Random/Profile.jpg`
+The About biography uses the owner-approved `src/assets/Random/Profile.jpg`
 original, eagerly loaded through ResponsiveImage with its source dimensions.
 Its square composition is intentionally framed as a circle using CSS, without
-re-encoding the source. The photo's beach sunset informs a decorative CSS
-gradient; no additional assets from Random are approved by this selection.
+re-encoding the source. No additional assets from Random are approved by this selection.
 Biography and contact copy remain explicitly placeholder content.
+The author-supplied interests Gargoyle Lounge, Photography, Music, and Art
+appear as static landmarks on an original SVG map on Other (`/creative/`).
+The gargoyle sits on a stool; the other symbols are a camera, lyre, and
+artist's palette. These are illustrations, not published personal source media.
+No destination links, lounge details, or additional biography are implied.
 
 ## Videos
 

@@ -113,13 +113,23 @@ function curve(
 export function tideWavePaths(
   seconds: number,
   variation?: TideVariation,
+  compaction = 0,
 ): string[] {
   validateTime(seconds);
+  if (!Number.isFinite(compaction) || compaction < 0 || compaction > 1) {
+    throw new RangeError("Tide compaction must be between zero and one.");
+  }
   seconds += variation?.phase ?? 0;
   return Array.from({ length: 9 }, (_, layer) => {
-    const contour = curve(-200, 1800, 40, (x) =>
-      wavePoint(x, seconds, layer, variation),
-    );
+    const contour = curve(-200, 1800, 40, (x) => {
+      const point = wavePoint(x, seconds, layer, variation);
+      if (layer === 0 || compaction === 0) return point;
+      const leading = wavePoint(x, seconds, 0, variation);
+      return {
+        y: point.y + (leading.y - point.y) * compaction,
+        slope: point.slope + (leading.slope - point.slope) * compaction,
+      };
+    });
     return `M -200 -40 L ${contour} L 1800 -40 Z`;
   });
 }

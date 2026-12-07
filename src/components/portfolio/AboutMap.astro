@@ -1,0 +1,273 @@
+---
+import MapLandmark from "./MapLandmark.astro";
+
+const landmarks = [
+  { kind: "gargoyle", title: "Gargoyle Lounge" },
+  { kind: "photography", title: "Photography" },
+  { kind: "music", title: "Music" },
+  { kind: "art", title: "Art" },
+] as const;
+---
+
+<figure
+  class="about-map color-pair"
+  aria-label="An old map of four personal interests"
+>
+  <div class="map-sheet">
+    <svg
+      class="map-terrain"
+      viewBox="0 0 1200 900"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <pattern
+          id="about-map-grid"
+          width="150"
+          height="150"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="M150 0 H0 V150"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="0.6"
+            opacity=".25"
+          />
+        </pattern>
+        <pattern
+          id="about-map-hatch"
+          width="7"
+          height="7"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="M1 0 V7 M5 2 V7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1"
+          />
+        </pattern>
+        <path
+          id="about-map-west"
+          d="M143 161 L185 134 L252 143 L292 115 L358 137 L409 125 L453 154 L475 192 L449 226 L474 265 L453 313 L472 347 L428 379 L407 421 L350 432 L316 414 L275 439 L231 419 L208 393 L167 391 L127 354 L140 310 L115 281 L133 238 L111 206 Z"
+        />
+        <path
+          id="about-map-east"
+          d="M710 155 L753 129 L791 142 L839 122 L890 147 L939 142 L960 177 L1002 193 L1014 236 L1047 267 L1027 309 L1041 344 L1001 370 L983 404 L938 415 L899 440 L855 426 L817 441 L792 411 L746 406 L734 374 L694 350 L711 307 L681 272 L698 239 L685 197 Z"
+        />
+        <path
+          id="about-map-southwest"
+          d="M167 525 L212 498 L252 514 L300 493 L337 519 L393 510 L409 544 L448 554 L459 596 L441 628 L467 668 L432 695 L417 734 L367 748 L333 737 L294 763 L261 745 L214 754 L194 725 L153 705 L169 667 L139 630 L157 588 L142 557 Z"
+        />
+        <path
+          id="about-map-southeast"
+          d="M737 540 L774 514 L821 525 L853 505 L894 521 L944 515 L967 549 L1000 559 L1028 601 L1009 639 L1021 676 L983 704 L967 740 L918 749 L878 731 L841 751 L798 735 L760 746 L738 711 L707 698 L721 658 L692 626 L708 589 L695 561 Z"
+        />
+      </defs>
+      <path d="M8 15 L1178 8 L1190 883 L16 891 Z" fill="url(#about-map-grid)" />
+      <g fill="url(#about-map-hatch)" stroke="currentColor" stroke-width="2">
+        <use href="#about-map-west" transform="translate(0 12)" />
+        <use href="#about-map-east" transform="translate(0 12)" />
+        <use href="#about-map-southwest" transform="translate(0 12)" />
+        <use href="#about-map-southeast" transform="translate(0 12)" />
+      </g>
+      <g class="map-land" stroke="currentColor" stroke-width="2">
+        <use href="#about-map-west" />
+        <use href="#about-map-east" />
+        <use href="#about-map-southwest" />
+        <use href="#about-map-southeast" />
+      </g>
+      <g
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M464 320 Q601 263 702 316 M738 409 Q571 414 497 491 Q432 556 452 588 M475 668 Q581 723 714 658"
+          stroke-width="2"
+          stroke-dasharray="7 10"
+          opacity=".6"
+        />
+        <path
+          d="M49 470 Q80 455 106 470 M58 481 Q78 471 98 481 M1074 455 Q1103 440 1141 455 M1086 467 Q1108 457 1131 467 M548 793 Q583 781 613 793 M555 806 Q584 794 606 806"
+          opacity=".5"
+        />
+        <path
+          d="M513 170 L543 121 L566 154 L586 133 L620 177 M529 158 L543 134 L553 151 L562 146 M568 165 L587 146 L601 166 M511 183 Q567 194 621 183"
+          stroke-width="2"
+        />
+        <path
+          d="M75 124 Q60 112 76 104 Q78 88 93 95 Q109 83 118 98 Q141 98 134 112 Q110 120 75 124 M1047 125 Q1036 114 1049 107 Q1053 91 1069 102 Q1086 92 1094 104 Q1113 101 1114 115 Q1085 123 1047 125"
+          stroke-width="1.5"
+        />
+        <path
+          d="M536 591 Q567 608 610 590 L598 611 L552 613 Z M577 592 V521 M575 526 L543 575 L575 576 Z M581 534 L607 578 L581 578 Z M551 622 Q573 616 595 622 M543 631 Q577 624 611 631"
+          stroke-width="2"
+        />
+      </g>
+    </svg>
+    <div class="map-cartouche">
+      <p class="type-label">A personal atlas</p>
+      <h1 class="map-name">A few places to find me</h1>
+    </div>
+    <div class="map-landmarks">
+      {landmarks.map((landmark) => (
+        <MapLandmark {...landmark} />
+      ))}
+    </div>
+    <div class="map-bottom">
+      <p class="map-note">
+        Lounge &middot; Photography &middot; Music &middot; Art
+      </p>
+      <svg
+        class="map-compass"
+        viewBox="0 0 180 180"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <g fill="none" stroke="currentColor" stroke-width="1">
+          <circle cx="90" cy="90" r="54" />
+          <circle cx="90" cy="90" r="49" />
+          {Array.from({ length: 32 }, (_, i) => (
+            <path d="M90 37 V44" transform={`rotate(${i * 11.25} 90 90)`} />
+          ))}
+          <path d="M51 51 L90 76 L129 51 L104 90 L129 129 L90 104 L51 129 L76 90 Z" />
+        </g>
+        <g stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path
+            class="compass-light"
+            d="M90 18 L103 77 L162 90 L103 103 L90 162 L77 103 L18 90 L77 77 Z"
+          />
+          <path
+            fill="currentColor"
+            d="M90 18 V90 L77 77 Z M162 90 H90 L103 77 Z M90 162 V90 L103 103 Z M18 90 H90 L77 103 Z"
+          />
+          <circle class="compass-light" cx="90" cy="90" r="10" />
+          <circle fill="currentColor" cx="90" cy="90" r="3" />
+        </g>
+        <g fill="currentColor" text-anchor="middle">
+          <text x="90" y="13">
+            N
+          </text>
+          <text x="172" y="95">
+            E
+          </text>
+          <text x="90" y="177">
+            S
+          </text>
+          <text x="8" y="95">
+            W
+          </text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <figcaption>Four landmarks, one map.</figcaption>
+</figure>
+
+<style>
+  .about-map {
+    --pair-surface: var(--color-map-paper);
+    --pair-ink: var(--color-map-ink);
+    padding: var(--space-4);
+    background-image:
+      var(--texture-sand),
+      radial-gradient(ellipse at center, var(--color-map-land), transparent 75%);
+    clip-path: polygon(
+      0 1%,
+      8% 0,
+      14% 1%,
+      24% 0,
+      38% 1%,
+      51% 0,
+      67% 1%,
+      79% 0,
+      92% 1%,
+      100% 0,
+      99% 20%,
+      100% 38%,
+      99% 58%,
+      100% 77%,
+      99% 100%,
+      85% 99%,
+      69% 100%,
+      54% 99%,
+      37% 100%,
+      22% 99%,
+      8% 100%,
+      0 99%,
+      1% 80%,
+      0 64%,
+      1% 42%,
+      0 24%
+    );
+  }
+  .map-sheet {
+    position: relative;
+    display: grid;
+    gap: var(--space-8);
+    padding: var(--space-8) var(--space-4) var(--space-4);
+    border: var(--border-rule);
+    outline: var(--border-rule);
+    outline-offset: var(--space-1);
+  }
+  .map-terrain {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .map-land {
+    fill: var(--color-map-land);
+  }
+  .map-cartouche,
+  .map-landmarks,
+  .map-bottom {
+    position: relative;
+  }
+  .map-cartouche {
+    text-align: center;
+  }
+  .map-name {
+    font-family: var(--font-display);
+    font-size: var(--type-heading-m);
+    font-style: italic;
+  }
+  .map-landmarks {
+    --map-channel: clamp(var(--space-4), 6vw, var(--space-24));
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns-double), minmax(0, 1fr));
+    gap: var(--space-24) var(--map-channel);
+    padding: var(--space-4) 0 var(--space-8);
+  }
+  .map-bottom {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+  .map-note {
+    font-family: var(--font-display);
+    font-size: var(--type-body-s);
+    font-style: italic;
+    max-width: 50%;
+  }
+  .map-compass {
+    width: clamp(var(--space-24), 12vw, calc(var(--space-24) * 2));
+    height: auto;
+    font-family: var(--font-display);
+    font-size: var(--type-body-s);
+  }
+  .compass-light {
+    fill: var(--color-map-paper);
+  }
+  figcaption {
+    margin-block-start: var(--space-3);
+    font-size: var(--type-caption);
+    text-align: center;
+  }
+</style>

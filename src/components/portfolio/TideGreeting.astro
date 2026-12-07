@@ -171,7 +171,6 @@ const shells = ["scallop", "whelk", "spiral", "clam", "cockle"] as const;
     align-items: center;
     text-align: center;
     color: var(--color-sand-dark);
-    font-family: var(--font-tide-writing);
     line-height: var(--leading-body);
     letter-spacing: var(--tracking-body);
   }
@@ -330,6 +329,8 @@ const shells = ["scallop", "whelk", "spiral", "clam", "cockle"] as const;
     private paused = false;
     private active = false;
     private arriving = false;
+    private arrivalWave?: Animation;
+    private compaction = 0;
     private variation?: TideVariation;
     private current = 0;
     private next = 0;
@@ -446,6 +447,7 @@ const shells = ["scallop", "whelk", "spiral", "clam", "cockle"] as const;
       );
       this.active = false;
       this.arriving = false;
+      this.arrivalWave = undefined;
     };
 
     private syncHeader() {
@@ -502,7 +504,19 @@ const shells = ["scallop", "whelk", "spiral", "clam", "cockle"] as const;
 
     private undulate = (time: number) => {
       if (!this.active || !this.elements) return;
-      const paths = tideWavePaths(time / 1000, this.variation);
+      if (this.arriving) {
+        const elapsed = this.arrivalWave?.currentTime;
+        const arrivalDuration = this.duration * 0.2 + this.turnDuration;
+        const progress = Math.min(
+          1,
+          Math.max(
+            0,
+            (typeof elapsed === "number" ? elapsed : 0) / arrivalDuration,
+          ),
+        );
+        this.compaction = 0.55 * progress ** 2 * (3 - 2 * progress);
+      }
+      const paths = tideWavePaths(time / 1000, this.variation, this.compaction);
       this.elements.bands.forEach((band, index) => {
         band.setAttribute("d", paths[index]);
       });
@@ -556,6 +570,7 @@ const shells = ["scallop", "whelk", "spiral", "clam", "cockle"] as const;
       this.elements.header.setAttribute("data-tide-active", "");
       this.active = true;
       this.arriving = true;
+      this.compaction = 0;
       this.undulate(performance.now());
       this.next = (this.current + 1) % greetings.length;
       const arrival = [
@@ -567,9 +582,11 @@ const shells = ["scallop", "whelk", "spiral", "clam", "cockle"] as const;
         fill: "both",
       };
       const wave = water.animate(arrival, arrivalTiming);
+      this.arrivalWave = wave;
       const foamArrival = spindrift.animate(arrival, arrivalTiming);
       wave.onfinish = () => {
         this.arriving = false;
+        this.compaction = 0.55;
         this.showGreeting(this.next);
         this.scatterShells(true);
         const retreats = layers.map((layer, index) =>
@@ -583,7 +600,7 @@ const shells = ["scallop", "whelk", "spiral", "clam", "cockle"] as const;
             ],
             {
               duration:
-                this.duration * (0.8 - (0.38 * index) / (layers.length - 1)),
+                this.duration * (0.8 - (0.46 * index) / (layers.length - 1)),
               easing: this.retreatEasing,
               fill: "both",
             },

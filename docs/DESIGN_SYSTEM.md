@@ -11,9 +11,9 @@ retains its original colors and files; reference photographs are not published.
 ## Typography
 
 - Georgia, with Times New Roman and generic serif fallbacks, gives page titles,
-  chapter headings, and project titles a soft editorial character.
+  chapter headings, project titles, and all header links a soft editorial character.
 - Segoe UI, Helvetica Neue, Arial, and generic sans-serif fallbacks support
-  navigation, subheadings, subtitles, body copy, labels, and captions.
+  subheadings, subtitles, body copy, labels, and captions.
 - Headings use regular serif weight; sans-serif subheadings use medium weight.
   Fluid sizes and balanced wrapping preserve hierarchy on smaller screens.
 - No font service, new dependency, text texture, shadow, or animated greeting
@@ -34,8 +34,9 @@ retains its original colors and files; reference photographs are not published.
 | `--color-sky-light`      | `#d7e8ee` | Pastel sky blue; chapter wave lines                    |
 | `--color-ocean-dark`     | `#40596c` | Darker grayish-blue; body text, links, and site header |
 
-Semantic color roles alias these eight primitives rather than defining
-additional shades, with one owner-requested exception: `--color-on-tide` is white
+Shared semantic color roles alias these eight primitives rather than defining
+additional shades. Other has an owner-requested, page-scoped parchment/sepia
+exception detailed below. Another owner-requested exception, `--color-on-tide`, is white
 header ink used only while opaque dark wave water covers the link. Normal header
 ink returns as that water clears. No other white/black ink, opacity-derived UI
 colors, or shadow colors are added. The pastel surfaces carry the reference colors.
@@ -61,6 +62,7 @@ links, captions, and controls. The page stays off-white. The footer uses
 the complete dune-green pair: pale grass with dark-green text and links.
 The homepage greeting is the sole additional text treatment: existing dark-sand
 ink on the off-white canvas, also meeting 4.5:1 contrast.
+Other instead uses its documented parchment/sepia pair across the document.
 All surfaces retain at least 4.5:1 text contrast.
 
 Shared `.color-pair` styling with `--sand`, `--sky`, `--grass`, or `--sunset`
@@ -87,17 +89,42 @@ painted fonts or import the decorative greeting.
 
 ## Layout and components
 
-- The About introduction pairs a circular portrait with the existing title and
-  subtitle, stacking on mobile and sitting side by side from 48rem. The
-  `--size-about-portrait` token controls its fluid diameter. Its full-width,
-  static gradient expands the approved photo's sky, sunset, and ocean into soft
-  blue/pink/blue transitions, fading into the page canvas. This intentional
-  decorative mixed-surface exception uses existing light palette tokens and
-  ocean ink for readable text, with no image blur cost, animation, or duplicated
-  portrait in the background. On About only, the site header continues the
-  gradient's sky-blue top without a seam; its navigation and ink stay unchanged.
-  The responsive grid rule lives alongside the shared tablet rules so the
-  custom-media definition is available during CSS processing.
+- Shared page canvases use `--texture-sand`, a small original, seamless SVG
+  grain tile inspired by the supplied texture reference, not a copy of that image.
+  Sparse, irregular flecks use the existing dark-sand color at varying strengths,
+  leaving clear gaps that preserve the existing base color. Larger grains and
+  direct compositing make the beige flecks visible rather than faint gray noise.
+  The same tile appears on those page-specific backgrounds; photos, project
+  artwork, controls, and the footer keep their existing surfaces. This static
+  decorative opacity/blending exception caps fleck opacity at 12% to retain
+  at least 4.5:1 text contrast even on its darkest pixels. About's sunset and
+  sky backgrounds retain softer `soft-light` blending for contrast.
+  The SVG's sand ink mirrors `--color-sand-dark`; it adds no colors, script, animation,
+  layout layer, or external dependency. Asset URLs are resolved by the CSS
+  build for root and repository-subpath hosting.
+- Other opens with an original antique-style map: four ink-drawn islands,
+  hatched coastlines, a compass rose, mountains, clouds, and a sailing boat.
+  A scoped `color-pair` intentionally uses `--color-map-paper` parchment and
+  `--color-map-ink` sepia, with `--color-map-land` for decorative land only.
+  Both surfaces retain at least 4.5:1 text contrast. At the author's request,
+  the whole Other page, including its header and footer, uses this pair and
+  the existing Georgia stack, rather than the coastal colors and sans-serif
+  body used elsewhere. The map cartouche supplies the page's h1; there is
+  no separate visible Other title. These exceptions are scoped to Other.
+  An irregular clipped edge and static
+  radial gradient suggest aged paper without raster media or SVG filters.
+  Terrain stretches to the responsive sheet as decorative artwork; individual
+  icons retain their proportions and labels remain real HTML in a two-column
+  grid. Labels wrap and the sheet grows with text rather than clipping content.
+  SVG coordinates, hatching, and proportional placement are artwork geometry,
+  not additions to the spacing scale. The map is static and needs no JavaScript.
+  The existing creative project collection follows the map.
+- About restores its circular approved portrait and placeholder biography,
+  stacking on mobile and sitting side by side from 48rem.
+  `--size-about-portrait` controls its diameter. Its introduction uses the
+  existing sky-blue/sunset-pink/sky-blue gradient fading into the page canvas,
+  with a sky-blue header background; contact content and the dune-green footer
+  retain the shared coastal treatment.
 - Keep the existing 4-128px spacing scale and fluid page gutters. All nonzero
   spacing, colors, font sizes, radii, shadows, and timing use shared tokens.
   Zero, intrinsic sizing, and structural percentages are CSS mechanics.
@@ -116,6 +143,8 @@ painted fonts or import the decorative greeting.
   48px gap; below that breakpoint, details follow the image. Rows have 64px
   separation. Skills reuse the project-metadata pill styles; thumbnails
   remain complete and uncropped. Other listings retain their grid layout.
+  Home ends its main content after Selected work, without a closing promotional
+  section or divider; the shared site footer remains.
 - Home uses TideGreeting to cycle the three author-approved phrases every
   five seconds while the introduction is visible.
   An original nine-band blue-to-white SVG tide descends over the header and introduction,
@@ -129,9 +158,9 @@ painted fonts or import the decorative greeting.
   and reserve space for shell artwork, with no eyebrow or visible animation controls.
   This intentionally increases the introduction's height without moving work
   during text changes. There is no replay button or divider.
-- The rotating greeting intentionally departs from Georgia and ocean ink to evoke
-  handwriting carved into sand. `--font-tide-writing` uses locally available
-  handwriting faces and cursive fallback; no retained source font is published.
+- The rotating greeting uses the shared Georgia heading font, matching Selected
+  work. It intentionally departs from ocean ink to evoke lettering carved into
+  sand; no retained source font is published.
   A static SVG filter models finger-drawn grooves rather than flat printed ink:
   displacement roughens letter edges by at most 1.2px per axis, morphology builds
   a narrow raised sand bank, grain lighting textures the recessed strokes, and a
@@ -143,7 +172,7 @@ painted fonts or import the decorative greeting.
   grain, and bank widths are decorative lettering geometry, not layout spacing. The text
   remains semantic, selectable HTML with its existing reduced-motion and no-JS
   behavior; there is no animated texture. Its body-scale line height leaves room
-  for handwritten ascenders and descenders. Other headings and the page canvas
+  for ascenders and descenders. Other headings and the page canvas
   remain unchanged.
 - `--interval-tide` is 5000ms between cycle starts; `--duration-tide` is 3400ms
   for arrival and retreat; `--duration-tide-turn` extends arrival by 400ms;
@@ -195,8 +224,15 @@ painted fonts or import the decorative greeting.
   of the travel, making the final approach visibly slower without extending
   arrival or altering retreat. There is no
   delayed retreat: only the instantaneous zero-velocity point needed to reverse
-  direction. Retreat spans 1428ms for the deepest band to 2720ms for
-  the shallowest, increasing depth separation. `--ease-tide-retreat` gives
+  direction. Throughout arrival, a smooth compaction gradually pulls the
+  darker contours 55% closer to the unchanged white leading edge, easing in
+  and out over the full approach rather than bunching up at the end. Blending
+  both positions and tangents preserves smooth curves and keeps every band
+  behind the shoreline. This compact geometry persists through withdrawal.
+  Retreat spans 1156ms for the deepest band to 2720ms for
+  the shallowest: darker bands recede faster to compensate for their closer
+  approach, while the white edge retains its existing timing and easing.
+  `--ease-tide-retreat` gives
   withdrawal and foam fading a gradual acceleration and deceleration instead
   of the quicker UI easing. Arrival is faster and withdrawal longer while
   the complete 3800ms cycle and five-second start cadence remain unchanged.

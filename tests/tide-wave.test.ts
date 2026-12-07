@@ -156,6 +156,31 @@ test("the expanded tide has broad spacing across its full range of layers", () =
   }
 });
 
+test("late-wash compaction pulls deeper bands toward the unchanged white edge", () => {
+  for (const seconds of [0, 0.75, 5, 100]) {
+    const expandedPaths = tideWavePaths(seconds);
+    const compactedPaths = tideWavePaths(seconds, undefined, 0.55);
+    assert.equal(compactedPaths[0], expandedPaths[0]);
+    const expanded = expandedPaths.map(anchors);
+    const compacted = compactedPaths.map(anchors);
+    for (let layer = 1; layer < compacted.length; layer++) {
+      compacted[layer].forEach((height, point) => {
+        const originalGap = expanded[0][point] - expanded[layer][point];
+        const compactedGap = compacted[0][point] - height;
+        assert.ok(Math.abs(compactedGap - originalGap * 0.45) < 0.02);
+        assert.ok(height > expanded[layer][point]);
+        assert.ok(height < compacted[0][point] && height < 900);
+      });
+    }
+  }
+});
+
+test("invalid wave compaction fails explicitly", () => {
+  for (const compaction of [-0.1, 1.1, NaN, Infinity]) {
+    assert.throws(() => tideWavePaths(0, undefined, compaction), RangeError);
+  }
+});
+
 test("foam breaks into irregular tapered patches along the same advancing edge", () => {
   const thicknesses: number[] = [];
   for (const variation of [

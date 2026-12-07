@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="17" stitchTiles="stitch" />
+    <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0" />
+    <feComponentTransfer result="flecks">
+      <feFuncA type="table" tableValues="0 0 0 .06 .12" />
+    </feComponentTransfer>
+    <feFlood flood-color="#74634b" result="sand" />
+    <feComposite in="sand" in2="flecks" operator="in" />
+  </filter>
+  <rect width="512" height="512" filter="url(#grain)" />
+</svg>

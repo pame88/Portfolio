@@ -1,0 +1,114 @@
+---
+interface Props {
+  kind: "gargoyle" | "photography" | "music" | "art";
+  title: string;
+}
+const { kind, title } = Astro.props;
+---
+
+<div class:list={["map-landmark", `map-landmark--${kind}`]}>
+  <svg viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+    <g
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      {kind === "gargoyle" && (
+        <>
+          <path d="M54 111 Q80 104 106 111 L107 119 Q80 126 53 119 Z M59 123 L54 151 M100 123 L106 151 M57 140 H103" />
+          <path d="M66 108 Q49 99 58 80 L65 64 L94 64 Q111 88 101 105 L91 111 M67 83 L66 103 L80 109 M93 83 L92 102 L82 111 M75 110 L68 114 M87 110 L95 114" />
+          <path d="M63 74 Q43 43 20 39 L29 60 L24 78 L43 76 L55 93 M99 73 Q121 43 141 40 L132 60 L138 78 L119 76 L105 94 M27 48 L58 80 M133 48 L104 80 M31 61 L47 67 M130 61 L114 68" />
+          <path d="M65 43 L56 22 L74 31 Q82 25 90 32 L108 23 L99 45 L102 58 L92 72 L72 71 L61 59 Z M67 47 L77 50 M96 47 L86 50 M73 51 L73 54 M91 51 L91 54 M80 51 L77 61 L86 61 M72 65 Q81 69 91 64 M76 66 L77 71 M88 66 L87 71" />
+          <path d="M101 101 Q124 102 118 88 Q112 80 114 75 M60 86 L63 96 M98 86 L96 96 M33 72 L44 72 M125 72 L117 73" />
+        </>
+      )}
+      {kind === "photography" && (
+        <>
+          <path d="M25 55 L53 55 L60 41 L101 41 L109 55 L137 55 L137 119 Q82 126 25 119 Z M25 66 H137 M32 119 L32 126 L131 126 L137 119 M60 41 L64 35 H99 L101 41" />
+          <circle cx="83" cy="90" r="29" />
+          <circle cx="83" cy="90" r="22" />
+          <path d="M70 75 Q84 67 98 81 M67 96 Q70 108 84 111 M37 49 H48 V55 M35 75 H47 V84 H35 Z M120 75 H126 M31 113 L48 113 M115 113 H131" />
+          <path d="M38 38 L44 29 M116 36 L122 27 M80 23 V14 M140 91 L149 88 M17 91 L9 88" />
+        </>
+      )}
+      {kind === "music" && (
+        <>
+          <path d="M45 34 Q28 42 43 58 L52 64 L56 96 Q59 121 80 128 Q104 120 108 96 L112 64 L122 58 Q137 42 119 34 Q113 29 109 37 Q107 45 116 46 Q112 56 102 57 H61 Q50 54 48 46 Q58 43 54 36 Q51 31 45 34 Z M61 57 L65 100 Q68 115 80 119 Q94 114 99 100 L102 57 M61 66 H102 M68 66 L72 105 M77 66 L78 112 M86 66 L86 112 M95 66 L91 105 M72 129 H89 L94 138 H66 Z" />
+          <path d="M25 81 V56 L36 52 V76 M25 61 L36 57 M130 93 V68 L143 64 V87 M130 73 L143 69" />
+          <ellipse
+            cx="21"
+            cy="82"
+            rx="5"
+            ry="3"
+            transform="rotate(-20 21 82)"
+          />
+          <ellipse
+            cx="32"
+            cy="77"
+            rx="5"
+            ry="3"
+            transform="rotate(-20 32 77)"
+          />
+          <ellipse
+            cx="126"
+            cy="94"
+            rx="5"
+            ry="3"
+            transform="rotate(-20 126 94)"
+          />
+          <ellipse
+            cx="139"
+            cy="88"
+            rx="5"
+            ry="3"
+            transform="rotate(-20 139 88)"
+          />
+        </>
+      )}
+      {kind === "art" && (
+        <>
+          <path d="M102 49 Q64 28 37 56 Q11 85 34 113 Q51 135 85 120 Q104 112 96 101 Q86 89 103 82 Q124 73 102 49 Z" />
+          <ellipse
+            cx="76"
+            cy="102"
+            rx="9"
+            ry="7"
+            transform="rotate(-25 76 102)"
+          />
+          <circle cx="48" cy="64" r="6" />
+          <circle cx="36" cy="85" r="6" />
+          <circle cx="46" cy="106" r="6" />
+          <circle cx="72" cy="55" r="6" />
+          <circle cx="94" cy="65" r="5" />
+          <path d="M88 112 L123 47 L132 52 L99 118 Z M123 47 Q119 30 138 19 Q133 32 137 37 Q141 46 132 52 M122 50 L130 55 M110 98 L118 103 M106 101 L114 106 M101 114 L137 127 M106 104 L143 118 L139 130 L99 118 M136 118 L132 126" />
+          <path d="M51 123 Q30 121 25 104 M26 67 Q31 54 44 49 M142 61 L149 56 M145 76 H153" />
+        </>
+      )}
+    </g>
+  </svg>
+  <h2>{title}</h2>
+</div>
+
+<style>
+  .map-landmark {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: var(--space-2);
+    min-width: 0;
+    text-align: center;
+  }
+  .map-landmark svg {
+    width: clamp(var(--space-24), 13vw, calc(var(--space-24) * 2));
+    max-width: 100%;
+    height: auto;
+  }
+  .map-landmark h2 {
+    font-family: var(--font-display);
+    font-size: clamp(var(--type-body-m), 2.5vw, var(--type-heading-m));
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-heading);
+  }
+</style>

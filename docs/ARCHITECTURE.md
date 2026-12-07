@@ -4,6 +4,11 @@
 
 A personal UX/product design and creative portfolio, hosted as a static GitHub Pages site. The direction is calm, simple, and image-forward, inspired by Cape Cod dunes and beach: four matched light-background/dark-ink pairs (beige, grass green, blue, and pink with blueish purple), Georgia serif titles, and clean system sans-serif body text. The page stays warm off-white, the header has no background fill, and the footer stays dune green. System fonts require no font downloads or external services. Keep the work central; decorative paint and animated lettering are not part of the current composition.
 
+The shared canvas adds an original static SVG sand grain tile with visible,
+varied beige flecks using existing dark-sand ink, without changing base colors
+or publishing the reference image. About's sunset uses softer blending for
+contrast, and Other's parchment retains its existing palette.
+
 The homepage's TideGreeting is an intentional motion exception: an original
 nine-band SVG wave covers and reveals approved HTML greetings on a five-second cadence,
 leaving scattered bold line-drawn shells behind. The greeting is centered within
@@ -13,6 +18,9 @@ rotations under each wash. Arrival slows into a continuously advancing turnaroun
 instead of holding at full coverage, then immediately reverses into withdrawal;
 the complete 3800ms wash retains its five-second start-to-start cadence.
 A faster 1080ms arrival leaves 2720ms for the longest, gently eased retreat.
+Throughout arrival, darker contours gradually compact 55% toward the
+unchanged white edge. Their faster retreat compensates for that closer reach;
+white-edge timing and the complete wash duration stay unchanged.
 Every wash moves straight down and back up. Randomized broad curvature ranges
 from rounded to pronounced deep curves, with smaller traveling ripples during arrival;
 water and foam share each wash's geometry parameters.
@@ -49,7 +57,7 @@ whenever the cycle completes or is interrupted.
 
 Priority order: visual quality, design consistency, composable components, creative layout flexibility, media presentation, responsiveness, performance/accessibility, maintainability. When uncertain: consistency > reuse > simplicity > convenience.
 
-Home introduces the portfolio and selected work, including direct links to UX/product projects; the separate Work listing page is removed. Other lists creative practices, retaining the existing `/creative/` route and internal `creative` category for URL and content compatibility. About provides background and contact once supplied. Primary navigation contains Other and About; the Eamonn Burke brand links home, and document titles use the same author-supplied name. No pages use back buttons. Project pages support both detailed narratives and image-first galleries. Further identity details, contact information, assets, and achievements require author input.
+Home introduces the portfolio and selected work, including direct links to UX/product projects; the separate Work listing page is removed. Other opens with an original static SVG map of the author-supplied Gargoyle Lounge, Photography, Music, and Art interests, followed by its creative project collection. It retains the existing `/creative/` route and internal `creative` category for URL and content compatibility. Its full-page parchment, sepia, and Georgia treatment intentionally departs from the coastal UI, without inventing destinations. About uses the approved circular portrait and placeholder biography against the restored sky-blue/sunset-pink gradient, followed by placeholder contact content. Primary navigation contains Other and About; the Eamonn Burke brand links home, and document titles use the same author-supplied name. No pages use back buttons. Project pages support both detailed narratives and image-first galleries. Further identity details, contact information, assets, and achievements require author input.
 
 ## Foundation decisions
 

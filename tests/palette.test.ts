@@ -40,7 +40,10 @@ test("base interface color roles resolve to exactly eight shared colors", () => 
   );
   const colors = new Set(
     names
-      .filter((name) => name !== "on-tide")
+      .filter(
+        (name) =>
+          !["on-tide", "map-paper", "map-land", "map-ink"].includes(name),
+      )
       .map((name) => resolveColor(name).toLowerCase()),
   );
   assert.equal(colors.size, 8);
@@ -55,6 +58,13 @@ test("white tide header ink remains legible on both supported dark water bands",
     const ratio =
       (luminance("on-tide") + 0.05) / (hexLuminance(match[1]) + 0.05);
     assert.ok(ratio >= 4.5, `Tide header on ${band}: ${ratio.toFixed(2)}:1`);
+  }
+});
+
+test("Other map ink and focus are readable on parchment and land", () => {
+  for (const surface of ["map-paper", "map-land"]) {
+    const ratio = (luminance(surface) + 0.05) / (luminance("map-ink") + 0.05);
+    assert.ok(ratio >= 4.5, `Map ink on ${surface}: ${ratio.toFixed(2)}:1`);
   }
 });
 
@@ -97,5 +107,47 @@ test("each matching dark ink is readable on its light paired background", () => 
   ]) {
     const ratio = (luminance(surface) + 0.05) / (luminance(ink) + 0.05);
     assert.ok(ratio >= 4.5, `${ink} on ${surface}: ${ratio.toFixed(2)}:1`);
+  }
+});
+
+test("sand grain preserves text contrast even at its darkest possible pixels", () => {
+  const texture = readFileSync(
+    new URL("../src/assets/sand-texture.svg", import.meta.url),
+    "utf8",
+  );
+  const alpha = texture.match(/<feFuncA[^>]*tableValues="([^"]+)"/);
+  assert.ok(alpha);
+  const opacity = Math.max(...alpha[1].split(/\s+/).map(Number));
+  const grain = texture.match(/<feFlood[^>]*flood-color="(#[\da-f]{6})"/i);
+  assert.ok(grain);
+  for (const [surface, ink] of [
+    ["sand-light", "ocean-dark"],
+    ["sand-light", "sand-dark"],
+    ["sky-light", "ocean-dark"],
+    ["sunset-pink", "ocean-dark"],
+    ["map-paper", "map-ink"],
+    ["map-land", "map-ink"],
+  ]) {
+    const color = resolveColor(surface);
+    const darkest = [1, 3, 5]
+      .map((offset) => {
+        const base = parseInt(color.slice(offset, offset + 2), 16) / 255;
+        const fleck = parseInt(grain[1].slice(offset, offset + 2), 16) / 255;
+        const blended =
+          surface === "sky-light" || surface === "sunset-pink"
+            ? base * (1 - opacity) +
+              (base - (1 - 2 * fleck) * base * (1 - base)) * opacity
+            : base * (1 - opacity) + fleck * opacity;
+        return Math.round(blended * 255)
+          .toString(16)
+          .padStart(2, "0");
+      })
+      .join("");
+    const ratio =
+      (hexLuminance(`#${darkest}`) + 0.05) / (luminance(ink) + 0.05);
+    assert.ok(
+      ratio >= 4.5,
+      `${ink} on textured ${surface}: ${ratio.toFixed(2)}:1`,
+    );
   }
 });

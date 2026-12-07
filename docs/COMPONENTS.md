@@ -5,7 +5,7 @@ Pages compose these building blocks rather than duplicating their styles.
 
 | Component       | API and intended use                                                                                                        |
 | --------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| SiteHeader      | Quiet sans-serif primary navigation, semantic current-page state, responsive wrapping without a JS menu                     |
+| SiteHeader      | Georgia brand and primary navigation, semantic current-page state, responsive wrapping without a JS menu                    |
 | SiteFooter      | Shared dune-grass footer; honest placeholder status, no invented contact links                                              |
 | PageContainer   | `width`: content (default, full width with shared side padding), full (unpadded)                                            |
 | Section         | `width` plus optional `id`; container and predictable vertical spacing                                                      |
@@ -19,6 +19,10 @@ Pages compose these building blocks rather than duplicating their styles.
 `BaseLayout` supplies document metadata, skip link, header/footer, and main
 landmark. `ProjectLayout` supplies project introduction and metadata around
 a free MDX body.
+
+BaseLayout accepts optional `bodyClass` for an intentional page-scoped
+treatment. Other uses it to apply the shared color-pair mechanism to the
+whole document; its footer overrides the default grass pair only on that page.
 
 VideoPlayer's optional `showCaption` defaults to `true`. Set it to `false` to
 omit the visible figure caption (including any transcript link) without
@@ -132,6 +136,15 @@ keep controls off artwork and captions. Controls do not wrap and are omitted
 for one image. There is no autoplay or animated scrolling. Without JavaScript,
 all slides remain scrollable and nonfunctional buttons stay hidden.
 
+## AboutMap and MapLandmark
+
+AboutMap owns the Other page's parchment sheet, decorative inline SVG terrain,
+compass, and typed four-landmark list. MapLandmark accepts `kind`
+(`gargoyle`, `photography`, `music`, or `art`) and `title`, rendering an original
+decorative icon and a semantic h2. Landmarks are deliberately not buttons or
+links until author-approved destinations exist. All artwork is aria-hidden;
+real HTML labels carry the content. No image dependency or client script is used.
+
 ## Retained inactive artwork
 
 PaintMarks and SprayGreeting remain in the source but are not imported by
@@ -145,15 +158,15 @@ Homepage-only introduction accepting `greetings`, a readonly tuple of at least
 two strings supplied by the author. Composes Section and Heading, retains the
 reserved height for the tallest greeting using overlapping grid cells. The greeting
 is centered horizontally and vertically within its introduction. There
-is a homepage-only sand-writing treatment: system handwriting fonts, the existing
+is a homepage-only sand-writing treatment: the shared Georgia heading font, the existing
 dark-sand ink, and a static SVG filter that roughens the contours, builds a narrow
 raised sand bank, lights the grain, and shades the inside upper edge of each groove.
 The greeting stays selectable semantic HTML, not outlined SVG text or an image.
-The overlapping cells reserve its handwritten line height even without JavaScript;
+The overlapping cells reserve its line height even without JavaScript;
 no font asset or external service is loaded. The outer bank matches the light-sand
 page canvas; the interior uses existing dark sand with only 15% grain modulation,
 keeping it lighter than the earlier full-strength shaded treatment.
-Other headings retain Georgia.
+The greeting matches the Selected work title's font family.
 There is no eyebrow, replay button, or pause button. Reserved shore bands above and below
 the heading scatter original ShoreShell artwork without overlapping text or navigation.
 On connection, resize, and each covered greeting change, visible shells receive
@@ -211,7 +224,11 @@ Retreat then uses one continuous eased movement per layer, without an
 intermediate stop or second run-up. Arrival takes 1080ms, with more of the
 unchanged cycle reserved for gradual withdrawal. `--ease-tide-retreat` gives
 water and foam a gentler acceleration and deceleration than UI transitions.
-The darkest layer retreats in 1428ms;
+Throughout arrival, darker contours gradually move 55% closer
+to the white leading edge without changing that edge or its matching foam.
+Compaction eases in and out over the whole approach, not just its final moments.
+`tideWavePaths` blends contour positions and tangents; the compact spacing
+persists through withdrawal. The darkest layer retreats faster in 1156ms;
 durations increase toward the shallow edge, whose 2720ms retreat completes the
 cycle. The three lightest layers fade throughout their slower withdrawal.
 `tideFoamPaths` builds irregular, tapered ribbons along that same leading edge,

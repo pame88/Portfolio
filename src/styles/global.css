@@ -8,6 +8,7 @@
 body {
   margin: 0;
   background-color: var(--color-page);
+  background-image: var(--texture-sand);
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: var(--type-body-m);
@@ -53,6 +54,22 @@ body {
 .color-pair--sunset {
   --pair-surface: var(--color-sunset-pink);
   --pair-ink: var(--color-horizon-purple);
+}
+
+.other-page {
+  --pair-surface: var(--color-map-paper);
+  --pair-ink: var(--color-map-ink);
+  --color-page: var(--color-map-paper);
+  --font-body: var(--font-display);
+
+  background-image:
+    var(--texture-sand),
+    radial-gradient(ellipse at top, var(--color-map-land), transparent 75%);
+}
+
+.other-page > .site-footer {
+  --pair-surface: var(--color-map-paper);
+  --pair-ink: var(--color-map-ink);
 }
 
 h1,

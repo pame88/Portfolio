@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Section from "../../components/layout/Section.astro";
 import Heading from "../../components/typography/Heading.astro";
-import Text from "../../components/typography/Text.astro";
+import AboutMap from "../../components/portfolio/AboutMap.astro";
 import ProjectGrid from "../../components/portfolio/ProjectGrid.astro";
 import { publishedProjects } from "../../utils/projects";
 const projects = (await publishedProjects()).filter(
@@ -12,17 +12,11 @@ const projects = (await publishedProjects()).filter(
 
 <BaseLayout
   title="Other"
-  description="A space for visual experiments and other creative projects."
+  description="A personal atlas: Gargoyle Lounge, Photography, Music, and Art."
+  bodyClass="other-page color-pair"
 >
   <Section>
-    <p class="type-label eyebrow">Beyond the case study</p>
-    <Heading as="h1" variant="display" tone="violet">
-      Other.
-    </Heading>
-    <Text size="l" tone="secondary" variant="subtitle">
-      Space for photography, illustration, motion, and experiments as they are
-      added.
-    </Text>
+    <AboutMap />
   </Section>
   <Section>
     <Heading as="h2" variant="m">

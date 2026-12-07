@@ -49,15 +49,20 @@ import profile from "../../assets/Random/Profile.jpg";
 <style>
   :global(body:has(.about-header) > .site-header) {
     background-color: var(--color-sky-light);
+    background-image: var(--texture-sand);
+    background-blend-mode: soft-light;
   }
   .about-header {
-    background: linear-gradient(
-      180deg,
-      var(--color-sky-light) 0%,
-      var(--color-sunset-pink) 35%,
-      var(--color-sky-light) 70%,
-      var(--color-page) 100%
-    );
+    background:
+      var(--texture-sand),
+      linear-gradient(
+        180deg,
+        var(--color-sky-light) 0%,
+        var(--color-sunset-pink) 35%,
+        var(--color-sky-light) 70%,
+        var(--color-page) 100%
+      );
+    background-blend-mode: soft-light, normal;
   }
   .about-intro {
     display: grid;
