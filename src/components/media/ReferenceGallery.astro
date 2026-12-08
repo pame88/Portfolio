@@ -1,0 +1,190 @@
+---
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  label: string;
+  images: readonly { src: ImageMetadata; alt: string }[];
+  showTitle?: boolean;
+}
+const { label, images, showTitle = true } = Astro.props;
+if (!images.length) {
+  throw new Error(`Reference gallery "${label}" requires an image.`);
+}
+---
+
+<reference-gallery role="group" aria-label={label}>
+  {showTitle && <p class="examples-title type-label">Examples</p>}
+  <div class="reference-row">
+    {images.map(({ src, alt }) => (
+      <a href={src.src} data-reference aria-label={`Expand image: ${alt}`}>
+        <img
+          src={src.src}
+          alt={alt}
+          width={src.width}
+          height={src.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+    ))}
+  </div>
+  <dialog aria-label={`${label}: expanded image`}>
+    <button type="button" aria-label="Close image" autofocus>
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="m6 6 12 12M18 6 6 18" />
+      </svg>
+    </button>
+    <img class="expanded-image" alt="" />
+  </dialog>
+</reference-gallery>
+
+<style>
+  :global(html:has(reference-gallery dialog[open])) {
+    overflow: hidden;
+  }
+  reference-gallery {
+    --reference-border: var(--border-width) solid var(--color-sand-dark);
+    --reference-close-ink: #ffffff;
+
+    display: block;
+    min-width: 0;
+  }
+  .examples-title {
+    margin-block-end: var(--space-2);
+    color: var(--color-sand-dark);
+  }
+  .reference-row {
+    display: flex;
+    gap: var(--space-4);
+    overflow-x: auto;
+    padding: var(--space-2);
+  }
+  .reference-row a {
+    display: grid;
+    place-items: center;
+    flex: 0 0 var(--space-32);
+    min-height: var(--space-24);
+    padding: var(--space-2);
+    border: var(--reference-border);
+    border-radius: var(--radius-small);
+  }
+  .reference-row a:focus-visible {
+    outline-color: var(--color-sand-dark);
+  }
+  .reference-row img {
+    width: 100%;
+    height: var(--space-24);
+    object-fit: contain;
+  }
+  dialog {
+    width: calc(100% - var(--space-8));
+    max-width: none;
+    max-height: calc(100svh - var(--space-8));
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    border: 0;
+    background-color: transparent;
+    color: var(--color-sand-dark);
+  }
+  dialog::backdrop {
+    background-color: var(--color-sand-dark);
+    opacity: 0.8;
+  }
+  button {
+    position: fixed;
+    inset-block-start: var(--space-4);
+    inset-inline-end: var(--space-4);
+    display: grid;
+    place-items: center;
+    width: var(--space-12);
+    height: var(--space-12);
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    color: var(--reference-close-ink);
+    outline-color: var(--reference-close-ink);
+    font: inherit;
+    cursor: pointer;
+  }
+  .expanded-image {
+    width: 100%;
+    height: auto;
+    max-height: calc(100svh - var(--space-32));
+    object-fit: contain;
+  }
+</style>
+
+<script>
+  class ReferenceGallery extends HTMLElement {
+    private dialog?: HTMLDialogElement;
+    private image?: HTMLImageElement;
+    private open = (event: MouseEvent) => {
+      if (
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      const link =
+        event.target instanceof Element
+          ? event.target.closest<HTMLAnchorElement>("a[data-reference]")
+          : null;
+      const thumbnail = link?.querySelector("img");
+      if (!link || !thumbnail || !this.dialog || !this.image) return;
+      event.preventDefault();
+      this.image.src = link.href;
+      this.image.alt = thumbnail.alt;
+      this.image.width = Number(thumbnail.getAttribute("width"));
+      this.image.height = Number(thumbnail.getAttribute("height"));
+      this.dialog.showModal();
+    };
+    private close = () => this.dialog?.close();
+    private keydown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        this.close();
+      }
+    };
+    private backdrop = (event: MouseEvent) => {
+      if (event.target === this.dialog) this.close();
+    };
+    connectedCallback() {
+      const dialog = this.querySelector("dialog");
+      const image = dialog?.querySelector("img");
+      const button = dialog?.querySelector("button");
+      if (!dialog || !image || !button) {
+        console.error("Reference gallery markup is incomplete.", this);
+        return;
+      }
+      this.dialog = dialog;
+      this.image = image;
+      this.addEventListener("click", this.open);
+      dialog.addEventListener("click", this.backdrop);
+      dialog.addEventListener("keydown", this.keydown);
+      button.addEventListener("click", this.close);
+    }
+    disconnectedCallback() {
+      this.removeEventListener("click", this.open);
+      this.dialog?.removeEventListener("click", this.backdrop);
+      this.dialog?.removeEventListener("keydown", this.keydown);
+      this.dialog
+        ?.querySelector("button")
+        ?.removeEventListener("click", this.close);
+      this.dialog?.close();
+    }
+  }
+  customElements.define("reference-gallery", ReferenceGallery);
+</script>

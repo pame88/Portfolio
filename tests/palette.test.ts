@@ -42,7 +42,14 @@ test("base interface color roles resolve to exactly eight shared colors", () => 
     names
       .filter(
         (name) =>
-          !["on-tide", "map-paper", "map-land", "map-ink"].includes(name),
+          ![
+            "on-tide",
+            "map-paper",
+            "map-land",
+            "map-ink",
+            "case-pain-surface",
+            "case-pain-ink",
+          ].includes(name),
       )
       .map((name) => resolveColor(name).toLowerCase()),
   );
@@ -65,6 +72,16 @@ test("Other map ink and focus are readable on parchment and land", () => {
   for (const surface of ["map-paper", "map-land"]) {
     const ratio = (luminance(surface) + 0.05) / (luminance("map-ink") + 0.05);
     assert.ok(ratio >= 4.5, `Map ink on ${surface}: ${ratio.toFixed(2)}:1`);
+  }
+});
+
+test("case-study pain and opportunity pills have readable paired inks", () => {
+  for (const [surface, ink] of [
+    ["case-pain-surface", "case-pain-ink"],
+    ["grass-light", "grass-dark"],
+  ]) {
+    const ratio = (luminance(surface) + 0.05) / (luminance(ink) + 0.05);
+    assert.ok(ratio >= 4.5, `${ink} on ${surface}: ${ratio.toFixed(2)}:1`);
   }
 });
 

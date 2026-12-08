@@ -16,6 +16,9 @@ retains its original colors and files; reference photographs are not published.
   subheadings, subtitles, body copy, labels, and captions.
 - Headings use regular serif weight; sans-serif subheadings use medium weight.
   Fluid sizes and balanced wrapping preserve hierarchy on smaller screens.
+- All three body-size tokens include a 2pt increase (about 2.67 CSS pixels);
+  default body text is approximately 18.67px at the standard root size.
+  Headings, navigation, captions, and labels retain their existing size tokens.
 - No font service, new dependency, text texture, shadow, or animated greeting
   is required outside the homepage tide's intentional sand-writing treatment.
   System availability can slightly change font metrics, an
@@ -23,29 +26,31 @@ retains its original colors and files; reference photographs are not published.
 
 ## Coastal palette
 
-| Primitive token          | Color     | Use                                                    |
-| ------------------------ | --------- | ------------------------------------------------------ |
-| `--color-grass-light`    | `#dce5ca` | Pale dune grass; footer surface                        |
-| `--color-grass-dark`     | `#4e6046` | Muted grass; footer text                               |
-| `--color-sand-light`     | `#f8f6f0` | Original warm off-white; canvas and metadata pills     |
-| `--color-sand-dark`      | `#74634b` | Muted dark beige; subsection-header text and rules     |
-| `--color-sunset-pink`    | `#efcdd2` | Pastel sunset pink; available paired surface           |
-| `--color-horizon-purple` | `#5f5575` | Muted blueish purple; all text and controls on pink    |
-| `--color-sky-light`      | `#d7e8ee` | Pastel sky blue; chapter wave lines                    |
-| `--color-ocean-dark`     | `#40596c` | Darker grayish-blue; body text, links, and site header |
+| Primitive token          | Color     | Use                                                            |
+| ------------------------ | --------- | -------------------------------------------------------------- |
+| `--color-grass-light`    | `#dce5ca` | Pale dune grass; footer surface                                |
+| `--color-grass-dark`     | `#4e6046` | Muted grass; footer text                                       |
+| `--color-sand-light`     | `#f8f6f0` | Original warm off-white; canvas and metadata pills             |
+| `--color-sand-dark`      | `#74634b` | Muted dark beige; callouts, reference galleries, closing rules |
+| `--color-sunset-pink`    | `#efcdd2` | Pastel sunset pink; available paired surface                   |
+| `--color-horizon-purple` | `#5f5575` | Muted blueish purple; all text and controls on pink            |
+| `--color-sky-light`      | `#d7e8ee` | Pastel sky blue; chapter wave lines                            |
+| `--color-ocean-dark`     | `#40596c` | Darker grayish-blue; body text, links, and site header         |
 
 Shared semantic color roles alias these eight primitives rather than defining
 additional shades. Other has an owner-requested, page-scoped parchment/sepia
 exception detailed below. Another owner-requested exception, `--color-on-tide`, is white
 header ink used only while opaque dark wave water covers the link. Normal header
-ink returns as that water clears. No other white/black ink, opacity-derived UI
+ink returns as that water clears. ReferenceGallery's close icon and keyboard
+focus use the explicit white overlay-control exception below.
+No other white/black ink, opacity-derived UI
 colors, or shadow colors are added. The pastel surfaces carry the reference colors.
 The homepage tide illustration is an intentional art-only palette exception:
 nine `--art-tide-*` tokens follow the owner's layered-blue reference, from
 pure white and pale foam through muted blue to deep navy water. These fills belong only to decorative wave
 artwork; they are not interface color roles and must not style text, links,
 controls, or other page surfaces. The base UI palette retains its eight colors;
-the temporary white tide-header ink is its sole additional foreground role.
+the temporary white tide-header ink and white overlay-close ink are explicit exceptions.
 Section headers keep each pair together: dark beige on off-white, dark grass on pale grass,
 blueish purple on pink, and ocean blue on sky blue. Darker members are
 intentionally deep enough for legible small text, rather than pale pastels
@@ -56,7 +61,8 @@ All four pairings meet at least 4.5:1 contrast, including labels and links.
 Focus uses the same paired ink and exceeds 3:1. Borders are decorative,
 not sole control or focus indicators.
 
-Outside paired section headers and the footer, all text uses the darker
+Outside InsightCard callouts, reference galleries, labeled project pill groups,
+homepage skill pills, and the footer, all text uses the darker
 grayish-blue ocean ink, including page titles, prose, subtitles, labels,
 links, captions, and controls. The page stays off-white. The footer uses
 the complete dune-green pair: pale grass with dark-green text and links.
@@ -64,6 +70,33 @@ The homepage greeting is the sole additional text treatment: existing dark-sand
 ink on the off-white canvas, also meeting 4.5:1 contrast.
 Other instead uses its documented parchment/sepia pair across the document.
 All surfaces retain at least 4.5:1 text contrast.
+
+Content in a card is a callout; feature/pain-point eyebrow/title pairs are
+callout headers. All InsightCard variants use the shared sand pair: light-beige
+`--color-sand-light` fill and dark-beige `--color-sand-dark` text, icons, links,
+focus, and borders. Nested red/green InsightPills retain their semantic colors.
+This card treatment does not change callout-header styling or the existing
+blue statistic and pending-media callouts.
+
+Labeled project metadata groups (Role, Tools, Skills, and any supplied Timeline
+or Collaborators) use the shared sand pair. Group titles and pill text/borders
+use dark sand; pills retain their light-sand fill. Homepage skill pills use
+the same pair without recoloring the surrounding project-card copy.
+
+Dragon Copilot Redesign has an author-requested annotation exception:
+InsightPill pain points use `--color-case-pain-surface` (light red) and
+`--color-case-pain-ink` (dark red), verified at 4.5:1 or better. Opportunity
+pills reuse the existing light/dark grass pair. Explicit text labels retain
+meaning without color. These semantic annotation roles do not replace the
+eight-color base interface palette or recolor other page content.
+ReferenceGallery uses dark-sand titles and thumbnail borders. Its native modal
+uses an 80%-opaque dark-sand backdrop and the unchanged original image with no
+solid dialog fill or border. A white X icon dismisses it without a button fill
+or border. The close target remains 48px, fixed at the viewport's top right;
+its ink and focus outline use component-local `--reference-close-ink: #ffffff`.
+Thumbnail focus uses dark sand. While an example is open, root and dialog
+scrolling and their scrollbars are disabled without reserving a gutter, and closing restores
+scrolling without moving the underlying page.
 
 Shared `.color-pair` styling with `--sand`, `--sky`, `--grass`, or `--sunset`
 modifiers sets both background
@@ -131,11 +164,21 @@ painted fonts or import the decorative greeting.
 - PageContainer fills available width with shared side padding by default;
   `width="full"` explicitly removes padding. There is no centered max-width
   cap. Long desktop prose lines remain an intentional full-width tradeoff.
-- Section owns vertical rhythm. Heading and Text do not add section spacing.
+- Section owns default vertical rhythm. Heading and Text do not add section spacing.
   Nested groups must not duplicate gutters. Section's optional named `heading`
   slot sits outside its padded content container, providing an explicit
   viewport-wide chapter-art region without viewport-unit breakouts or negative
-  margins. The body keeps its existing gutter and 24px post-heading gap.
+  margins. The body keeps its existing gutter.
+  Project narratives replace stacked Section padding with collapsing margins:
+  eyebrow/title callout headers use `--space-callout` (two body-text line-heights) above
+  and below, while chapter headers use `--space-chapter` (four) above and
+  `--space-callout` (two) below. Adjacent headers
+  share the larger gap. These typography-derived tokens intentionally sit
+  outside the fixed spacing scale. Non-heading section boundaries retain their
+  existing combined Section spacing; chapter artwork and internal padding are
+  unchanged. Section headers have no top rule or extra top padding.
+  Narrative sections end with SectionDivider, a neutral rule inside the page
+  gutters, two body-text line-heights after their final content.
 - Grids start at one column, become two at 48rem, and optionally three at
   72rem. Typography and gutters scale fluidly without page-specific breakpoints.
 - Homepage Selected work intentionally uses one project per row. At 48rem
@@ -320,7 +363,8 @@ painted fonts or import the decorative greeting.
   enlarged text; the centered motif keeps its height and never clips copy.
 - Wave decoration is hidden from assistive technology, nonfocusable, and
   pointer-transparent, with no animation under any motion preference.
-  Smaller subsection headings retain their neutral rule and dark-beige ink.
+  Smaller section headers use ocean-blue ink on off-white without a top rule; their
+  narrative sections end with a shared neutral divider.
   Labels, semantic heading levels, anchors, and spacing preserve structure.
 - Pages do not render back buttons. The brand links home; primary navigation
   links to Other and About. Carousel controls retain simple line chevrons,

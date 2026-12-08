@@ -1,0 +1,26 @@
+---
+interface Props {
+  value: string;
+  description: string;
+}
+const { value, description } = Astro.props;
+---
+
+<figure class="case-stat">
+  <p class="value">{value}</p>
+  <figcaption>{description}</figcaption>
+</figure>
+
+<style>
+  .case-stat {
+    padding: var(--space-8);
+    background-color: var(--color-surface-blue);
+    color: var(--color-text);
+  }
+  .value {
+    font-family: var(--font-display);
+    font-size: var(--type-display);
+    line-height: var(--leading-display);
+    margin-block-end: var(--space-4);
+  }
+</style>

@@ -81,6 +81,15 @@ Set `priority` only for important above-the-fold imagery. Project-card thumbnail
 
 Existing root media folders are source material, not approval to publish. Select assets with the owner first.
 
+The closing ComputerFrame with `src/assets/DrC/DrCVision/DrCVisionHome.png`
+has been removed from DAC. Its approved assets and shared components remain
+available for future use. The owner-approved `src/assets/desktop-footer.png` supplies the
+shared desktop taskbar beneath every framed screenshot. It is the unchanged
+2490 x 73 pasted image, including its static weather, apps, clock, and date.
+Replace this shared asset to update all footers; do not create per-page copies.
+The frame and screen originals remain unchanged. The separate redesign project
+uses the additional DrC assets selected for that case study below.
+
 The About biography uses the owner-approved `src/assets/Random/Profile.jpg`
 original, eagerly loaded through ResponsiveImage with its source dimensions.
 Its square composition is intentionally framed as a circle using CSS, without
@@ -108,7 +117,15 @@ Decorative videos require `decorative`, are muted/looping/inline, expose a pause
 
 Compose Markdown headings/text and reusable Sections/media in MDX. Sections fill the available page width with shared side padding; use `width="full"` only for an intentional unpadded, full-bleed composition. Do not add private reading-width caps or duplicate gutters inside a Section. Do not insert an extra h1; the project layout owns it. Add shared sections/galleries only when real storytelling needs them, then document their API.
 
-For a long case study, `SectionHeading` distinguishes chapters with a pale-blue wave motif behind blue text and subsections with a neutral rule. Place chapter headings directly inside `Section` with `slot="heading"` so the artwork reaches the viewport edges while title text and body media retain their shared gutters. Keep subsection headings in the default content slot. Supply a stable `id` when replacing a Markdown heading so existing fragment links still work; the same id also keeps the decorative wave form stable across builds. Every chapter wave has the same shared height and a consistent vertical spread across its width. Existing `tone` values remain accepted, but chapter styling consistently uses the blue pairing. Dragon Admin Center keeps its three chapter anchors, uses `FeatureHeading` for consistent titles and "Feature highlight" eyebrows on all four features, numbers four process steps, and separates the audit, design-system, GA-design, and customer-interaction content into individual Sections. Its environment picker uses `FeatureHighlight` for a media-left, introduction-right composition with the solution spanning the full content width below. Mobile reading order remains introduction, media, then solution. The supplied narrative and image sequence are preserved.
+For a long case study, `SectionHeading` distinguishes chapters with a pale-blue wave motif behind blue text and section headers with ocean-blue text and no top rule. Place chapter headings directly inside `Section` with `slot="heading"` so the artwork reaches the viewport edges while title text and body media retain their shared gutters. Keep section headers in the default content slot. Supply a stable `id` when replacing a Markdown heading so existing fragment links still work; the same id also keeps the decorative wave form stable across builds. Every chapter wave has the same shared height and a consistent vertical spread across its width. Existing `tone` values remain accepted, but chapter styling consistently uses the blue pairing. Dragon Admin Center keeps its three chapter anchors, uses `FeatureHeading` for consistent titles and "Feature highlight" eyebrows on all four features, numbers four process steps, and separates the audit, design-system, GA-design, and customer-interaction content into individual Sections. Its environment picker uses `FeatureHighlight` for a media-left, introduction-right composition with the solution spanning the full content width below. Mobile reading order remains introduction, media, then solution. The supplied narrative and image sequence are preserved.
+
+Use `SectionDivider` after the complete narrative belonging to each section
+header, not after each layout Section wrapper or callout header. Include the final
+section's divider. Section headers and callout headers have two body-text line-heights
+above and below; chapters have four above and two below. Dragon Copilot Redesign
+is the layout template. Keep the shared
+[page-layout skill](../.github/skills/project-page-layout/SKILL.md) and owning
+guides synchronized with approved changes to its layout styling.
 
 Markdown h2 titles inherit the shared Georgia serif style; h3/h4 subheadings use medium-weight system sans-serif. Do not select heading levels just to change appearance. Component-based intro subtitles use `<Text variant="subtitle">` and remain clean sans-serif, like paragraphs, captions, labels, and metadata. Optional `Heading` tones use accessible coastal inks; their older color names are retained for compatibility, not literal pink or violet styling.
 
@@ -117,6 +134,58 @@ headers for their existing media sections, matching DAC's full-width wave artwor
 Keep their existing section titles, anchor IDs, media, and presentation order.
 
 ## Solution carousels
+
+### Dragon Copilot Redesign
+
+Dragon Copilot Redesign is published at `/projects/dragon-copilot-redesign/`
+and featured after DAC. The author's Medium draft (`a41b81a188e8`) supplies
+the narrative and ordering: Prototype, Overview, The product, and The process.
+It reuses DAC's hero-first introduction, full-width chapter waves, feature
+headings, numbered process headings, gutters, and section rhythm.
+Its nine product feature titles are unnumbered and use FeatureHeading's medium
+variant to match the Overview h3 subheaders.
+The homepage original supplies its thumbnail and hero; no role, dates,
+tools, or skills are guessed. It is an actual design concept, not a fabricated
+demonstration project; only missing media is labeled as placeholder content.
+
+`src/content/dragon-copilot-redesign-media.ts` owns ordered local originals
+and alternatives from `src/assets/DrC/DrCVision`, `Audit`, and the author-added
+`DrCinspo` folder. Product screenshots use ComputerFrame. The Heidi patient-page
+comparison uses a bordered ReferenceGallery thumbnail inside its differentiator
+card, with the shared full-size overlay rather than a laptop frame. Its
+`showTitle={false}` omits the "Examples" label already contextualized by the copy.
+Navigation uses the existing ImageCarousel
+with `framed`; Microsoft alignment references use small ReferenceGallery
+thumbnails with full-size modal views, not laptop frames. Process media stays
+unframed. Full annotated home/navigation/library originals replace the draft's
+repeated detail crops. The draft's workflow-editor audit screenshot, absent
+from the local originals, is retained unchanged from Medium under
+`Audit/Painpoints/Workflows.png`. The competitor section uses its raw audit, summary,
+and comparison matrix. No unrelated reference images are imported.
+
+Non-italic bracketed directions are applied rather than printed. Pain-point
+and opportunity annotations become labeled InsightPills.
+Differentiator and enhancement entries use rounded InsightCards with their existing pill
+in the named `pill` slot; entries without an annotation do not gain one.
+Differentiators have a decorative left sparkle; enhancements use the
+`enhancement` variant with an upward-arrow icon. The supplied
+pain-point opportunities are grouped in one `opportunity` InsightCard per pain
+point, with the internal title "Opportunities to improve".
+All InsightCard callouts use light-beige fill with dark-beige text and borders;
+their red/green pills keep their semantic colors. Eyebrow/title pairs are
+called callout headers, while content in cards is called callouts.
+All five opportunities remain in three lists (two, two, and one). The supplied
+three-click statistic receives a CaseStudyStat treatment, not a new metric.
+Italic bracketed prototype/chat/workflow notes remain recognizable, visibly
+labeled placeholders. The author also approved pending-media placeholders
+for the non-italic video directions, since video files are not yet supplied.
+No fake prototype, playback controls, or embedded external site is rendered.
+The draft's repeated feature numbers are normalized to 1-9; small grammar
+edits do not add outcomes or achievements. Use the
+[project-page-layout skill](../.github/skills/project-page-layout/SKILL.md)
+when adding future case studies.
+
+### Shared gallery API
 
 Import `ImageCarousel` from `src/components/media/ImageCarousel.astro`. Supply a page-unique `id`, a descriptive `label`, and an ordered array of `{ src, alt, caption? }` objects using imported originals. Empty arrays fail the build; a single image remains a valid gallery without redundant controls. Use concise, individual-image captions rather than references to "left" and "right" from an earlier paired layout.
 

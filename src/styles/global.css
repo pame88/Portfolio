@@ -129,6 +129,38 @@ button {
 .flow > :is(h2, h3, h4):not(:first-child) {
   margin-block-start: var(--space-12);
 }
+.flow > :is(.feature-heading, .case-heading),
+.flow > .feature-highlight {
+  margin-block-start: var(--space-callout);
+}
+.flow > .case-heading--chapter {
+  margin-block-start: var(--space-chapter);
+}
+.feature-copy > .feature-heading:first-child {
+  margin-block-start: 0;
+}
+.project-content {
+  display: flow-root;
+  padding-block-end: var(--section-space);
+}
+.project-intro section.section {
+  padding-block-end: 0;
+}
+.project-content > section.section {
+  margin-block-start: calc(var(--section-space) * 2);
+  padding-block: 0;
+}
+.project-content
+  > .section:has(
+    > .case-heading,
+    > .container > .flow > :is(.feature-heading, .case-heading):first-child,
+    > .container
+      > .flow
+      > .flow:first-child
+      > :is(.feature-heading, .case-heading):first-child
+  ) {
+  margin-block-start: 0;
+}
 .secondary {
   color: var(--color-secondary);
 }

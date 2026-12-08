@@ -89,7 +89,7 @@ const pillGroups = [...metadata, { label: "Skills", values: tags }].filter(
         </div>
       )}
       {heroFirst && pillGroups.length > 0 && (
-        <dl class="project-details">
+        <dl class="project-details color-pair color-pair--sand">
           {pillGroups.map(({ label, values }) => (
             <div>
               <dt class="type-label">{label}</dt>
@@ -106,7 +106,9 @@ const pillGroups = [...metadata, { label: "Skills", values: tags }].filter(
       )}
     </Section>
   </div>
-  <slot />
+  <div class="project-content">
+    <slot />
+  </div>
 </BaseLayout>
 
 <style>

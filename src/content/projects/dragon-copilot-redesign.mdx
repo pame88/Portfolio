@@ -1,0 +1,777 @@
+---
+title: "Dragon Copilot Redesign"
+description: "A forward-looking vision for a more intuitive, cohesive, and AI-powered clinical workflow experience."
+category: work
+introLayout: hero-first
+thumbnail:
+  src: "../../assets/DrC/DrCVision/DrCVisionHome.png"
+  alt: "Dragon Copilot home redesign with chat, attention items, and a clinician schedule."
+heroMedia:
+  type: image
+  src: "../../assets/DrC/DrCVision/DrCVisionHome.png"
+  alt: "Dragon Copilot home redesign with chat, attention items, and a clinician schedule."
+featured: true
+published: true
+placeholder: false
+order: 2
+---
+
+import Section from "../../components/layout/Section.astro";
+import SectionDivider from "../../components/layout/SectionDivider.astro";
+import SectionHeading from "../../components/typography/SectionHeading.astro";
+import FeatureHeading from "../../components/typography/FeatureHeading.astro";
+import ComputerFrame from "../../components/media/ComputerFrame.astro";
+import ImageCarousel from "../../components/media/ImageCarousel.astro";
+import ResponsiveImage from "../../components/media/ResponsiveImage.astro";
+import ReferenceGallery from "../../components/media/ReferenceGallery.astro";
+import MediaPlaceholder from "../../components/media/MediaPlaceholder.astro";
+import InsightPill from "../../components/portfolio/InsightPill.astro";
+import InsightCard from "../../components/portfolio/InsightCard.astro";
+import CaseStudyStat from "../../components/portfolio/CaseStudyStat.astro";
+import {
+  navigationSlides,
+  productImages,
+  alignmentImages,
+  processImages,
+} from "../dragon-copilot-redesign-media";
+
+<Section>
+  <SectionHeading
+    slot="heading"
+    id="prototype"
+    title="Prototype"
+    label="01 / Prototype"
+  />
+  <MediaPlaceholder label="[prototype embedded]" />
+</Section>
+
+<Section>
+  <SectionHeading
+    slot="heading"
+    id="overview"
+    title="Overview"
+    label="02 / Overview"
+  />
+  <div class="flow">
+
+    As clinical AI continues to evolve, Dragon Copilot has an opportunity to
+    move beyond its current experience and redefine how clinicians interact
+    with AI. When Merlin, a brand-new clinical AI tool, was introduced as the
+    future of clinical AI at Microsoft and a replacement for Dragon Copilot,
+    I took the opportunity to create a bold, forward-looking vision for the
+    product, exploring how a more intuitive, cohesive, and AI-powered
+    experience could better support clinical workflows.
+
+    ### Goals
+
+    - Differentiate Dragon Copilot from clinical AI assistant competitors.
+    - Improve on current pain points for a better experience.
+    - Align Dragon Copilot's look and feel with other Copilot products to create
+      familiarity and brand recognition.
+
+    ### Pain points
+
+    - Dense and cumbersome UI.
+    - Confusing IA.
+    - Automation is inflexible and cumbersome to manage.
+
+    ### Opportunities
+
+    #### Opportunities to differentiate
+
+    _Things DrC can do to stand out from the field._
+
+    - Longitudinal workflow insights and summaries.
+    - Proactive AI, such as workflow suggestions.
+
+    #### Opportunities to enhance
+
+    _Things DrC can improve to drive clinician satisfaction and parity with competitors._
+
+    - Better navigation, look and feel.
+    - Expanded documentation capabilities.
+    - Improved automation experience.
+    - More powerful and accessible chat.
+
+    #### Opportunities to emphasize
+
+    _Things DrC already does well and can further emphasize._
+
+    - Dictation power.
+    - Documentation customization.
+
+  </div>
+  <nav aria-label="Case study contents">
+    <ul>
+      <li><a href="#the-product">The product</a></li>
+      <li><a href="#the-process">The process</a></li>
+    </ul>
+  </nav>
+</Section>
+
+<Section>
+  <SectionHeading
+    slot="heading"
+    id="the-product"
+    title="The product"
+    label="03 / Product"
+  />
+  <FeatureHeading id="navigation" title="Navigation" variant="m" />
+  <ImageCarousel
+    id="redesign-navigation"
+    label="Dragon Copilot navigation redesign"
+    slides={navigationSlides}
+    framed
+  />
+  <div class="flow">
+
+    #### Enhancements
+
+    <InsightCard variant="enhancement">
+
+    Chats are shown directly in navigation for easy access.
+
+    <InsightPill slot="pill" kind="pain">Pain point: Low chat discoverability</InsightPill>
+    </InsightCard>
+    <InsightCard variant="enhancement">
+
+    Templates and workflows are brought to the surface.
+
+    <InsightPill slot="pill" kind="pain">Pain points: Confusing IA, High clicks</InsightPill>
+    </InsightCard>
+    <InsightCard variant="enhancement">
+
+    The dictation microphone is separated from the ambient recording button.
+
+    <InsightPill slot="pill" kind="opportunity">Opportunity: Emphasize dictation as a central feature</InsightPill>
+    </InsightCard>
+
+    #### Differentiators
+
+    <InsightCard>
+
+    Our navigation puts the highest focus on items for the clinician's
+    workflow rather than chats, differentiating it from competitors that
+    are more AI-chat focused.
+
+    <InsightPill slot="pill" kind="opportunity">Opportunity to differentiate: Holistic workflow support</InsightPill>
+    </InsightCard>
+
+    #### Alignment with Microsoft
+
+    The navigation follows the common pattern in Copilots: a list of page
+    navigation items, followed by a list of chats.
+
+    The navigation can also collapse, which is typical of Copilots. However,
+    I implemented a tweak by automatically collapsing it in some areas, like
+    the patient page, to avoid a double-stack navigation. This pattern was
+    also employed in Copilot Studio.
+
+  </div>
+  <ReferenceGallery label="Navigation alignment references" images={alignmentImages.navigation} />
+</Section>
+
+<Section>
+  <FeatureHeading id="homepage" title="Homepage" variant="m" />
+  <ComputerFrame {...productImages.home} />
+  <div class="flow">
+
+    The homepage provides easy access to chat while surfacing only the most
+    important and actionable information for the clinician at that moment.
+
+    #### Enhancements
+
+    <InsightCard variant="enhancement">
+
+    Improves chat discoverability.
+
+    <InsightPill slot="pill" kind="pain">Pain point: Low chat discoverability</InsightPill>
+    </InsightCard>
+    <InsightCard variant="enhancement">
+
+    Decreases cognitive overload on the homepage.
+
+    <InsightPill slot="pill" kind="pain">Pain point: Dense UI</InsightPill>
+    </InsightCard>
+
+    #### Differentiators
+
+    <InsightCard>
+
+    The homepage is synced to the clinician's schedule and priorities,
+    showing a focused set of information that will be important to that
+    clinician exactly when they are viewing it.
+
+    <InsightPill slot="pill" kind="opportunity">Opportunity to differentiate: Holistic workflow support</InsightPill>
+    </InsightCard>
+
+    #### Alignment with Microsoft
+
+    It is common for Microsoft Copilots to have a homepage with a simple
+    chat input and suggestions. Given the importance of the clinician
+    workflow in our product, this is more of a dashboard than would be
+    typical. A closer match is Copilot Studio, which has actionable
+    suggestions that go beyond simple prompts.
+
+  </div>
+  <ReferenceGallery label="Homepage alignment references" images={alignmentImages.home} />
+</Section>
+
+<Section>
+  <FeatureHeading id="chat" title="Chat" variant="m" />
+  <MediaPlaceholder label="[Video of chat alongside different pages, capabilities]" />
+  <div class="flow">
+
+    In this vision, chat is a more central part of the product. It serves
+    as a powerful assistant that is always ready, always context-aware,
+    but never distracting.
+
+    #### Enhancements
+
+    <InsightCard variant="enhancement">
+
+    Chat is omnipresent and easily accessible without being distracting.
+
+    <InsightPill slot="pill" kind="pain">Pain point: Chat is hard to discover</InsightPill>
+    </InsightCard>
+    <InsightCard variant="enhancement">
+
+    Extensions and patient context can be added directly in chat.
+
+    <InsightPill slot="pill" kind="pain">Pain point: Chat is limited</InsightPill>
+    </InsightCard>
+    <InsightCard variant="enhancement">
+
+    Cross-patient chat.
+
+    <InsightPill slot="pill" kind="pain">Pain point: Chat is limited</InsightPill>
+    </InsightCard>
+
+    #### Differentiators
+
+    <InsightCard>
+
+    The differentiator for our chat is the extensive library of prompts,
+    essentially shortcuts for prompting the AI.
+
+    <InsightPill slot="pill" kind="opportunity">Opportunity to emphasize: Dictation power</InsightPill>
+    </InsightCard>
+
+    #### Alignment with Microsoft
+
+    Many other Microsoft products, including Outlook, SharePoint, and
+    OneDrive, have a chat button that serves as a quick entry point on
+    hover. This would hopefully create an instantly recognizable pattern.
+
+  </div>
+  <ReferenceGallery label="Chat alignment references" images={alignmentImages.chat} />
+</Section>
+
+<Section>
+  <FeatureHeading id="patients" title="Patients" variant="m" />
+  <MediaPlaceholder label="Video interacting with the patient list" />
+  <div class="flow">
+
+    The patient page is where the clinician will go for an overview of
+    their patients and/or their schedule. It needs to be concise and simple,
+    while calling out important things for the clinician to pay attention to.
+
+    The page can be viewed as a simple list, as a schedule integrated with
+    their EHR, or as a focused view of patients who need attention. Within
+    each view, filtering, searching, and sorting enable the clinician to
+    quickly find the patients they are looking for.
+
+    #### Enhancements
+
+    <InsightCard variant="enhancement">
+
+    Reduced cognitive overload by using progressive disclosure: secondary
+      controls and information surface on focus or hover, while tertiary
+      information stays behind a dropdown.
+
+    <InsightPill slot="pill" kind="pain">Pain point: Dense and cumbersome UI</InsightPill>
+    </InsightCard>
+    <InsightCard variant="enhancement">
+
+    Enhanced filter and sort capabilities allow quicker navigation of the list.
+
+    <InsightPill slot="pill" kind="pain">Pain point: Dense and cumbersome UI</InsightPill>
+    </InsightCard>
+
+    #### Differentiators
+
+    <InsightCard>
+
+    The "needs attention" view is a feature unique to this vision, letting
+    the clinician quickly get to the patients they need to focus on most
+    at a given moment.
+
+    <InsightPill slot="pill" kind="opportunity">Opportunity to differentiate: Holistic workflow support</InsightPill>
+    </InsightCard>
+
+    #### Alignment with Microsoft
+
+    The patient list emulates the common look and feel of lists within
+    Copilot, such as chats, with the goal of creating familiarity with
+    navigating the interface.
+
+  </div>
+  <ReferenceGallery label="Patient list alignment references" images={alignmentImages.patients} />
+</Section>
+
+<Section>
+  <FeatureHeading id="patient-page" title="Patient page" variant="m" />
+  <MediaPlaceholder label="Video interacting with the patient page" />
+  <div class="flow">
+
+    The patient page is where the clinician goes to manage all things
+    related to a specific patient: upcoming appointments, existing
+    documentation, results, and more. This space needs to be focused while
+    showcasing any type of information the clinician might need at the
+    click of a cursor.
+
+    #### Enhancements
+
+    <InsightCard variant="enhancement">
+
+    A consolidated navigation presents all patient content in one place.
+
+    </InsightCard>
+    <InsightCard variant="enhancement">
+
+    Added documentation capabilities, including context.
+
+    <InsightPill slot="pill" kind="opportunity">Opportunity: Expanded documentation capabilities</InsightPill>
+    </InsightCard>
+    <InsightCard variant="enhancement">
+
+    Added features such as tasks and workflows.
+
+    </InsightCard>
+
+    #### Differentiators
+
+    <InsightCard>
+
+    Our patient page shows insights proactively generated by AI at the
+    top, helping the clinician quickly understand context and plan for
+    the visit.
+
+    <InsightPill slot="pill" kind="opportunity">Opportunity to differentiate: Holistic workflow support</InsightPill>
+    </InsightCard>
+
+    <InsightCard>
+
+    Our patient page reduces noise and creates clarity by using a single
+    navigation within the patient page, compared to a busier page with
+    several navigations, like Heidi's:
+
+    <ReferenceGallery
+      label="Heidi patient-page comparison"
+      images={[productImages.competitorPatient]}
+      showTitle={false}
+    />
+
+    </InsightCard>
+
+  </div>
+</Section>
+
+<Section>
+  <FeatureHeading id="tasks" title="Tasks" variant="m" />
+  <MediaPlaceholder label="Tasks video" />
+  <div class="flow">
+
+    Tasks are a new feature introduced in this vision, allowing clinicians
+    to keep track of small parts of their daily workflow: orders, labs,
+    and reviewing documentation. This emphasizes Dragon Copilot's
+    approach to being a holistic workflow support tool.
+
+    #### Enhancements
+
+    <InsightCard variant="enhancement">
+
+    Tasks help bolster Dragon Copilot's workflow support while establishing
+    parity with competitors.
+
+    </InsightCard>
+    #### Differentiators
+
+    <InsightCard>
+
+    AI proactively suggests tasks that are relevant, specific, and important.
+
+    <InsightPill slot="pill" kind="opportunity">Opportunity to differentiate: Proactive AI</InsightPill>
+    </InsightCard>
+
+    #### Alignment with Microsoft
+
+    Followed typical list-page layout and functionality.
+
+  </div>
+  <ReferenceGallery label="Tasks alignment references" images={alignmentImages.tasks} />
+</Section>
+
+<Section>
+  <FeatureHeading id="library" title="Library" variant="m" />
+  <ComputerFrame {...productImages.library} />
+  <MediaPlaceholder label="Video of adding prompts from the input" />
+  <div class="flow">
+
+    Library is where clinicians keep their voice objects and shortcuts:
+    ways of expediting work by using existing commands that follow
+    instructions to populate content. For example, a clinician can say
+    "Draft AVS" to quickly generate a standardized After Visit Summary,
+    rather than explaining the instructions in detail every time.
+
+    #### Enhancements
+
+    <InsightCard variant="enhancement">
+
+    Library becomes a central feature, with higher discoverability and
+    fewer clicks to access.
+
+    <InsightPill slot="pill" kind="pain">Pain points: Confusing IA, High clicks</InsightPill>
+    </InsightCard>
+
+    #### Differentiators
+
+    <InsightCard>
+
+    The differentiator here is the extensive library provided by Dragon
+    Copilot out of the box, which is unmatched across the industry.
+
+    <InsightPill slot="pill" kind="opportunity">Opportunity to emphasize: Dictation power</InsightPill>
+    </InsightCard>
+
+    #### Alignment with Microsoft
+
+    The library uses the same layout as the Copilot library, creating a
+    recognizable experience.
+
+  </div>
+  <ReferenceGallery label="Library alignment references" images={alignmentImages.library} />
+</Section>
+
+<Section>
+  <FeatureHeading id="templates" title="Templates" variant="m" />
+  <ComputerFrame {...productImages.templates} />
+  <MediaPlaceholder label="Video or image of applying a section template to a section" />
+  <div class="flow">
+
+    Templates are used by clinicians to generate the same document many
+    times, using the same customized format.
+
+    #### Enhancements
+
+    <InsightCard variant="enhancement">
+
+    Bringing templates to their own page opens up the UI and allows for
+    a more focused viewing and editing experience.
+
+    <InsightPill slot="pill" kind="pain">Pain point: Dense and cumbersome UI</InsightPill>
+    </InsightCard>
+
+    #### Differentiators
+
+    <InsightCard>
+
+    Our section-specific templates allow for the highest level of note
+    customization with the lowest effort. These can be applied directly
+    within the note, to specific sections.
+
+    <InsightPill slot="pill" kind="opportunity">Opportunity to emphasize: Documentation customization</InsightPill>
+    </InsightCard>
+
+    #### Alignment with Microsoft
+
+    Followed typical list-page layout and functionality found in Copilot.
+
+  </div>
+</Section>
+
+<Section>
+  <FeatureHeading id="workflows" title="Workflows" variant="m" />
+  <MediaPlaceholder label="[Video: New workflow, running workflow]" />
+  <div class="flow">
+
+    Workflows are used by clinicians to automate task sequences frequently
+    employed in their day-to-day workflow.
+
+    #### Enhancements
+
+    <InsightCard variant="enhancement">
+
+    Natural-language workflow building allows the clinician to describe
+    what they want the workflow to do, only digging into specific steps
+    if they desire.
+
+    <InsightPill slot="pill" kind="pain">Pain point: Automation is inflexible and cumbersome to manage</InsightPill>
+    </InsightCard>
+
+    #### Differentiators
+
+    <InsightCard>
+
+    "Follow me" mode: a common feature request from end users was the
+    ability to build a workflow not by describing it, but by _doing_ it:
+    completing the task themselves while the computer watches and
+    subsequently generates an automation based on what was done.
+
+    </InsightCard>
+    #### Alignment with Microsoft
+
+    Modeled after Copilot's design for Automations.
+
+  </div>
+  <ReferenceGallery label="Workflow alignment references" images={alignmentImages.workflows} />
+</Section>
+
+<Section>
+  <SectionHeading
+    slot="heading"
+    id="the-process"
+    title="The process"
+    label="04 / Process"
+  />
+  <SectionHeading
+    id="current-pain-points"
+    title="Current pain points"
+    label="Process 01"
+    as="h3"
+  />
+  <div class="flow">
+
+    Before exploring new design directions, I wanted to understand where
+    the existing Dragon Copilot experience was creating friction. I
+    conducted a UX audit, combining pain points identified through user
+    feedback with my own evaluation of the product's usability, navigation,
+    and interaction patterns. This helped uncover opportunities to simplify
+    workflows, improve discoverability, and make the experience feel more
+    intuitive and connected. Grounding the redesign in real usability
+    challenges ensured the vision wasn't just visually ambitious, but
+    addressed meaningful problems for clinicians.
+
+  </div>
+  <FeatureHeading
+    id="dense-and-cumbersome-ui"
+    title="Dense and cumbersome UI"
+    variant="m"
+    as="h4"
+    label="Pain point"
+  />
+  <div class="flow">
+
+    **Dense information**
+
+  </div>
+  <ResponsiveImage {...processImages.home} />
+  <div class="flow">
+
+    One of the major issues facing clinicians is information overload and
+    alarm fatigue. An AI clinical assistant should help mitigate this
+    rather than contribute to it. At the same time, a lot of information
+    is helpful and needs to be shown. The current state of Dragon Copilot
+    needed to better utilize progressive disclosure and strike the
+    balance between unhelpful and overwhelming.
+
+    **High clicks, low discoverability**
+
+  </div>
+  <CaseStudyStat
+    value="3"
+    description={'The average number of clicks to access functionality deemed "Critical" by end users.'}
+  />
+  <div class="flow">
+
+    Without a left navigation panel, a lot of important functionality is
+    buried deep in drawers and menus. For example, despite being critical
+    functionality, creating a library item takes four clicks.
+
+    Another example is switching from ambient to dictation recording
+    mode. This is a frequent action for clinicians trying to move quickly
+    through documentation, yet it takes three clicks to stop one mode
+    and start the other.
+
+  </div>
+  <InsightCard variant="opportunity">
+    <p><strong>Opportunities to improve</strong></p>
+    <ul>
+      <li>Introduce global navigation to bring important features to the surface.</li>
+      <li>Utilize progressive disclosure to prevent cognitive overload.</li>
+    </ul>
+  </InsightCard>
+</Section>
+
+<Section id="information-architecture">
+  <FeatureHeading
+    id="ia-is-not-intuitive"
+    title="IA is not intuitive"
+    variant="m"
+    as="h4"
+    label="Pain point"
+  />
+  <div class="flow">
+
+    **Global content is blurred with patient-specific content**
+
+  </div>
+  <ResponsiveImage {...processImages.navigation} />
+  <div class="flow">
+
+    One of the biggest pain points I identified in my time working on
+    Dragon Copilot was a lack of definition between global and
+    patient-specific affordances.
+
+    For example, our footer changes silently: the scope of content shown
+    in the drawers opened with the footer changes based on whether you
+    are on the homepage or patient page, with no visual affordance for
+    this change.
+
+    Additionally, some patient-specific content is shown in the patient
+    header, introducing two separate locations to look for patient content.
+
+    Lastly, dictation functionality is disabled on the homepage without
+    an explanation rather than just being hidden.
+
+    Another example is the ability to manage global settings and objects
+    within a patient-specific context. Having these features in a drawer
+    alongside other content allows for a strange experience where a user
+    can complete complex tasks, like creating a global template or
+    workflow, from a narrow drawer inside an unrelated page.
+
+    **"My library" feels disconnected and confusing**
+
+  </div>
+  <ResponsiveImage {...processImages.library} />
+  <div class="flow">
+
+    One of the biggest benefits of Dragon Copilot is its ability to
+    customize and create shortcuts to make documentation easier and
+    faster for a clinician in the midst of a chaotic clinic. However,
+    the current experience was not providing an intuitive and focused
+    way to utilize these features.
+
+    **Chat is restricted and hard to discover**
+
+    AI chat is quickly becoming an industry standard and should be one
+    of the flagship features of our product. However, ours is restricted
+    and hard to discover. Chat is only available in patient sessions,
+    with a small affordance in the footer that appears silently. Each
+    patient session is restricted to a single chat, and vice versa:
+    there is no ability to query across multiple patients.
+
+    Chat also can't be opened alongside other content in drawers; it
+    replaces any drawer currently open. With the important content we
+    keep in drawers, like settings and library, this is a painful limitation.
+
+  </div>
+  <InsightCard variant="opportunity">
+    <p><strong>Opportunities to improve</strong></p>
+    <ul>
+      <li>Consolidate global and patient-specific features into separate navigations.</li>
+      <li>More flexibility in UI: elements appear at the time and place of most relevance.</li>
+    </ul>
+  </InsightCard>
+</Section>
+
+<Section id="automation-pain-points">
+  <FeatureHeading
+    id="automation-is-inflexible"
+    title="Automation is inflexible and cumbersome to manage"
+    variant="m"
+    as="h4"
+    label="Pain point"
+  />
+  <ResponsiveImage {...processImages.workflows} />
+  <div class="flow">
+
+    Despite workflows being a tool to automate repetitive daily tasks,
+    the effort needed to manually build them in the current Dragon
+    Copilot experience, and their restricted functionality due to
+    deterministic steps, often make them not worth the trouble for
+    clinicians. Each system step, including wait times, keyboard
+    shortcuts, and text entry, must be painstakingly configured.
+
+  </div>
+  <InsightCard variant="opportunity">
+    <p><strong>Opportunities to improve</strong></p>
+    <ul>
+      <li>Add natural-language capabilities for workflows.</li>
+    </ul>
+  </InsightCard>
+</Section>
+
+<SectionDivider />
+
+<Section>
+  <SectionHeading
+    id="competitor-audit"
+    title="Competitor audit"
+    label="Process 02"
+    as="h3"
+  />
+  <div class="flow">
+
+    With clinical AI becoming increasingly competitive, delivering the
+    same capabilities as other assistants isn't enough. I examined
+    several to understand emerging interaction patterns, industry
+    expectations, and where existing experiences fall short. Rather
+    than simply adopting established patterns, the goal was to identify
+    opportunities for Dragon Copilot to differentiate itself through a
+    more powerful, integrated, and intuitive experience, particularly
+    in how clinicians interact with AI through conversation.
+
+  </div>
+  <ResponsiveImage {...processImages.competitorsRaw} />
+  <div class="flow">
+
+    First, I did a wide sweep of many competing products, making notes
+    on their UI, UX, and IA. Then I narrowed it down to three products
+    I deemed most competitive and did a deeper analysis.
+
+  </div>
+  <ResponsiveImage {...processImages.competitors} />
+  <ResponsiveImage {...processImages.competitorsTable} />
+  <div class="flow">
+
+    #### Areas of opportunity
+
+    - Predictive, proactive AI.
+    - Holistic workflow support.
+
+    Overall, I found that where other products lacked, and therefore
+    where an opportunity to differentiate was present for Dragon Copilot,
+    was holistic workflow support: contextual suggestions, summaries,
+    and insights powered by AI that is proactive and predictive.
+
+  </div>
+</Section>
+
+<SectionDivider />
+
+<Section>
+  <SectionHeading
+    id="internal-audit"
+    title="Internal audit"
+    label="Process 03"
+    as="h3"
+  />
+  <ResponsiveImage {...processImages.internal} />
+  <div class="flow">
+
+    Dragon Copilot is part of a broader family of Microsoft AI
+    experiences, yet there is an opportunity to create greater
+    consistency across these products. I examined other Microsoft
+    Copilot experiences to identify established patterns for navigation,
+    chat, interactions, and visual design. Leveraging familiar
+    conventions can reduce the learning curve, strengthen brand
+    recognition, and help users transfer their existing understanding
+    of Copilot to a clinical setting. The goal wasn't to replicate
+    other products, but to build on proven patterns while adapting
+    them to the unique needs of clinicians.
+
+  </div>
+</Section>
+
+<SectionDivider />

@@ -1,0 +1,82 @@
+---
+interface Props {
+  variant?: "differentiator" | "enhancement" | "opportunity";
+}
+const { variant = "differentiator" } = Astro.props;
+const hasPill = Astro.slots.has("pill");
+---
+
+<div
+  class:list={[
+    "insight-card",
+    `insight-card--${variant}`,
+    "color-pair",
+    "color-pair--sand",
+  ]}
+>
+  <div class="insight-card-main">
+    <svg
+      class="insight-card-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {variant === "differentiator" ? (
+        <path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5ZM20 2v4m-2-2h4" />
+      ) : (
+        <path d="m5 13 7-7 7 7M12 6v14" />
+      )}
+    </svg>
+    <div class="insight-card-copy flow">
+      <slot />
+    </div>
+  </div>
+  {hasPill && (
+    <div class="insight-card-pill">
+      <slot name="pill" />
+    </div>
+  )}
+</div>
+
+<style>
+  .insight-card {
+    --insight-text-inset: calc(var(--space-6) + var(--space-4));
+
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    border: var(--border-rule);
+    border-radius: var(--radius-card);
+    background-color: var(--pair-surface);
+  }
+  .insight-card-copy,
+  .insight-card-main,
+  .insight-card-pill {
+    min-width: 0;
+  }
+  .insight-card-main {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+  .insight-card-copy {
+    flex: 1;
+  }
+  .insight-card-icon {
+    flex: 0 0 var(--space-6);
+    width: var(--space-6);
+    height: var(--space-6);
+    margin-block-start: var(--space-1);
+    color: var(--color-text);
+  }
+  .insight-card-pill {
+    justify-self: start;
+    margin-inline-start: var(--insight-text-inset);
+    max-width: calc(100% - var(--insight-text-inset));
+  }
+</style>

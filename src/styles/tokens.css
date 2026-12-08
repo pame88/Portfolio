@@ -15,9 +15,9 @@
   --type-graffiti: var(--type-heading-l);
   --type-nav: 1.125rem;
   --type-paint-glyph: 100px;
-  --type-body-l: clamp(1.125rem, 1.5vw, 1.375rem);
-  --type-body-m: 1rem;
-  --type-body-s: 0.875rem;
+  --type-body-l: calc(clamp(1.125rem, 1.5vw, 1.375rem) + 2pt);
+  --type-body-m: calc(1rem + 2pt);
+  --type-body-s: calc(0.875rem + 2pt);
   --type-caption: 0.875rem;
   --type-label: 0.75rem;
   --leading-display: 1.1;
@@ -41,6 +41,8 @@
   --width-back-mark: clamp(5rem, 9vw, 7rem);
   --gutter-page: clamp(var(--space-6), 5vw, var(--space-16));
   --section-space: clamp(var(--space-12), 7vw, var(--space-24));
+  --space-callout: calc(var(--type-body-m) * var(--leading-body) * 2);
+  --space-chapter: calc(var(--space-callout) * 2);
   --grid-gap: var(--space-8);
   --grid-columns-single: 1;
   --grid-columns-double: 2;
@@ -67,6 +69,8 @@
   --color-map-paper: #e5d2b3;
   --color-map-land: #f2e3c6;
   --color-map-ink: #59432e;
+  --color-case-pain-surface: #fbe4e4;
+  --color-case-pain-ink: #8c2525;
   --art-tide-foam: #ffffff;
   --art-tide-pearl: #edf7f9;
   --art-tide-mist: #d7eff3;
@@ -129,6 +133,7 @@
     radial-gradient(circle at 96% 28%, currentColor 0 0.7px, transparent 1.4px);
   --radius-none: 0;
   --radius-small: 0.25rem;
+  --radius-card: 1rem;
   --radius-pill: 999px;
   --border-width: 1px;
   --border-rule: var(--border-width) solid var(--color-border);

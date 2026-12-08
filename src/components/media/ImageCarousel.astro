@@ -1,10 +1,12 @@
 ---
 import type { ImageMetadata } from "astro";
 import ResponsiveImage from "./ResponsiveImage.astro";
+import ComputerFrame from "./ComputerFrame.astro";
 
 interface Props {
   id: string;
   label: string;
+  framed?: boolean;
   slides: readonly {
     src: ImageMetadata;
     alt: string;
@@ -12,7 +14,7 @@ interface Props {
   }[];
 }
 
-const { id, label, slides } = Astro.props;
+const { id, label, slides, framed = false } = Astro.props;
 if (slides.length === 0) {
   throw new Error(`Image carousel "${label}" requires at least one slide.`);
 }
@@ -37,7 +39,14 @@ if (slides.length === 0) {
         aria-roledescription="slide"
         aria-label={`${index + 1} of ${slides.length}`}
       >
-        <ResponsiveImage src={src} alt={alt} caption={caption} />
+        {framed ? (
+          <div>
+            <ComputerFrame src={src} alt={alt} />
+            {caption && <p class="frame-caption type-caption">{caption}</p>}
+          </div>
+        ) : (
+          <ResponsiveImage src={src} alt={alt} caption={caption} />
+        )}
       </div>
     ))}
   </div>
@@ -95,6 +104,10 @@ if (slides.length === 0) {
     min-width: 0;
     scroll-snap-align: start;
     scroll-snap-stop: always;
+  }
+  .frame-caption {
+    margin-block-start: var(--space-3);
+    color: var(--color-secondary);
   }
   .carousel-controls:not([hidden]) {
     display: contents;

@@ -27,7 +27,9 @@ const { title, description, category, thumbnail, placeholder, year, tags } =
       {layout === "rows" && tags.length > 0 && (
         <ul class="pill-list" role="list" aria-label="Skills">
           {tags.map((tag) => (
-            <li class="metadata-pill type-caption">{tag}</li>
+            <li class="metadata-pill type-caption color-pair color-pair--sand">
+              {tag}
+            </li>
           ))}
         </ul>
       )}

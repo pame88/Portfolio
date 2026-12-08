@@ -4,23 +4,40 @@ import Heading from "./Heading.astro";
 interface Props {
   id: string;
   title: string;
+  variant?: "l" | "m";
+  as?: "h3" | "h4";
+  label?: string;
 }
 
-const { id, title } = Astro.props;
+const {
+  id,
+  title,
+  variant = "l",
+  as: Tag = "h3",
+  label = "Feature highlight",
+} = Astro.props;
 ---
 
 <header id={id} class="feature-heading">
-  <p class="type-label">Feature highlight</p>
-  <Heading as="h3" variant="l">
-    {title}
-  </Heading>
+  <p class="type-label">{label}</p>
+  {variant === "m" ? (
+    <Tag class="feature-heading__medium">{title}</Tag>
+  ) : (
+    <Heading as={Tag} variant="l">
+      {title}
+    </Heading>
+  )}
 </header>
 
 <style>
   .feature-heading {
     display: grid;
     gap: var(--space-3);
-    margin-block-end: var(--space-12);
+    margin-block: var(--space-callout);
     scroll-margin-block-start: var(--space-8);
+  }
+
+  .feature-heading__medium {
+    font-size: var(--type-heading-m);
   }
 </style>

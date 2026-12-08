@@ -45,7 +45,7 @@ const waveShift =
   class:list={[
     "case-heading",
     "color-pair",
-    `color-pair--${as === "h2" ? "sky" : "sand"}`,
+    "color-pair--sky",
     { "case-heading--chapter": as === "h2" },
   ]}
 >
@@ -94,16 +94,15 @@ const waveShift =
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    padding-block-start: var(--space-8);
-    border-block-start: var(--border-rule);
+    margin-block: var(--space-callout);
+    background-color: var(--color-page);
     scroll-margin-block-start: var(--space-8);
   }
   .case-heading--chapter {
+    margin-block-start: var(--space-chapter);
     min-block-size: var(--height-section-wave);
     align-content: center;
     padding-block: var(--space-6);
-    border: none;
-    background-color: var(--color-page);
   }
   .chapter-art {
     position: absolute;

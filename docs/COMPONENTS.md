@@ -20,6 +20,12 @@ Pages compose these building blocks rather than duplicating their styles.
 landmark. `ProjectLayout` supplies project introduction and metadata around
 a free MDX body.
 
+The [project-page-layout skill](../.github/skills/project-page-layout/SKILL.md)
+records Dragon Copilot Redesign's shared layout rules for all pages, without
+imposing its narrative or chapter structure on unrelated page types. Update
+the skill with future changes to the template's typography, colors, spacing,
+or composition.
+
 BaseLayout accepts optional `bodyClass` for an intentional page-scoped
 treatment. Other uses it to apply the shared color-pair mechanism to the
 whole document; its footer overrides the default grass pair only on that page.
@@ -31,8 +37,9 @@ removing the video's accessible `label`. The eat! concept video opts out.
 Section's optional named `heading` slot renders before its padded body
 container. Place a chapter SectionHeading directly in that slot to make its
 wave artwork viewport-wide while preserving the original title and body
-gutters. Content following a slotted heading keeps a 24px gap; other Sections
-retain their existing spacing.
+gutters. ProjectLayout groups narrative Sections in `project-content`, where
+header margins replace stacked Section padding. Other Sections retain their
+existing spacing.
 
 Page titles, chapter headings, and project-card titles use Georgia serif.
 Subheadings, subtitles, and body text use system sans-serif. Heading level
@@ -45,7 +52,9 @@ override the surface's matching ink. See [Design system](DESIGN_SYSTEM.md).
 
 Role strings and arrays normalize to a list, so each role receives its own pill.
 Shared `pill-list` and `metadata-pill` styles keep project metadata and homepage
-skills visually consistent.
+skills visually consistent. Labeled project pill groups use the shared sand
+color pair: dark-beige titles, pill text, and borders on light-beige fills.
+Homepage skill pills use the same pair.
 
 Frontmatter can opt into `introLayout: hero-first` to omit the category
 eyebrow and place labeled metadata pill groups below the hero. Role, tools,
@@ -60,7 +69,7 @@ above, shared styles reduce introduction spacing and center hero images with
 the viewport-relative `--height-project-hero` cap. Mobile sizing and body media
 are unchanged; source dimensions and uncropped image proportions are retained.
 Project content follows the introduction without a divider line. Other shared
-rules and subsection borders remain unchanged.
+rules remain unchanged.
 
 ## SectionHeading
 
@@ -82,7 +91,17 @@ larger viewports stretch it horizontally without changing its height.
 The existing `tone` API remains compatible, but all chapter headers now use
 the requested blue pairing instead of the earlier multicolor panels.
 
-Subsections retain their neutral rule and dark-beige text on off-white.
+`SectionHeading as="h3"` is a **section header**, such as "Current pain points."
+Section headers use ocean-blue text on off-white, with no top rule or
+top padding. A narrative section extends from one section header to the next
+(or the end of its chapter/page), even when it contains multiple layout Sections
+and feature/pain-point callout headers.
+Place `SectionDivider` after all of that section's content, before the next
+section header, chapter, or page ending. It renders a semantic horizontal rule
+inside the shared gutters, with two body-text line-heights above it. Do not
+put a divider immediately above a section header as part of the header itself,
+or after every layout Section or callout header. Include a divider after the final
+narrative section too. DrC Redesign has three process sections; DAC has four.
 Labels communicate reading order, not outcomes. Dragon Admin Center keeps
 all chapter/subsection anchors, ordering, and semantic heading levels.
 Listening Parties, eat!, and ReXplore use the same full-width chapter component
@@ -116,10 +135,58 @@ Dragon Admin Center uses this composition for its environment picker.
 Its responsive rules share the global tablet block so custom media resolves
 against the token stylesheet, as it does for project grids.
 
-`FeatureHeading` accepts stable `id` and `title`. All four Dragon Admin Center
+`FeatureHeading` accepts stable `id`, `title`, and optional `variant` (`l` default,
+or `m`). All four Dragon Admin Center
 features share it, including the heading inside FeatureHighlight. It pairs
 the large h3 heading scale with the shared "Feature highlight" label styling,
 without a subsection rule. Other feature sections keep their existing body layouts.
+Dragon Copilot Redesign uses unnumbered titles and `variant="m"` to match its
+Overview h3 subheaders, retaining the shared label and feature spacing.
+Optional `label` overrides the default "Feature highlight" eyebrow, and `as`
+(`h3` default or `h4`) preserves semantic nesting independently of visual size.
+The redesign's three unnumbered pain points use `label="Pain point"`, `as="h4"`,
+and `variant="m"` to match its feature headings.
+
+Eyebrow/title pairs are **callout headers**, not card callouts. They have
+exactly two body-text line-heights of external
+space above and below; chapter headers use four above and two below. The shared `--space-callout`
+and `--space-chapter` tokens derive from body size and leading. Adjacent headers
+share the larger gap through normal block-margin collapsing rather than adding
+their margins. Nested flow wrappers and the media-left FeatureHighlight keep
+the same rhythm without extra Section padding. Chapter artwork and internal
+eyebrow/title spacing are unchanged.
+
+## ComputerFrame
+
+Accepts an imported image `src` and descriptive `alt`. Layers the original
+image inside the approved ComputerFrame artwork as one responsive figure.
+Source dimensions reserve the frame's aspect ratio. The screenshot uses contain
+within the screen area above the shared DesktopFooter, without cropping or
+stretching. Screenshots use their natural width-relative height, shrinking only
+when necessary to keep the footer visible. The footer absorbs remaining screen
+height instead of leaving a gap above the screenshot. Its artwork retains the
+native 2490:73 ratio at the top of a flexible backing, extended below using
+`--art-footer-surface: #1f1f1f`, sampled from the original's bottom edge.
+Tall screenshots may leave dark space at the sides to preserve all content.
+A 1px dark seam extends beneath the frame's antialiased opening
+edges so the page canvas cannot appear as a white border around the footer.
+Every instance automatically includes DesktopFooter; do not duplicate its image.
+It renders the owner-approved `src/assets/desktop-footer.png` unchanged, with
+source dimensions and an empty alternative. The taskbar is noninteractive and
+hidden from assistive technology. Its weather, apps, clock, and date are part
+of a static screenshot, not live data or the viewer's desktop.
+Screen-opening coordinates are tied to
+the supplied frame's native dimensions and must be remeasured if it changes.
+DesktopFooter owns the approved taskbar image and matching artwork-only backing,
+rather than interface tokens. ComputerFrame owns the black
+`--art-screen-surface`, an artwork-only exception, not a new interface color.
+The frame is decorative and all three images load lazily. The shared components
+remain available for future screens; DAC no longer includes the closing frame.
+
+DesktopFooter has no props, scripts, or per-instance overrides. Changes to its
+image apply to every ComputerFrame. The repository
+skill at [computer-frame](../.github/skills/computer-frame/SKILL.md) documents
+the authoring workflow for future screens.
 
 ## ImageCarousel
 
@@ -135,6 +202,69 @@ labels, 48px targets, visible focus, and disabled endpoint states. Side rails
 keep controls off artwork and captions. Controls do not wrap and are omitted
 for one image. There is no autoplay or animated scrolling. Without JavaScript,
 all slides remain scrollable and nonfunctional buttons stay hidden.
+
+Set optional `framed` to render each slide through ComputerFrame with the
+shared DesktopFooter. Captions remain outside the laptop. The default stays
+unframed, so DAC's already-framed originals and existing galleries are unchanged.
+
+## ReferenceGallery
+
+Accepts `label` and a nonempty `images` array of imported `src` and descriptive
+`alt`. Optional `showTitle` defaults to true; set it to false for an inline
+comparison already introduced by its card copy, as with the Heidi reference.
+An "Examples" label introduces small thumbnails with shared dark-beige
+outlines and rounded corners in a horizontally scrollable row. Native links
+open the full-resolution originals without JavaScript; a custom element
+progressively enhances ordinary activation to a native modal dialog with a
+dimmed dark-beige backdrop and just the original image, with no solid dialog
+fill or border. A white X icon with no button fill or border at
+the viewport's top right keeps a 48px target, an accessible "Close image" label,
+and white keyboard focus against the darker backdrop. Thumbnail focus
+uses dark beige. Escape has an explicit dismissal handler for
+embedded browser support; focus containment and focus return use native dialog
+behavior. Clicking the backdrop also dismisses the view. Every instance
+owns its own dialog; no duplicated IDs or external dependencies are needed.
+The backdrop uses existing dark-sand ink at 80% opacity. Titles, thumbnail
+borders, and backdrop retain the shared beige scheme. The close icon and its
+focus outline use the documented component-local white exception.
+An open example locks root scrolling through `:has(dialog[open])` and prevents
+internal dialog scrolling. Neither the page nor the dialog shows a scrollbar,
+and no empty scrollbar gutter is reserved. Dismissal restores normal scrolling at the original page position;
+the lock also releases when an open gallery is removed.
+
+## Callouts and annotations
+
+Content in a card is a **callout**; its surrounding eyebrow/title pair is a
+**callout header**. InsightCard callouts (differentiators, enhancements, and
+opportunities) all use the shared sand pair: light beige fill with dark-beige
+text, icons, links, focus, and border. Their red/green annotation pills retain
+their semantic colors. Statistic and pending-media callouts keep their existing
+blue treatment; the beige change applies only to InsightCard.
+
+InsightCard wraps differentiator or enhancement copy with an optional named `pill` slot
+containing the existing InsightPill. It uses the shared surface, border,
+spacing, and 16px `--radius-card` token. Copy fills the available card width;
+the pill sits beneath it at every viewport size, aligned to the copy's left
+edge after the icon, with a shared 8px vertical gap. Untagged entries remain
+full-width cards without inventing annotations.
+Its `variant` defaults to `differentiator`, with a decorative outlined sparkle
+on the left. Set `variant="enhancement"` for the same card with an upward-arrow
+icon. Icons inherit existing ink, reserve their width, and remain hidden from
+assistive technology; text headings communicate the category.
+Use `variant="opportunity"` to group a pain point's opportunities in one
+beige callout with dark-beige ink and the same upward-arrow icon. Put the bold title
+"Opportunities to improve" and its list inside the card. The redesign has three
+such cards, with two, two, and one opportunities respectively. Card variants
+differ by their content and icons, not their fill color.
+
+InsightPill accepts `kind="pain"` or `kind="opportunity"` and slotted text.
+Its required text label communicates meaning beyond color. Pain pills use
+the documented red semantic pair; opportunities reuse the existing grass pair.
+MediaPlaceholder accepts a descriptive `label` and visibly marks missing
+media rather than rendering broken or nonfunctional embeds.
+CaseStudyStat accepts author-supplied `value` and `description`, using the
+existing sky surface, ocean ink, and display typography without invented
+outcomes.
 
 ## AboutMap and MapLandmark
 

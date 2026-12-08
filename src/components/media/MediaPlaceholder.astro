@@ -1,0 +1,23 @@
+---
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<aside class="media-placeholder" aria-label={`Placeholder: ${label}`}>
+  <p class="type-label">Placeholder / Media pending</p>
+  <p>
+    <em>{label}</em>
+  </p>
+</aside>
+
+<style>
+  .media-placeholder {
+    padding: var(--space-8);
+    border: var(--border-rule);
+    border-radius: var(--radius-small);
+    background-color: var(--color-surface-blue);
+    color: var(--color-text);
+  }
+</style>

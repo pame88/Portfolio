@@ -1,0 +1,31 @@
+---
+import footer from "../../assets/desktop-footer.png";
+---
+
+<div class="desktop-footer" aria-hidden="true">
+  <img
+    src={footer.src}
+    alt=""
+    width={footer.width}
+    height={footer.height}
+    loading="lazy"
+    decoding="async"
+  />
+</div>
+
+<style>
+  .desktop-footer {
+    --art-footer-surface: #1f1f1f;
+
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    background-color: var(--art-footer-surface);
+  }
+  .desktop-footer img {
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+  }
+</style>

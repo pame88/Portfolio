@@ -1,6 +1,6 @@
 # Design & creative portfolio
 
-A static, editorial portfolio built with Astro, TypeScript, typed MDX collections, and a shared CSS-token design system. It includes Dragon Admin Center, Listening Parties, eat!, and ReXplore.
+A static, editorial portfolio built with Astro, TypeScript, typed MDX collections, and a shared CSS-token design system. It includes Dragon Admin Center, Dragon Copilot Redesign, Listening Parties, eat!, and ReXplore.
 
 ## Development
 
@@ -44,5 +44,6 @@ For root/custom-domain hosting use `BASE_PATH="/"`. Do not put the repository pa
 - [Adding projects, images, and videos](docs/CONTENT_GUIDE.md)
 - [Initial scope and next steps](docs/PROJECT_PLAN.md)
 - [Mandatory development behavior](AGENTS.md)
+- [Shared page-layout skill](.github/skills/project-page-layout/SKILL.md)
 
 Keep these guides aligned with decisions. The kickoff prompt is distributed by responsibility rather than copied verbatim. Existing source-asset folders are preserved and not published.
