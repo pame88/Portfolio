@@ -99,6 +99,12 @@ composition reference, not as content to copy into other pages.
 - Use FeatureHeading for product feature h3 headings. Each substantial
   feature gets its own Section. Use SectionHeading with `as="h3"` and a
   numbered process label for section headers.
+- In stacked feature highlights, place the existing introductory blue prose
+  after the heading and before hero media, followed by enhancement/differentiator
+  cards. Keep that reading order in the DOM using the existing flow composition,
+  not CSS reordering. Preserve all introductory paragraphs and media placeholders.
+  Do not invent a blurb for Navigation, which has none. Keep documented
+  side-by-side treatments such as DAC's environment picker unchanged.
 - Use h4 for groups below a feature, not h2/h3 chosen just for size.
   Keep a single h1 owned by ProjectLayout.
 - Group prose in `div class="flow"` where appropriate. Preserve content
@@ -110,11 +116,38 @@ composition reference, not as content to copy into other pages.
 
 - Invoke the `computer-frame` skill for laptop mockups. ComputerFrame always
   includes the shared DesktopFooter; do not copy either component's artwork.
+  Use its shared static SVG laptop recreation, not the original raster frame.
+  Preserve the original canvas proportions, screen opening, and material styling;
+  do not introduce frame motion.
+- For framed videos, use ComputerFrame with `type="video"`, an imported `?url`,
+  original `width`/`height`, and descriptive `alt`. They play muted and inline,
+  loop indefinitely, and show no video controls, playback buttons, or captions.
+  Preserve reduced-motion handling, Escape-to-pause, and the shared footer.
+  Standalone videos retain their existing controls.
+- For enhancement/differentiator videos, put VideoPreview in InsightCard's
+  named `media` slot. It shows a lossless freeze frame inside ComputerFrame on
+  the card's right (256px from the shared tablet breakpoint), stacking below
+  copy/pills on mobile. Do not autoplay the thumbnail or change cards without media.
+  Overlay a large translucent dark-sand brown circle (75% opacity) and a solid
+  white play triangle with visibly rounded corners.
+  Center its visible bounds, with equal gaps from the circle to the left edge
+  and right tip; do not center only the SVG container.
+  Activation opens the same transparent, scrollbar-free MediaOverlay as examples,
+  with a white X and focus restoration, and immediately plays the framed muted
+  loop without controls. Closed videos do not preload or play; dismissal/removal
+  stops/resets them. Explicit playback is allowed under reduced motion; preference
+  changes still pause it. Preserve paired thumbnail focus, original-file fallback,
+  and visible/logged playback errors. Keep the existing large section media unless
+  the author explicitly requests replacing it.
 - Use the existing ImageCarousel for multiple related images. Set `framed`
   for screenshots that require ComputerFrame; leave it off for process
   images or already-framed originals. Never build another carousel.
 - Use ReferenceGallery for small, single-row reference thumbnails that
   expand into an accessible modal. Its no-JavaScript links open originals.
+  Put a card's comparison gallery in InsightCard's named `media` slot, as with
+  the Heidi patient-page reference. Keep its existing thumbnail size and focus
+  padding, right-aligned beside the copy on desktop and below it on mobile.
+  Use `showTitle={false}` when the copy already introduces the example.
   "Examples" titles and thumbnail borders use dark beige. The overlay uses a
   dark-beige backdrop at 80% opacity with just the unchanged original image:
   no solid dialog fill or border. Dismissal is a white X icon with no button
@@ -134,7 +167,10 @@ composition reference, not as content to copy into other pages.
   CaseStudyStat for author-supplied statistics. Do not invent metrics,
   demonstrations, outcomes, or metadata.
 - Wrap differentiator and enhancement entries in InsightCard and put any existing InsightPill
-  in its named `pill` slot. Leave untagged entries untagged. Cards keep the
+  in its named `pill` slot. Each card automatically starts with its bold singular
+  "Differentiator" or "Enhancement" title, then content, then any pill. Do not add
+  separate plural group headings. Keep an 8px (`--space-2`) gap between every
+  InsightCard title and its following content. Leave untagged entries untagged. Cards keep the
   annotation beneath the copy at every viewport size, aligned to the text's
   left edge after the icon, with the shared card gap.
   The default differentiator variant has a decorative left sparkle; use

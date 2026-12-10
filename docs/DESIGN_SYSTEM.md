@@ -42,7 +42,8 @@ additional shades. Other has an owner-requested, page-scoped parchment/sepia
 exception detailed below. Another owner-requested exception, `--color-on-tide`, is white
 header ink used only while opaque dark wave water covers the link. Normal header
 ink returns as that water clears. ReferenceGallery's close icon and keyboard
-focus use the explicit white overlay-control exception below.
+focus use the explicit white overlay-control exception below. VideoPreview's
+play affordance has the owner-requested white/translucent-sand exception below.
 No other white/black ink, opacity-derived UI
 colors, or shadow colors are added. The pastel surfaces carry the reference colors.
 The homepage tide illustration is an intentional art-only palette exception:
@@ -93,10 +94,25 @@ ReferenceGallery uses dark-sand titles and thumbnail borders. Its native modal
 uses an 80%-opaque dark-sand backdrop and the unchanged original image with no
 solid dialog fill or border. A white X icon dismisses it without a button fill
 or border. The close target remains 48px, fixed at the viewport's top right;
-its ink and focus outline use component-local `--reference-close-ink: #ffffff`.
+its ink and focus outline use shared MediaOverlay's local `--overlay-close-ink: #ffffff`.
 Thumbnail focus uses dark sand. While an example is open, root and dialog
 scrolling and their scrollbars are disabled without reserving a gutter, and closing restores
 scrolling without moving the underlying page.
+VideoPreview reuses this overlay without a solid panel behind its framed video.
+Its thumbnail play affordance intentionally uses local `--video-play-surface`
+(dark sand at 75% opacity) and `--video-play-ink` (white): a 64px translucent brown
+circle and solid white triangle with visibly rounded corners over the original
+frame. The white icon maintains at least 3:1 contrast even over white imagery.
+Center the triangle's visible bounds in the circle so its left edge and right
+tip have equal horizontal gaps. Its path spans x=9 to x=18.735; the SVG viewBox
+starts at x=1.8675 to center those bounds without changing size or rounding.
+These colors belong only to that requested
+media control, not card surfaces or general interface roles. Keyboard focus on
+the thumbnail retains the card's paired ink. An optional card media slot is a
+256px right column from the shared tablet breakpoint, stacking below copy/pills
+on smaller screens. Its contents align to the right, including smaller
+ReferenceGallery thumbnails at their existing size; cards without media keep
+their existing layout.
 
 Shared `.color-pair` styling with `--sand`, `--sky`, `--grass`, or `--sunset`
 modifiers sets both background
@@ -122,6 +138,10 @@ painted fonts or import the decorative greeting.
 
 ## Layout and components
 
+- Stacked feature highlights place existing introductory blue prose between the
+  feature heading and hero media, with cards below the media. Preserve DOM reading
+  order, all authored paragraphs, and the shared flow spacing. Do not invent missing
+  introductions or change documented side-by-side feature layouts.
 - Shared page canvases use `--texture-sand`, a small original, seamless SVG
   grain tile inspired by the supplied texture reference, not a copy of that image.
   Sparse, irregular flecks use the existing dark-sand color at varying strengths,
@@ -135,6 +155,12 @@ painted fonts or import the decorative greeting.
   The SVG's sand ink mirrors `--color-sand-dark`; it adds no colors, script, animation,
   layout layer, or external dependency. Asset URLs are resolved by the CSS
   build for root and repository-subpath hosting.
+- ComputerFrame uses a static SVG recreation of the original laptop photograph,
+  retaining its canvas proportions and screen opening. Its black glass, metallic
+  rim, silver-base gradients, camera, and floor reflection are artwork-only
+  material colors in `src/assets/computer-frame.svg`, not additions to the UI
+  palette. The original PNG remains reference material; screen media and the
+  shared desktop-footer original are unchanged. Do not animate the frame.
 - Other opens with an original antique-style map: four ink-drawn islands,
   hatched coastlines, a compass rose, mountains, clouds, and a sailing boat.
   A scoped `color-pair` intentionally uses `--color-map-paper` parchment and

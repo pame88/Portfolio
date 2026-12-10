@@ -1,0 +1,107 @@
+---
+interface Props {
+  label: string;
+  closeLabel: string;
+}
+const { label, closeLabel } = Astro.props;
+---
+
+<media-overlay>
+  <dialog aria-label={label}>
+    <button type="button" data-dismiss aria-label={closeLabel} autofocus>
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="m6 6 12 12M18 6 6 18" />
+      </svg>
+    </button>
+    <slot />
+  </dialog>
+</media-overlay>
+
+<style>
+  :global(html:has(media-overlay dialog[open])) {
+    overflow: hidden;
+  }
+  media-overlay {
+    --overlay-close-ink: #ffffff;
+
+    display: contents;
+  }
+  dialog {
+    width: calc(100% - var(--space-8));
+    max-width: none;
+    max-height: calc(100svh - var(--space-8));
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    border: 0;
+    background-color: transparent;
+    color: var(--color-sand-dark);
+  }
+  dialog::backdrop {
+    background-color: var(--color-sand-dark);
+    opacity: 0.8;
+  }
+  button {
+    position: fixed;
+    inset-block-start: var(--space-4);
+    inset-inline-end: var(--space-4);
+    display: grid;
+    place-items: center;
+    width: var(--space-12);
+    height: var(--space-12);
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    color: var(--overlay-close-ink);
+    outline-color: var(--overlay-close-ink);
+    font: inherit;
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  class MediaOverlay extends HTMLElement {
+    private dialog?: HTMLDialogElement;
+    private close = () => this.dialog?.close();
+    private keydown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        this.close();
+      }
+    };
+    private backdrop = (event: MouseEvent) => {
+      if (event.target === this.dialog) this.close();
+    };
+    connectedCallback() {
+      const dialog = this.querySelector("dialog");
+      const button = dialog?.querySelector("[data-dismiss]");
+      if (!dialog || !button) {
+        console.error("Media overlay markup is incomplete.", this);
+        return;
+      }
+      this.dialog = dialog;
+      dialog.addEventListener("click", this.backdrop);
+      dialog.addEventListener("keydown", this.keydown);
+      button.addEventListener("click", this.close);
+    }
+    disconnectedCallback() {
+      this.dialog?.removeEventListener("click", this.backdrop);
+      this.dialog?.removeEventListener("keydown", this.keydown);
+      this.dialog
+        ?.querySelector("[data-dismiss]")
+        ?.removeEventListener("click", this.close);
+      this.dialog?.close();
+    }
+  }
+  customElements.define("media-overlay", MediaOverlay);
+</script>

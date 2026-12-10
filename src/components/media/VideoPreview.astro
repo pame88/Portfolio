@@ -1,0 +1,158 @@
+---
+import type { ImageMetadata } from "astro";
+import { sitePath } from "../../utils/routing";
+import ComputerFrame from "./ComputerFrame.astro";
+import MediaOverlay from "./MediaOverlay.astro";
+
+interface Props {
+  src: string;
+  poster: ImageMetadata;
+  label: string;
+}
+const { src, poster, label } = Astro.props;
+---
+
+<video-preview>
+  <a
+    class="video-thumbnail"
+    href={sitePath(src)}
+    data-video-trigger
+    aria-label={`Play video: ${label}`}
+    aria-haspopup="dialog"
+  >
+    <ComputerFrame src={poster} alt={label} />
+    <span class="play-icon" aria-hidden="true">
+      <svg viewBox="1.8675 0 24 24" fill="currentColor" focusable="false">
+        <path d="M9 8Q9 5 11.53 6.61l5.94 3.78q2.53 1.61 0 3.22l-5.94 3.78Q9 19 9 16Z" />
+      </svg>
+    </span>
+  </a>
+  <MediaOverlay label={label} closeLabel="Close video">
+    <div class="expanded-video">
+      <ComputerFrame
+        type="video"
+        src={src}
+        poster={poster}
+        alt={label}
+        width={poster.width}
+        height={poster.height}
+        autoplay={false}
+      />
+    </div>
+    <p class="playback-error type-caption" role="alert" hidden>
+      The video could not play. <a href={sitePath(src)}>Open the video file</a>.
+    </p>
+  </MediaOverlay>
+</video-preview>
+
+<style>
+  video-preview {
+    --video-play-ink: #ffffff;
+    --video-play-surface: color-mix(
+      in srgb,
+      var(--color-sand-dark) 75%,
+      transparent
+    );
+
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .video-thumbnail {
+    position: relative;
+    display: block;
+    border-radius: var(--radius-small);
+  }
+  .play-icon {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: var(--space-16);
+    height: var(--space-16);
+    margin: auto;
+    border-radius: var(--radius-pill);
+    background-color: var(--video-play-surface);
+    color: var(--video-play-ink);
+    pointer-events: none;
+  }
+  .play-icon svg {
+    width: var(--space-8);
+    height: var(--space-8);
+  }
+  .expanded-video {
+    width: 100%;
+    max-width: calc((100svh - var(--space-32)) * 19755 / 11791);
+    margin-inline: auto;
+  }
+  .playback-error {
+    margin-block-start: var(--space-2);
+    padding: var(--space-2);
+    background-color: var(--color-sand-light);
+    color: var(--color-sand-dark);
+    text-align: center;
+  }
+  .playback-error a {
+    color: inherit;
+    outline-color: currentColor;
+  }
+</style>
+
+<script>
+  class VideoPreview extends HTMLElement {
+    private dialog?: HTMLDialogElement;
+    private video?: HTMLVideoElement;
+    private error?: HTMLParagraphElement;
+    private open = (event: MouseEvent) => {
+      if (
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
+      if (!this.dialog || !this.video || !this.error) return;
+      event.preventDefault();
+      this.error.hidden = true;
+      this.video.currentTime = 0;
+      this.dialog.showModal();
+      this.video.play().catch((error: unknown) => {
+        if (!this.dialog?.open) return;
+        console.error("Video preview playback failed.", error);
+        if (this.error) this.error.hidden = false;
+      });
+    };
+    private stop = () => {
+      if (!this.video) return;
+      this.video.pause();
+      this.video.currentTime = 0;
+    };
+    connectedCallback() {
+      const dialog = this.querySelector("dialog");
+      const video = dialog?.querySelector("video");
+      const error = dialog?.querySelector<HTMLParagraphElement>("[role=alert]");
+      const trigger = this.querySelector<HTMLAnchorElement>(
+        "[data-video-trigger]",
+      );
+      if (!dialog || !video || !error || !trigger) {
+        console.error("Video preview markup is incomplete.", this);
+        return;
+      }
+      this.dialog = dialog;
+      this.video = video;
+      this.error = error;
+      trigger.addEventListener("click", this.open);
+      dialog.addEventListener("close", this.stop);
+    }
+    disconnectedCallback() {
+      this.querySelector<HTMLAnchorElement>(
+        "[data-video-trigger]",
+      )?.removeEventListener("click", this.open);
+      this.dialog?.removeEventListener("close", this.stop);
+      this.stop();
+      this.dialog?.close();
+    }
+  }
+  customElements.define("video-preview", VideoPreview);
+</script>

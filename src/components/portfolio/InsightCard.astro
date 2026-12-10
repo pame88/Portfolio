@@ -4,41 +4,57 @@ interface Props {
 }
 const { variant = "differentiator" } = Astro.props;
 const hasPill = Astro.slots.has("pill");
+const hasMedia = Astro.slots.has("media");
 ---
 
 <div
   class:list={[
     "insight-card",
     `insight-card--${variant}`,
+    { "insight-card--media": hasMedia },
     "color-pair",
     "color-pair--sand",
   ]}
 >
-  <div class="insight-card-main">
-    <svg
-      class="insight-card-icon"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.5"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      {variant === "differentiator" ? (
-        <path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5ZM20 2v4m-2-2h4" />
-      ) : (
-        <path d="m5 13 7-7 7 7M12 6v14" />
-      )}
-    </svg>
-    <div class="insight-card-copy flow">
-      <slot />
+  <div class="insight-card-body">
+    <div class="insight-card-main">
+      <svg
+        class="insight-card-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        {variant === "differentiator" ? (
+          <path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5ZM20 2v4m-2-2h4" />
+        ) : (
+          <path d="m5 13 7-7 7 7M12 6v14" />
+        )}
+      </svg>
+      <div class="insight-card-copy flow">
+        {variant !== "opportunity" && (
+          <p>
+            <strong>
+              {variant === "differentiator" ? "Differentiator" : "Enhancement"}
+            </strong>
+          </p>
+        )}
+        <slot />
+      </div>
     </div>
+    {hasPill && (
+      <div class="insight-card-pill">
+        <slot name="pill" />
+      </div>
+    )}
   </div>
-  {hasPill && (
-    <div class="insight-card-pill">
-      <slot name="pill" />
+  {hasMedia && (
+    <div class="insight-card-media">
+      <slot name="media" />
     </div>
   )}
 </div>
@@ -54,6 +70,24 @@ const hasPill = Astro.slots.has("pill");
     border-radius: var(--radius-card);
     background-color: var(--pair-surface);
   }
+  .insight-card-body {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+  .insight-card--media {
+    align-items: center;
+    gap: var(--space-6);
+  }
+  .insight-card-media {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    max-width: calc(var(--space-32) * 2);
+    min-width: 0;
+    justify-self: end;
+  }
   .insight-card-copy,
   .insight-card-main,
   .insight-card-pill {
@@ -66,6 +100,9 @@ const hasPill = Astro.slots.has("pill");
   }
   .insight-card-copy {
     flex: 1;
+  }
+  .insight-card-copy > :global(:nth-child(2)) {
+    margin-block-start: var(--space-2);
   }
   .insight-card-icon {
     flex: 0 0 var(--space-6);

@@ -1,5 +1,6 @@
 ---
 import type { ImageMetadata } from "astro";
+import MediaOverlay from "./MediaOverlay.astro";
 
 interface Props {
   label: string;
@@ -28,33 +29,14 @@ if (!images.length) {
       </a>
     ))}
   </div>
-  <dialog aria-label={`${label}: expanded image`}>
-    <button type="button" aria-label="Close image" autofocus>
-      <svg
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path d="m6 6 12 12M18 6 6 18" />
-      </svg>
-    </button>
+  <MediaOverlay label={`${label}: expanded image`} closeLabel="Close image">
     <img class="expanded-image" alt="" />
-  </dialog>
+  </MediaOverlay>
 </reference-gallery>
 
 <style>
-  :global(html:has(reference-gallery dialog[open])) {
-    overflow: hidden;
-  }
   reference-gallery {
     --reference-border: var(--border-width) solid var(--color-sand-dark);
-    --reference-close-ink: #ffffff;
 
     display: block;
     min-width: 0;
@@ -85,37 +67,6 @@ if (!images.length) {
     width: 100%;
     height: var(--space-24);
     object-fit: contain;
-  }
-  dialog {
-    width: calc(100% - var(--space-8));
-    max-width: none;
-    max-height: calc(100svh - var(--space-8));
-    padding: 0;
-    overflow: hidden;
-    overscroll-behavior: contain;
-    border: 0;
-    background-color: transparent;
-    color: var(--color-sand-dark);
-  }
-  dialog::backdrop {
-    background-color: var(--color-sand-dark);
-    opacity: 0.8;
-  }
-  button {
-    position: fixed;
-    inset-block-start: var(--space-4);
-    inset-inline-end: var(--space-4);
-    display: grid;
-    place-items: center;
-    width: var(--space-12);
-    height: var(--space-12);
-    padding: 0;
-    border: 0;
-    background-color: transparent;
-    color: var(--reference-close-ink);
-    outline-color: var(--reference-close-ink);
-    font: inherit;
-    cursor: pointer;
   }
   .expanded-image {
     width: 100%;
@@ -151,38 +102,19 @@ if (!images.length) {
       this.image.height = Number(thumbnail.getAttribute("height"));
       this.dialog.showModal();
     };
-    private close = () => this.dialog?.close();
-    private keydown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        this.close();
-      }
-    };
-    private backdrop = (event: MouseEvent) => {
-      if (event.target === this.dialog) this.close();
-    };
     connectedCallback() {
       const dialog = this.querySelector("dialog");
       const image = dialog?.querySelector("img");
-      const button = dialog?.querySelector("button");
-      if (!dialog || !image || !button) {
+      if (!dialog || !image) {
         console.error("Reference gallery markup is incomplete.", this);
         return;
       }
       this.dialog = dialog;
       this.image = image;
       this.addEventListener("click", this.open);
-      dialog.addEventListener("click", this.backdrop);
-      dialog.addEventListener("keydown", this.keydown);
-      button.addEventListener("click", this.close);
     }
     disconnectedCallback() {
       this.removeEventListener("click", this.open);
-      this.dialog?.removeEventListener("click", this.backdrop);
-      this.dialog?.removeEventListener("keydown", this.keydown);
-      this.dialog
-        ?.querySelector("button")
-        ?.removeEventListener("click", this.close);
       this.dialog?.close();
     }
   }

@@ -1,27 +1,47 @@
 ---
 import type { ImageMetadata } from "astro";
-import frame from "../../assets/ComputerFrame.png";
+import frame from "../../assets/computer-frame.svg";
 import DesktopFooter from "./DesktopFooter.astro";
+import VideoPlayer from "./VideoPlayer.astro";
 
-interface Props {
-  src: ImageMetadata;
-  alt: string;
-}
+type Props = { alt: string } & (
+  | { type?: "image"; src: ImageMetadata }
+  | {
+      type: "video";
+      src: string;
+      width: number;
+      height: number;
+      poster?: ImageMetadata;
+      autoplay?: boolean;
+    }
+);
 
-const { src, alt } = Astro.props;
+const props = Astro.props;
 ---
 
 <figure class="computer-frame">
   <div class="screen">
-    <img
-      class="screen-content"
-      src={src.src}
-      alt={alt}
-      width={src.width}
-      height={src.height}
-      loading="lazy"
-      decoding="async"
-    />
+    {props.type === "video" ? (
+      <VideoPlayer
+        src={props.src}
+        label={props.alt}
+        width={props.width}
+        height={props.height}
+        poster={props.poster}
+        autoplay={props.autoplay}
+        framed
+      />
+    ) : (
+      <img
+        class="screen-content"
+        src={props.src.src}
+        alt={props.alt}
+        width={props.src.width}
+        height={props.src.height}
+        loading="lazy"
+        decoding="async"
+      />
+    )}
     <DesktopFooter />
   </div>
   <img

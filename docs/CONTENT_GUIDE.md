@@ -87,7 +87,11 @@ available for future use. The owner-approved `src/assets/desktop-footer.png` sup
 shared desktop taskbar beneath every framed screenshot. It is the unchanged
 2490 x 73 pasted image, including its static weather, apps, clock, and date.
 Replace this shared asset to update all footers; do not create per-page copies.
-The frame and screen originals remain unchanged. The separate redesign project
+The active frame is the shared static `src/assets/computer-frame.svg`, recreated
+from `src/assets/ComputerFrame.png` with the same canvas and screen opening.
+Keep the PNG as a reference and the screen/footer originals unchanged; do not
+reintroduce the raster frame or duplicate its vector artwork per page.
+The separate redesign project
 uses the additional DrC assets selected for that case study below.
 
 The About biography uses the owner-approved `src/assets/Random/Profile.jpg`
@@ -112,6 +116,43 @@ and passed to VideoPlayer. The URL resolver preserves Vite's existing
 deployment prefix instead of adding it twice.
 
 Decorative videos require `decorative`, are muted/looping/inline, expose a pause/play button, and stop under reduced motion; they must not convey information unavailable in adjacent text. They remain static posters without JavaScript. External videos with caption tracks require the media host to allow cross-origin access. Keep local files small and use external hosting for large video. Do not rely on Git LFS for GitHub Pages delivery.
+
+Videos inside ComputerFrame instead use its `type="video"` API with an imported
+`?url`, native `width`/`height`, and descriptive `alt`. They play muted and inline,
+loop indefinitely, and have no visible video controls or captions. Reduced
+motion and Escape pause playback; without JavaScript they remain still.
+Keep standalone VideoPlayer controls unchanged. The redesign's Chat placeholder
+is replaced with the approved `src/assets/DrC/DrCVision/Chat/Chat.mp4` replacement
+(2494 x 1474), retaining its shared desktop footer and adjacent explanatory copy.
+The Patients placeholder uses the approved
+`src/assets/DrC/DrCVision/PatientsPage.mp4` original (2494 x 1474) with the same
+framing and playback behavior.
+The individual Patient page placeholder uses the approved
+`src/assets/DrC/DrCVision/PatientPage.mp4` original (2494 x 1476), distinct from
+the Patients list video.
+The Tasks placeholder likewise uses the approved
+`src/assets/DrC/DrCVision/Tasks.mp4` original (2494 x 1474).
+
+For an enhancement/differentiator clip, put VideoPreview in InsightCard's named
+`media` slot with the approved `?url` import, an imported `poster`, and a descriptive
+`label`. Extract a lossless, native-size still from the same recording for the
+poster; do not capture a scaled laptop composition or re-encode the video.
+The thumbnail stays still inside ComputerFrame with a play affordance; activating
+it opens the shared fullscreen media overlay and immediately starts the framed,
+muted, control-free loop. Dismissal stops/resets playback. Reduced motion prevents
+unrequested animation but does not prevent explicit activation. Without JavaScript
+the thumbnail links directly to the original clip.
+The first Chat enhancement uses the approved
+`src/assets/DrC/DrCVision/Chat/ChatMini.mp4` original (2496 x 1476) and
+`ChatMiniPoster.png`, its lossless first frame. The second Chat enhancement uses
+the approved `src/assets/DrC/DrCVision/Chat/PatientContext.mp4` original
+(2496 x 1474) and its lossless first frame, `PatientContextPoster.png`.
+This card covers context, tools, and cross-patient chat together, without a
+separate third enhancement. The Chat differentiator uses the approved
+`src/assets/DrC/DrCVision/Chat/AddPrompt.mp4` original (2494 x 1474) with
+`AddPromptPoster.png`, its lossless first frame.
+The main Chat video remains a separate framed composition;
+other cards do not gain videos until supplied and approved.
 
 ## Flexible storytelling
 
@@ -144,6 +185,11 @@ It reuses DAC's hero-first introduction, full-width chapter waves, feature
 headings, numbered process headings, gutters, and section rhythm.
 Its nine product feature titles are unnumbered and use FeatureHeading's medium
 variant to match the Overview h3 subheaders.
+The eight features with introductory blurbs place that blue prose above their
+hero media, between the feature heading and the image, video, or placeholder.
+Both Patients introductory paragraphs stay together above its video; supporting
+media placeholders and cards follow the introduction. Navigation has no supplied
+blurb, so its carousel remains directly after its heading.
 The homepage original supplies its thumbnail and hero; no role, dates,
 tools, or skills are guessed. It is an actual design concept, not a fabricated
 demonstration project; only missing media is labeled as placeholder content.
@@ -151,8 +197,9 @@ demonstration project; only missing media is labeled as placeholder content.
 `src/content/dragon-copilot-redesign-media.ts` owns ordered local originals
 and alternatives from `src/assets/DrC/DrCVision`, `Audit`, and the author-added
 `DrCinspo` folder. Product screenshots use ComputerFrame. The Heidi patient-page
-comparison uses a bordered ReferenceGallery thumbnail inside its differentiator
-card, with the shared full-size overlay rather than a laptop frame. Its
+comparison uses a bordered ReferenceGallery thumbnail in its differentiator's
+named `media` slot, aligned at the right end like video thumbnails and stacked
+below the copy on mobile. It keeps the shared full-size overlay rather than a laptop frame. Its
 `showTitle={false}` omits the "Examples" label already contextualized by the copy.
 Navigation uses the existing ImageCarousel
 with `framed`; Microsoft alignment references use small ReferenceGallery
@@ -167,6 +214,9 @@ Non-italic bracketed directions are applied rather than printed. Pain-point
 and opportunity annotations become labeled InsightPills.
 Differentiator and enhancement entries use rounded InsightCards with their existing pill
 in the named `pill` slot; entries without an annotation do not gain one.
+Each card automatically starts with a bold singular "Differentiator" or
+"Enhancement" title, followed by its content and any pill. Do not add separate
+"Differentiators" or "Enhancements" group headings.
 Differentiators have a decorative left sparkle; enhancements use the
 `enhancement` variant with an upward-arrow icon. The supplied
 pain-point opportunities are grouped in one `opportunity` InsightCard per pain
@@ -176,10 +226,10 @@ their red/green pills keep their semantic colors. Eyebrow/title pairs are
 called callout headers, while content in cards is called callouts.
 All five opportunities remain in three lists (two, two, and one). The supplied
 three-click statistic receives a CaseStudyStat treatment, not a new metric.
-Italic bracketed prototype/chat/workflow notes remain recognizable, visibly
-labeled placeholders. The author also approved pending-media placeholders
-for the non-italic video directions, since video files are not yet supplied.
-No fake prototype, playback controls, or embedded external site is rendered.
+Remaining prototype and workflow notes stay recognizable, visibly labeled
+placeholders. Other video directions retain pending-media callouts until their
+corresponding files are supplied and approved. Do not render a fake prototype
+or embedded external site.
 The draft's repeated feature numbers are normalized to 1-9; small grammar
 edits do not add outcomes or achievements. Use the
 [project-page-layout skill](../.github/skills/project-page-layout/SKILL.md)

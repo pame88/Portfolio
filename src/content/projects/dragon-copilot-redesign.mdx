@@ -24,10 +24,21 @@ import ComputerFrame from "../../components/media/ComputerFrame.astro";
 import ImageCarousel from "../../components/media/ImageCarousel.astro";
 import ResponsiveImage from "../../components/media/ResponsiveImage.astro";
 import ReferenceGallery from "../../components/media/ReferenceGallery.astro";
+import VideoPreview from "../../components/media/VideoPreview.astro";
 import MediaPlaceholder from "../../components/media/MediaPlaceholder.astro";
 import InsightPill from "../../components/portfolio/InsightPill.astro";
 import InsightCard from "../../components/portfolio/InsightCard.astro";
 import CaseStudyStat from "../../components/portfolio/CaseStudyStat.astro";
+import chatVideo from "../../assets/DrC/DrCVision/Chat/Chat.mp4?url";
+import chatMiniVideo from "../../assets/DrC/DrCVision/Chat/ChatMini.mp4?url";
+import chatMiniPoster from "../../assets/DrC/DrCVision/Chat/ChatMiniPoster.png";
+import patientContextVideo from "../../assets/DrC/DrCVision/Chat/PatientContext.mp4?url";
+import patientContextPoster from "../../assets/DrC/DrCVision/Chat/PatientContextPoster.png";
+import addPromptVideo from "../../assets/DrC/DrCVision/Chat/AddPrompt.mp4?url";
+import addPromptPoster from "../../assets/DrC/DrCVision/Chat/AddPromptPoster.png";
+import patientsVideo from "../../assets/DrC/DrCVision/PatientsPage.mp4?url";
+import patientPageVideo from "../../assets/DrC/DrCVision/PatientPage.mp4?url";
+import tasksVideo from "../../assets/DrC/DrCVision/Tasks.mp4?url";
 import {
   navigationSlides,
   productImages,
@@ -125,8 +136,6 @@ import {
   />
   <div class="flow">
 
-    #### Enhancements
-
     <InsightCard variant="enhancement">
 
     Chats are shown directly in navigation for easy access.
@@ -145,8 +154,6 @@ import {
 
     <InsightPill slot="pill" kind="opportunity">Opportunity: Emphasize dictation as a central feature</InsightPill>
     </InsightCard>
-
-    #### Differentiators
 
     <InsightCard>
 
@@ -173,13 +180,12 @@ import {
 
 <Section>
   <FeatureHeading id="homepage" title="Homepage" variant="m" />
-  <ComputerFrame {...productImages.home} />
   <div class="flow">
 
     The homepage provides easy access to chat while surfacing only the most
     important and actionable information for the clinician at that moment.
 
-    #### Enhancements
+    <ComputerFrame {...productImages.home} />
 
     <InsightCard variant="enhancement">
 
@@ -193,8 +199,6 @@ import {
 
     <InsightPill slot="pill" kind="pain">Pain point: Dense UI</InsightPill>
     </InsightCard>
-
-    #### Differentiators
 
     <InsightCard>
 
@@ -219,35 +223,44 @@ import {
 
 <Section>
   <FeatureHeading id="chat" title="Chat" variant="m" />
-  <MediaPlaceholder label="[Video of chat alongside different pages, capabilities]" />
   <div class="flow">
 
     In this vision, chat is a more central part of the product. It serves
     as a powerful assistant that is always ready, always context-aware,
     but never distracting.
 
-    #### Enhancements
+    <ComputerFrame
+      type="video"
+      src={chatVideo}
+      alt="Dragon Copilot chat alongside different pages and capabilities."
+      width={2494}
+      height={1474}
+    />
 
     <InsightCard variant="enhancement">
 
     Chat is omnipresent and easily accessible without being distracting.
 
     <InsightPill slot="pill" kind="pain">Pain point: Chat is hard to discover</InsightPill>
+    <VideoPreview
+      slot="media"
+      src={chatMiniVideo}
+      poster={chatMiniPoster}
+      label="Dragon Copilot chat alongside different pages and capabilities."
+    />
     </InsightCard>
     <InsightCard variant="enhancement">
 
-    Extensions and patient context can be added directly in chat.
+    Context and tools can be added directly in chat, enabling cross-patient chat
 
     <InsightPill slot="pill" kind="pain">Pain point: Chat is limited</InsightPill>
+    <VideoPreview
+      slot="media"
+      src={patientContextVideo}
+      poster={patientContextPoster}
+      label="Context and tools can be added directly in chat, enabling cross-patient chat"
+    />
     </InsightCard>
-    <InsightCard variant="enhancement">
-
-    Cross-patient chat.
-
-    <InsightPill slot="pill" kind="pain">Pain point: Chat is limited</InsightPill>
-    </InsightCard>
-
-    #### Differentiators
 
     <InsightCard>
 
@@ -255,6 +268,12 @@ import {
     essentially shortcuts for prompting the AI.
 
     <InsightPill slot="pill" kind="opportunity">Opportunity to emphasize: Dictation power</InsightPill>
+    <VideoPreview
+      slot="media"
+      src={addPromptVideo}
+      poster={addPromptPoster}
+      label="Adding a prompt in Dragon Copilot chat."
+    />
     </InsightCard>
 
     #### Alignment with Microsoft
@@ -269,7 +288,6 @@ import {
 
 <Section>
   <FeatureHeading id="patients" title="Patients" variant="m" />
-  <MediaPlaceholder label="Video interacting with the patient list" />
   <div class="flow">
 
     The patient page is where the clinician will go for an overview of
@@ -281,7 +299,13 @@ import {
     each view, filtering, searching, and sorting enable the clinician to
     quickly find the patients they are looking for.
 
-    #### Enhancements
+    <ComputerFrame
+      type="video"
+      src={patientsVideo}
+      alt="Dragon Copilot patient list with schedule and needs-attention views, filtering, searching, and sorting."
+      width={2494}
+      height={1474}
+    />
 
     <InsightCard variant="enhancement">
 
@@ -297,8 +321,6 @@ import {
 
     <InsightPill slot="pill" kind="pain">Pain point: Dense and cumbersome UI</InsightPill>
     </InsightCard>
-
-    #### Differentiators
 
     <InsightCard>
 
@@ -321,7 +343,6 @@ import {
 
 <Section>
   <FeatureHeading id="patient-page" title="Patient page" variant="m" />
-  <MediaPlaceholder label="Video interacting with the patient page" />
   <div class="flow">
 
     The patient page is where the clinician goes to manage all things
@@ -330,7 +351,13 @@ import {
     showcasing any type of information the clinician might need at the
     click of a cursor.
 
-    #### Enhancements
+    <ComputerFrame
+      type="video"
+      src={patientPageVideo}
+      alt="Dragon Copilot individual patient page with patient-specific information and workflow tools."
+      width={2494}
+      height={1476}
+    />
 
     <InsightCard variant="enhancement">
 
@@ -349,8 +376,6 @@ import {
 
     </InsightCard>
 
-    #### Differentiators
-
     <InsightCard>
 
     Our patient page shows insights proactively generated by AI at the
@@ -367,6 +392,7 @@ import {
     several navigations, like Heidi's:
 
     <ReferenceGallery
+      slot="media"
       label="Heidi patient-page comparison"
       images={[productImages.competitorPatient]}
       showTitle={false}
@@ -379,7 +405,6 @@ import {
 
 <Section>
   <FeatureHeading id="tasks" title="Tasks" variant="m" />
-  <MediaPlaceholder label="Tasks video" />
   <div class="flow">
 
     Tasks are a new feature introduced in this vision, allowing clinicians
@@ -387,7 +412,13 @@ import {
     and reviewing documentation. This emphasizes Dragon Copilot's
     approach to being a holistic workflow support tool.
 
-    #### Enhancements
+    <ComputerFrame
+      type="video"
+      src={tasksVideo}
+      alt="Dragon Copilot tasks for tracking orders, labs, and documentation."
+      width={2494}
+      height={1474}
+    />
 
     <InsightCard variant="enhancement">
 
@@ -395,8 +426,6 @@ import {
     parity with competitors.
 
     </InsightCard>
-    #### Differentiators
-
     <InsightCard>
 
     AI proactively suggests tasks that are relevant, specific, and important.
@@ -414,8 +443,6 @@ import {
 
 <Section>
   <FeatureHeading id="library" title="Library" variant="m" />
-  <ComputerFrame {...productImages.library} />
-  <MediaPlaceholder label="Video of adding prompts from the input" />
   <div class="flow">
 
     Library is where clinicians keep their voice objects and shortcuts:
@@ -424,7 +451,8 @@ import {
     "Draft AVS" to quickly generate a standardized After Visit Summary,
     rather than explaining the instructions in detail every time.
 
-    #### Enhancements
+    <ComputerFrame {...productImages.library} />
+    <MediaPlaceholder label="Video of adding prompts from the input" />
 
     <InsightCard variant="enhancement">
 
@@ -433,8 +461,6 @@ import {
 
     <InsightPill slot="pill" kind="pain">Pain points: Confusing IA, High clicks</InsightPill>
     </InsightCard>
-
-    #### Differentiators
 
     <InsightCard>
 
@@ -455,14 +481,13 @@ import {
 
 <Section>
   <FeatureHeading id="templates" title="Templates" variant="m" />
-  <ComputerFrame {...productImages.templates} />
-  <MediaPlaceholder label="Video or image of applying a section template to a section" />
   <div class="flow">
 
     Templates are used by clinicians to generate the same document many
     times, using the same customized format.
 
-    #### Enhancements
+    <ComputerFrame {...productImages.templates} />
+    <MediaPlaceholder label="Video or image of applying a section template to a section" />
 
     <InsightCard variant="enhancement">
 
@@ -471,8 +496,6 @@ import {
 
     <InsightPill slot="pill" kind="pain">Pain point: Dense and cumbersome UI</InsightPill>
     </InsightCard>
-
-    #### Differentiators
 
     <InsightCard>
 
@@ -492,13 +515,12 @@ import {
 
 <Section>
   <FeatureHeading id="workflows" title="Workflows" variant="m" />
-  <MediaPlaceholder label="[Video: New workflow, running workflow]" />
   <div class="flow">
 
     Workflows are used by clinicians to automate task sequences frequently
     employed in their day-to-day workflow.
 
-    #### Enhancements
+    <MediaPlaceholder label="[Video: New workflow, running workflow]" />
 
     <InsightCard variant="enhancement">
 
@@ -508,8 +530,6 @@ import {
 
     <InsightPill slot="pill" kind="pain">Pain point: Automation is inflexible and cumbersome to manage</InsightPill>
     </InsightCard>
-
-    #### Differentiators
 
     <InsightCard>
 

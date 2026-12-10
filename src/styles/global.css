@@ -211,6 +211,9 @@ button {
 }
 
 @media (--tablet) {
+  .insight-card--media {
+    grid-template-columns: minmax(0, 1fr) calc(var(--space-32) * 2);
+  }
   .about-intro {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     gap: var(--space-16);

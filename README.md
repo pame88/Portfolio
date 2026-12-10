@@ -38,6 +38,8 @@ For root/custom-domain hosting use `BASE_PATH="/"`. Do not put the repository pa
 
 ## Project requirements
 
+- [Portfolio constitution](docs/constitution.md)
+- [Site specification](docs/SITE_SPECIFICATION.md)
 - [Architecture and product requirements](docs/ARCHITECTURE.md)
 - [Design tokens and responsive rules](docs/DESIGN_SYSTEM.md)
 - [Component APIs and composition](docs/COMPONENTS.md)

@@ -140,6 +140,9 @@ or `m`). All four Dragon Admin Center
 features share it, including the heading inside FeatureHighlight. It pairs
 the large h3 heading scale with the shared "Feature highlight" label styling,
 without a subsection rule. Other feature sections keep their existing body layouts.
+Stacked feature sections place their existing introductory prose before the hero
+image, video, carousel, or placeholder, with cards afterwards. Keep this order
+in the DOM using the existing flow wrapper rather than CSS reordering.
 Dragon Copilot Redesign uses unnumbered titles and `variant="m"` to match its
 Overview h3 subheaders, retaining the shared label and feature spacing.
 Optional `label` overrides the default "Feature highlight" eyebrow, and `as`
@@ -158,8 +161,26 @@ eyebrow/title spacing are unchanged.
 
 ## ComputerFrame
 
-Accepts an imported image `src` and descriptive `alt`. Layers the original
-image inside the approved ComputerFrame artwork as one responsive figure.
+Accepts an imported image `src` and descriptive `alt`. For video, set
+`type="video"`, import the original with `?url`, and supply its native `width`
+and `height`; `alt` provides the video's accessible label. Layers the original
+media inside the approved ComputerFrame artwork as one responsive figure.
+The shared artwork is `src/assets/computer-frame.svg`, a static vector recreation
+of the original rounded black lid, camera, angled glass reflection, and silver
+base. It retains the original 19755 x 11791 canvas and screen opening
+(x: 2400, y: 674, width: 14975, height: 9340), so screen/footer positioning is
+unchanged. The original `ComputerFrame.png` remains source reference only.
+SVG gradients and artwork-only material colors belong to this asset, not UI
+tokens. It contains no embedded raster, animation, or script. Loading it as a
+decorative image isolates its SVG IDs across multiple frames.
+Framed videos reuse VideoPlayer's playback handling, play muted and inline,
+loop indefinitely, and show no native controls, custom buttons, or caption.
+They pause for reduced motion and when Escape is pressed; an accessible
+description announces the Escape shortcut. With JavaScript disabled they
+remain still. Standalone videos keep their existing controls and captions.
+Set `autoplay={false}` for an on-demand framed video: it uses no preload and
+stays paused until its owner explicitly starts it. An optional imported `poster`
+provides a still while loading. VideoPreview owns opening and stopping this mode.
 Source dimensions reserve the frame's aspect ratio. The screenshot uses contain
 within the screen area above the shared DesktopFooter, without cropping or
 stretching. Screenshots use their natural width-relative height, shrinking only
@@ -180,7 +201,9 @@ the supplied frame's native dimensions and must be remeasured if it changes.
 DesktopFooter owns the approved taskbar image and matching artwork-only backing,
 rather than interface tokens. ComputerFrame owns the black
 `--art-screen-surface`, an artwork-only exception, not a new interface color.
-The frame is decorative and all three images load lazily. The shared components
+The frame is decorative and images load lazily. Inline framed video reserves its
+original aspect ratio, uses metadata preload, and preserves the same screen/footer
+fit as images without re-encoding. The shared components
 remain available for future screens; DAC no longer includes the closing frame.
 
 DesktopFooter has no props, scripts, or per-instance overrides. Changes to its
@@ -232,6 +255,33 @@ internal dialog scrolling. Neither the page nor the dialog shows a scrollbar,
 and no empty scrollbar gutter is reserved. Dismissal restores normal scrolling at the original page position;
 the lock also releases when an open gallery is removed.
 
+## MediaOverlay and VideoPreview
+
+MediaOverlay is the shared native dialog shell used by ReferenceGallery and
+VideoPreview. It accepts `label`, `closeLabel`, and slotted media. It owns the
+transparent, borderless presentation, 80%-opaque dark-sand backdrop, white X
+and focus outline (`--overlay-close-ink`), 48px dismiss target, Escape/backdrop
+dismissal, and scrollbar-free root scroll lock. Native dialog provides focus
+containment and return. Media owners call `showModal()` and handle media cleanup.
+
+VideoPreview accepts an approved video `src`, imported `poster`, and descriptive
+`label`. The poster is a lossless, native-size freeze frame extracted from that
+same video, not another recording or an autoplaying thumbnail. Both thumbnail
+and expanded playback compose ComputerFrame and its shared desktop footer.
+A 64px translucent dark-sand brown circle (75% opacity) with a solid white play
+triangle with visibly rounded corners overlays the thumbnail. Its accessible,
+keyboard-focusable link opens the original video
+without JavaScript or on modified activation.
+
+Ordinary activation opens MediaOverlay and immediately plays from the beginning,
+muted, inline, looping, and without video controls. The closed dialog never
+autoplays or preloads the clip. Explicit activation can play under reduced motion;
+switching to reduced motion pauses it without automatically resuming.
+Close, Escape, backdrop dismissal, and removal stop/reset the video and release
+the scroll lock. Reopening starts from the beginning. Playback rejection is
+logged and exposes a readable notice with an original-file fallback link.
+Expanded frames fit within both viewport dimensions without cropping or scrolling.
+
 ## Callouts and annotations
 
 Content in a card is a **callout**; its surrounding eyebrow/title pair is a
@@ -241,16 +291,25 @@ text, icons, links, focus, and border. Their red/green annotation pills retain
 their semantic colors. Statistic and pending-media callouts keep their existing
 blue treatment; the beige change applies only to InsightCard.
 
-InsightCard wraps differentiator or enhancement copy with an optional named `pill` slot
-containing the existing InsightPill. It uses the shared surface, border,
+InsightCard automatically places a bold singular "Differentiator" or
+"Enhancement" title above its copy according to its variant; do not add separate
+plural group headings. It wraps copy with an optional named `pill` slot
+and uses an 8px (`--space-2`) gap between its title and following content.
+The pill slot contains the existing InsightPill. It uses the shared surface, border,
 spacing, and 16px `--radius-card` token. Copy fills the available card width;
 the pill sits beneath it at every viewport size, aligned to the copy's left
 edge after the icon, with a shared 8px vertical gap. Untagged entries remain
 full-width cards without inventing annotations.
+The optional named `media` slot accepts VideoPreview or ReferenceGallery. At the shared tablet
+breakpoint it occupies a 256px right-hand column beside the copy/pill group;
+on narrow screens it stacks below that group, right-aligned and shrinking to fit.
+Content aligns to the column's right edge: videos fill the column, while a
+single ReferenceGallery thumbnail retains its existing size and focus padding.
+Cards without media retain their existing full-width copy and spacing.
 Its `variant` defaults to `differentiator`, with a decorative outlined sparkle
 on the left. Set `variant="enhancement"` for the same card with an upward-arrow
 icon. Icons inherit existing ink, reserve their width, and remain hidden from
-assistive technology; text headings communicate the category.
+assistive technology; each card's bold title communicates the category.
 Use `variant="opportunity"` to group a pain point's opportunities in one
 beige callout with dark-beige ink and the same upward-arrow icon. Put the bold title
 "Opportunities to improve" and its list inside the card. The redesign has three
