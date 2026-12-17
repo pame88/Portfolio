@@ -12,7 +12,7 @@ interface Props {
 const {
   id,
   title,
-  variant = "l",
+  variant = "m",
   as: Tag = "h3",
   label = "Feature highlight",
 } = Astro.props;
@@ -33,7 +33,8 @@ const {
   .feature-heading {
     display: grid;
     gap: var(--space-3);
-    margin-block: var(--space-callout);
+    margin-block-start: var(--space-callout);
+    margin-block-end: calc(var(--space-callout) / 2);
     scroll-margin-block-start: var(--space-8);
   }
 

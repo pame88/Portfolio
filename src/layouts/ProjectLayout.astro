@@ -24,86 +24,85 @@ const {
   tags,
 } = project.data;
 const socialImage = project.data.thumbnail.src;
-const heroFirst = introLayout === "hero-first";
-const metadata = [
+const showCategory = introLayout === "standard";
+const pillGroups = [
   { label: "Role", values: role },
+  { label: "Tools", values: tools },
+  { label: "Skills", values: tags },
   { label: "Timeline", values: timeline ? [timeline] : [] },
   { label: "Collaborators", values: collaborators },
-  { label: "Tools", values: tools },
 ].filter(({ values }) => values.length > 0);
-const pillGroups = [...metadata, { label: "Skills", values: tags }].filter(
-  ({ values }) => values.length > 0,
-);
 ---
 
 <BaseLayout title={title} description={description} image={socialImage.src}>
   <div class="project-intro">
     <Section>
-      {(!heroFirst || placeholder) && (
-        <p class="type-label eyebrow">
-          {placeholder ? "Placeholder project" : ""}
-          {!heroFirst && (
-            <>
-              {placeholder ? " / " : ""}
-              {category === "work" ? "UX & product design" : "Other project"}
-            </>
-          )}
-        </p>
-      )}
-      <Heading
-        as="h1"
-        variant="xl"
-        tone={category === "work" ? "blue" : "magenta"}
+      <div
+        class:list={["project-hero", { "project-hero--media": !!heroMedia }]}
       >
-        {title}
-      </Heading>
-      <Text size="l" tone="secondary" variant="subtitle">
-        {description}
-      </Text>
-      {!heroFirst && metadata.length > 0 && (
-        <dl>
-          {metadata.map(({ label, values }) => (
-            <div>
-              <dt class="type-label">{label}</dt>
-              <dd>{values.join(", ")}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-      {!heroFirst && tags.length > 0 && (
-        <p class="type-caption secondary">{tags.join(" / ")}</p>
-      )}
-      {heroMedia && (
-        <div class="hero-media">
-          {heroMedia.type === "image" ? (
-            <ResponsiveImage src={heroMedia.src} alt={heroMedia.alt} priority />
-          ) : (
-            <VideoPlayer
-              src={heroMedia.src}
-              poster={heroMedia.poster}
-              label={heroMedia.label}
-              captions={heroMedia.captions}
-              transcript={heroMedia.transcript}
-            />
+        <div class="project-copy flow">
+          {(showCategory || placeholder) && (
+            <p class="type-label eyebrow">
+              {placeholder ? "Placeholder project" : ""}
+              {showCategory && (
+                <>
+                  {placeholder ? " / " : ""}
+                  {category === "work"
+                    ? "UX & product design"
+                    : "Other project"}
+                </>
+              )}
+            </p>
+          )}
+          <Heading
+            as="h1"
+            variant="xl"
+            tone={category === "work" ? "blue" : "magenta"}
+          >
+            {title}
+          </Heading>
+          <Text size="l" tone="secondary" variant="subtitle">
+            {description}
+          </Text>
+          {pillGroups.length > 0 && (
+            <dl class="project-details">
+              {pillGroups.map(({ label, values }) => (
+                <div>
+                  <dt class="type-label">{label}</dt>
+                  <dd>
+                    <ul class="pill-list" role="list">
+                      {values.map((value) => (
+                        <li class="metadata-pill type-caption color-pair color-pair--sky">
+                          {value}
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              ))}
+            </dl>
           )}
         </div>
-      )}
-      {heroFirst && pillGroups.length > 0 && (
-        <dl class="project-details color-pair color-pair--sand">
-          {pillGroups.map(({ label, values }) => (
-            <div>
-              <dt class="type-label">{label}</dt>
-              <dd>
-                <ul class="pill-list" role="list">
-                  {values.map((value) => (
-                    <li class="metadata-pill type-caption">{value}</li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-          ))}
-        </dl>
-      )}
+        {heroMedia && (
+          <div class="hero-media">
+            {heroMedia.type === "image" ? (
+              <ResponsiveImage
+                src={heroMedia.src}
+                alt={heroMedia.alt}
+                priority
+              />
+            ) : (
+              <VideoPlayer
+                src={heroMedia.src}
+                poster={heroMedia.poster}
+                label={heroMedia.label}
+                captions={heroMedia.captions}
+                transcript={heroMedia.transcript}
+              />
+            )}
+          </div>
+        )}
+      </div>
     </Section>
   </div>
   <div class="project-content">
@@ -128,6 +127,9 @@ const pillGroups = [...metadata, { label: "Skills", values: tags }].filter(
   }
   .project-details > div {
     min-width: 0;
+  }
+  .project-details dt {
+    color: var(--color-ocean-dark);
   }
   .project-details dd {
     margin-block-start: var(--space-2);

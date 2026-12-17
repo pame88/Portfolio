@@ -52,22 +52,27 @@ override the surface's matching ink. See [Design system](DESIGN_SYSTEM.md).
 
 Role strings and arrays normalize to a list, so each role receives its own pill.
 Shared `pill-list` and `metadata-pill` styles keep project metadata and homepage
-skills visually consistent. Labeled project pill groups use the shared sand
-color pair: dark-beige titles, pill text, and borders on light-beige fills.
-Homepage skill pills use the same pair.
+skills visually consistent. Labeled project pill groups use ocean-blue titles
+on the page canvas, with the shared sky color pair on individual pills:
+ocean-blue text and borders on pale-blue fills. Homepage skill pills use the
+same pair. Keep the space between groups on the page canvas rather than filling
+the entire metadata block blue. Footer and semantic annotation colors stay unchanged.
 
-Frontmatter can opt into `introLayout: hero-first` to omit the category
-eyebrow and place labeled metadata pill groups below the hero. Role, tools,
-and skill tags use the existing typed fields; optional timeline and
-collaborators appear when supplied. Empty groups are omitted, and the
-placeholder warning is retained for demonstration entries. Without a hero,
-metadata follows the introduction. Dragon Admin Center opts in; the
-standard layout keeps metadata and tags above the hero.
+All project introductions use the shared `project-hero` composition. At tablet
+widths and above, title, description, and metadata sit in the left column,
+with hero media centered in the right column. Role, Tools, and Skills appear
+under the description as labeled pill groups, followed by any supplied Timeline
+or Collaborators. Empty groups are omitted. On mobile, the same DOM order
+stacks title, description, metadata, then hero. Without hero media, the copy
+uses the full width without reserving an empty column.
+The existing `introLayout: hero-first` value now only omits the category eyebrow;
+`standard` retains it. Both use the same composition and pill styling, and
+demonstration entries retain their placeholder warning.
 
 ProjectLayout wraps its introduction in `project-intro`. At tablet widths and
-above, shared styles reduce introduction spacing and center hero images with
-the viewport-relative `--height-project-hero` cap. Mobile sizing and body media
-are unchanged; source dimensions and uncropped image proportions are retained.
+above, shared styles retain compact introduction spacing and the
+viewport-relative `--height-project-hero` cap. Source dimensions and uncropped
+image proportions are retained; body media is unchanged.
 Project content follows the introduction without a divider line. Other shared
 rules remain unchanged.
 
@@ -77,11 +82,17 @@ Accepts stable `id`, `title`, short structural `label`, optional `as`
 (`h2` default, or `h3`), and `tone` (`blue` default, `pink`, or `violet`).
 Composes Heading. Chapters use original pale-blue wave lines behind
 ocean-blue labels and titles on the off-white canvas, rather than filled
-panels. Three overlapping, evenly phase-displaced wave bands keep the overall
-height relatively consistent across the viewport. Irregular line spacing
-and subtle drift and curvature let strands gather, fan out, and cross rather
-than repeat as parallel offsets. A stable value derived from `id` shifts
-the composition without client-side state or randomness. Every motif is 288px high;
+panels. Chapter headers have a transparent background with no background image
+of their own, allowing the existing page canvas and texture to show through.
+Three overlapping wave bands combine broad swells, slower bends, and small
+ripples rather than repeating an identical crest. Their wavelengths, amplitudes,
+and phases vary slightly by chapter, while uneven strand spacing gathers and
+fans along each curve. Taller swells and a wider strand fan give the artwork
+more vertical spread without increasing the header height or margins.
+`chapterWavePaths` derives the contours from `id` at build
+time, so each chapter has distinct, stable geometry without client-side state.
+It reuses the tide artwork's pure cubic-curve helper for smooth joins; the
+homepage tide's geometry and behavior are unchanged. Every motif is 288px high;
 header content may grow at large text sizes without clipping. Artwork is
 aria-hidden, nonfocusable, static, and cannot intercept pointer events.
 Use `slot="heading"` as a direct child of Section for full-width chapter
@@ -93,7 +104,10 @@ the requested blue pairing instead of the earlier multicolor panels.
 
 `SectionHeading as="h3"` is a **section header**, such as "Current pain points."
 Section headers use ocean-blue text on off-white, with no top rule or
-top padding. A narrative section extends from one section header to the next
+top padding. They share callout headers' two body-text line-heights above and
+one below, including when followed by a nested flow wrapper.
+A directly following plain heading does not add its own top margin.
+A narrative section extends from one section header to the next
 (or the end of its chapter/page), even when it contains multiple layout Sections
 and feature/pain-point callout headers.
 Place `SectionDivider` after all of that section's content, before the next
@@ -135,14 +149,17 @@ Dragon Admin Center uses this composition for its environment picker.
 Its responsive rules share the global tablet block so custom media resolves
 against the token stylesheet, as it does for project grids.
 
-`FeatureHeading` accepts stable `id`, `title`, and optional `variant` (`l` default,
-or `m`). All four Dragon Admin Center
-features share it, including the heading inside FeatureHighlight. It pairs
-the large h3 heading scale with the shared "Feature highlight" label styling,
+`FeatureHeading` accepts stable `id`, `title`, and optional `variant` (`m` default,
+or explicit `l` for the larger scale). All four Dragon Admin Center
+features share the standard medium treatment, including the heading inside
+FeatureHighlight. It pairs
+the medium sans-serif heading scale with the shared "Feature highlight" label styling,
 without a subsection rule. Other feature sections keep their existing body layouts.
 Stacked feature sections place their existing introductory prose before the hero
 image, video, carousel, or placeholder, with cards afterwards. Keep this order
 in the DOM using the existing flow wrapper rather than CSS reordering.
+Within each card list, put all differentiators first, then enhancements,
+then Microsoft alignment, retaining the relative order within each category.
 Dragon Copilot Redesign uses unnumbered titles and `variant="m"` to match its
 Overview h3 subheaders, retaining the shared label and feature spacing.
 Optional `label` overrides the default "Feature highlight" eyebrow, and `as`
@@ -151,13 +168,98 @@ The redesign's three unnumbered pain points use `label="Pain point"`, `as="h4"`,
 and `variant="m"` to match its feature headings.
 
 Eyebrow/title pairs are **callout headers**, not card callouts. They have
-exactly two body-text line-heights of external
-space above and below; chapter headers use four above and two below. The shared `--space-callout`
+two body-text line-heights of external space above and one below;
+section headers use the same spacing, and chapter headers keep four above
+and two below. The shared `--space-callout`
 and `--space-chapter` tokens derive from body size and leading. Adjacent headers
 share the larger gap through normal block-margin collapsing rather than adding
 their margins. Nested flow wrappers and the media-left FeatureHighlight keep
 the same rhythm without extra Section padding. Chapter artwork and internal
 eyebrow/title spacing are unchanged.
+
+## CaseStudyContents
+
+Accepts `items: readonly { id: string; title: string }[]` in chapter order.
+Place it inside Section before the first chapter. Dragon Copilot Redesign
+links to Overview, Prototype, The product, and The process from this position,
+not from inside Overview. Dragon Admin Center uses the same component before
+Product overview, linking to Product overview, The design, and The process
+instead of the former two-link bullet list.
+The labeled navigation uses a semantic ordered list and native fragment links.
+An unfilled horizontal rail connects decorative ocean-blue moon phases, with
+centered uppercase caption-sized chapter labels below. Equal-width columns and wrapping
+labels preserve the horizontal arrangement on mobile without private breakpoints.
+Thin shared sand rules connect the markers without crossing them or the labels.
+Moons grow from 10% illuminated area to a full circle in equal increments across
+the chapter count (10%, 40%, 70%, 100% for four chapters). Each path combines an
+outer semicircle and an elliptical terminator; a single chapter gets a full moon.
+The moon shapes are static, aria-hidden, and nonfocusable; their shape indicates
+chapter order, not active progress. Link targets are at least 48px tall with
+visible keyboard focus. Without JavaScript the unfilled full-width rail and
+native fragment links remain usable.
+
+A native custom element tracks the last chapter heading above the viewport's
+upper third (defaulting to the first). The current link gets `aria-current="location"`
+and, only while floating, a medium-weight label; inactive moons then fade to 40%
+opacity and labels to 90%, preserving readable text and unfaded focus rings.
+The inline rail keeps every chapter fully opaque. When the rail's original top
+crosses the viewport top, it becomes a centered fixed pill 16px from the top.
+The pill uses the off-white page surface, ocean-blue border, smaller 16px moons,
+and 48px link targets; its compact labels stay accessible through link names.
+Hover or keyboard-visible focus expands it to the full shared page width and
+restores 24px moons, labels, and connectors. Leaving hover/focus collapses it.
+The original measured height is reserved to prevent scroll jumps, and scrolling
+back above the original position restores the inline rail. A frame-throttled
+scroll handler and ResizeObserver maintain state without React, animation, or
+dependencies; disconnect removes listeners, pending frames, and fixed state.
+
+## IconList
+
+Accepts `items: readonly { title: string; description: string }[]` and optional `icon: "goal" | "pin"` (default
+`"goal"`). It renders a semantic list with a decorative Fluent System Icons
+Target Arrow 24 Regular icon beside goals, or a heading-sized pain pill for `icon="pin"`.
+Dragon Copilot Redesign uses it for the Overview's three goals and three pain points.
+Use this Fluent icon for goal lists site-wide, not a custom-drawn substitute.
+The official SVGs live in `src/assets/icons/target-arrow.svg` and `pin.svg`, with their
+MIT notice in the adjacent `LICENSE.txt`. Its geometry is unchanged; only
+the fill uses `currentColor` for ocean-blue `--color-goal-icon` ink or
+the pain pill's dark-red ink for the pin variant.
+Source: [Microsoft Fluent System Icons](https://github.com/microsoft/fluentui-system-icons/blob/main/assets/Target%20Arrow/SVG/ic_fluent_target_arrow_24_regular.svg).
+Pin source: [Fluent Pin 24 Regular](https://github.com/microsoft/fluentui-system-icons/blob/main/assets/Pin/SVG/ic_fluent_pin_24_regular.svg).
+Icons remain 24px. Shared spacing tokens provide a 16px icon/text gap;
+the shared project grid supplies its 32px item gap.
+wrapped text stays aligned after the icon. The list retains its accessible list
+role when markers are removed. Goal icons are hidden; pill icons have accessible
+category labels. All icons are nonfocusable.
+Preserve approved wording; DrC bullet items, including goals and pain points,
+omit terminal periods. Do not restyle unrelated bullet lists
+or add card backgrounds, JavaScript, or dependencies.
+
+Each semantic list item contains an h4 title and a short non-italic body description,
+with an 8px (`--space-2`) gap between them. The titles match opportunity-type titles and
+retain the body font, `--type-heading-s` size, medium
+weight, heading line-height, and tracking. Descriptions use existing case-study
+content, not new claims. The list reuses `project-grid project-grid--three`:
+three desktop columns, two tablet columns, and one mobile column.
+DrC's Goals and Pain points h3 headings retain their original size and style.
+Opportunity types use `project-grid project-grid--three` with one `flow` group
+per type: three columns on desktop, two on tablet, and one on mobile. Preserve
+the type order, italic introductions, and all supplied items. Group each title
+and italic introduction in an `opportunity-intro` wrapper within its `flow` group: there is
+an 8px (`--space-2`) gap between them, while the list retains its shared flow gap.
+For all three Overview groups, shared flow styling leaves 48px (`--space-12`)
+between the h3 section title and its three-column grid, increased from 24px.
+
+Opportunity h4 titles contain `InsightPill size="heading"` with the corresponding
+Fluent Sparkle, Arrow Trending, and Megaphone 24 Regular icons for differentiate,
+enhance, and emphasize. These vendored SVGs retain their official geometry and
+the adjacent MIT notice. They share the lists' 24px size and 16px icon/text gap,
+with the pill's dark-green ink and pale-green surface. Pain h4 titles use the
+same size with the red pair. Italic introductions sit outside the pills directly below the headings,
+using the same dark-green ink through `opportunity-intro`,
+with an 8px (`--space-2`) gap. Sources: [Sparkle](https://github.com/microsoft/fluentui-system-icons/blob/main/assets/Sparkle/SVG/ic_fluent_sparkle_24_regular.svg),
+[Arrow Trending](https://github.com/microsoft/fluentui-system-icons/blob/main/assets/Arrow%20Trending/SVG/ic_fluent_arrow_trending_24_regular.svg),
+and [Megaphone](https://github.com/microsoft/fluentui-system-icons/blob/main/assets/Megaphone/SVG/ic_fluent_megaphone_24_regular.svg).
 
 ## ComputerFrame
 
@@ -226,30 +328,50 @@ keep controls off artwork and captions. Controls do not wrap and are omitted
 for one image. There is no autoplay or animated scrolling. Without JavaScript,
 all slides remain scrollable and nonfunctional buttons stay hidden.
 
+Inline carousel chevrons, captions/descriptions, and keyboard focus use
+shared dark-sand brown, including framed captions and ResponsiveImage
+figcaptions. Hover and disabled endpoints retain brown ink; disabled controls
+remain semantically disabled. Standalone image captions are unchanged.
+
 Set optional `framed` to render each slide through ComputerFrame with the
 shared DesktopFooter. Captions remain outside the laptop. The default stays
 unframed, so DAC's already-framed originals and existing galleries are unchanged.
+Set `overlay` only inside MediaOverlay: originals fit the viewport without
+cropping, and chevrons inherit the overlay's white control ink and focus.
+Disabled endpoint chevrons are hidden while preserving their side rails.
 
 ## ReferenceGallery
 
 Accepts `label` and a nonempty `images` array of imported `src` and descriptive
 `alt`. Optional `showTitle` defaults to true; set it to false for an inline
 comparison already introduced by its card copy, as with the Heidi reference.
-An "Examples" label introduces small thumbnails with shared dark-beige
+Set `compact` for alignment examples: thumbnail content is 96px wide and
+64px high instead of 128px by 96px, retaining padding and focus space.
+Set `framed` for screenshot media inside cards: thumbnails use ComputerFrame
+and its shared desktop footer, filling the existing card media column with
+focus padding rather than the small bordered reference tiles. Use
+`showTitle={false}` when the card already supplies context. Activation expands
+the unchanged screenshot original through the same accessible overlay; it does
+not rasterize or enlarge the laptop composition. Do not use a bare
+ComputerFrame in a card when the image needs expansion.
+An ocean-blue "Examples" label introduces small thumbnails with shared ocean-blue
 outlines and rounded corners in a horizontally scrollable row. Native links
 open the full-resolution originals without JavaScript; a custom element
 progressively enhances ordinary activation to a native modal dialog with a
-dimmed dark-beige backdrop and just the original image, with no solid dialog
+dimmed ocean-blue backdrop and an existing ImageCarousel of originals, with no solid dialog
 fill or border. A white X icon with no button fill or border at
 the viewport's top right keeps a 48px target, an accessible "Close image" label,
 and white keyboard focus against the darker backdrop. Thumbnail focus
-uses dark beige. Escape has an explicit dismissal handler for
+uses ocean blue. Escape has an explicit dismissal handler for
 embedded browser support; focus containment and focus return use native dialog
 behavior. Clicking the backdrop also dismisses the view. Every instance
 owns its own dialog; no duplicated IDs or external dependencies are needed.
-The backdrop uses existing dark-sand ink at 80% opacity. Titles, thumbnail
-borders, and backdrop retain the shared beige scheme. The close icon and its
-focus outline use the documented component-local white exception.
+The backdrop uses existing ocean-blue ink at 80% opacity. Titles, thumbnail
+borders, and backdrop use the shared ocean token. The close icon and its
+focus outline use the documented component-local white exception, as do
+multi-image chevrons. The expanded view starts at the selected thumbnail;
+Previous/Next image, track arrow keys, Home/End, and endpoint states reuse
+ImageCarousel. Single-image examples have no navigation controls.
 An open example locks root scrolling through `:has(dialog[open])` and prevents
 internal dialog scrolling. Neither the page nor the dialog shows a scrollbar,
 and no empty scrollbar gutter is reserved. Dismissal restores normal scrolling at the original page position;
@@ -259,7 +381,7 @@ the lock also releases when an open gallery is removed.
 
 MediaOverlay is the shared native dialog shell used by ReferenceGallery and
 VideoPreview. It accepts `label`, `closeLabel`, and slotted media. It owns the
-transparent, borderless presentation, 80%-opaque dark-sand backdrop, white X
+transparent, borderless presentation, 80%-opaque ocean-blue backdrop, white X
 and focus outline (`--overlay-close-ink`), 48px dismiss target, Escape/backdrop
 dismissal, and scrollbar-free root scroll lock. Native dialog provides focus
 containment and return. Media owners call `showModal()` and handle media cleanup.
@@ -285,22 +407,25 @@ Expanded frames fit within both viewport dimensions without cropping or scrollin
 ## Callouts and annotations
 
 Content in a card is a **callout**; its surrounding eyebrow/title pair is a
-**callout header**. InsightCard callouts (differentiators, enhancements, and
-opportunities) all use the shared sand pair: light beige fill with dark-beige
+**callout header**. InsightCard callouts (differentiators, enhancements, Microsoft
+alignment, and opportunities) all have no fill, with shared ocean-blue
 text, icons, links, focus, and border. Their red/green annotation pills retain
 their semantic colors. Statistic and pending-media callouts keep their existing
-blue treatment; the beige change applies only to InsightCard.
+blue treatment. The unfilled blue-outline card treatment applies to every InsightCard variant.
 
 InsightCard automatically places a bold singular "Differentiator" or
 "Enhancement" title above its copy according to its variant; do not add separate
 plural group headings. It wraps copy with an optional named `pill` slot
 and uses an 8px (`--space-2`) gap between its title and following content.
-The pill slot contains the existing InsightPill. It uses the shared surface, border,
+The pill slot contains one or more InsightPills, wrapping with an 8px gap. It uses the shared surface, border,
 spacing, and 16px `--radius-card` token. Copy fills the available card width;
 the pill sits beneath it at every viewport size, aligned to the copy's left
 edge after the icon, with a shared 8px vertical gap. Untagged entries remain
 full-width cards without inventing annotations.
-The optional named `media` slot accepts VideoPreview or ReferenceGallery. At the shared tablet
+The optional named `media` slot accepts VideoPreview or ReferenceGallery.
+For framed stills, use ReferenceGallery with `framed`, as in the patient
+documentation/context enhancement, so the image remains expandable.
+At the shared tablet
 breakpoint it occupies a 256px right-hand column beside the copy/pill group;
 on narrow screens it stacks below that group, right-aligned and shrinking to fit.
 Content aligns to the column's right edge: videos fill the column, while a
@@ -311,14 +436,34 @@ on the left. Set `variant="enhancement"` for the same card with an upward-arrow
 icon. Icons inherit existing ink, reserve their width, and remain hidden from
 assistive technology; each card's bold title communicates the category.
 Use `variant="opportunity"` to group a pain point's opportunities in one
-beige callout with dark-beige ink and the same upward-arrow icon. Put the bold title
+unfilled callout with ocean-blue ink and the same upward-arrow icon. Put the bold title
 "Opportunities to improve" and its list inside the card. The redesign has three
 such cards, with two, two, and one opportunities respectively. Card variants
 differ by their content and icons, not their fill color.
+Use `variant="alignment"` for the automatic "Alignment with Microsoft" title
+and decorative four-pane icon. Keep all alignment prose inside the card and
+put its existing ReferenceGallery in the named `media` slot.
+Unlike other card media, alignment examples render below the description,
+aligned to its left edge at every viewport size; use ReferenceGallery's
+`compact` option. Other card variants retain their right-hand media column.
 
 InsightPill accepts `kind="pain"` or `kind="opportunity"` and slotted text.
-Its required text label communicates meaning beyond color. Pain pills use
-the documented red semantic pair; opportunities reuse the existing grass pair.
+Its optional `size="heading"` inherits the enclosing h4's typography rather than
+the default caption scale, preserving 20px text, 24px line-height, and medium weight.
+It uses 24px icons, a 16px icon/text gap, and 8px/16px vertical/horizontal padding.
+Use it inside the Overview's pain-point and opportunity h4 headings; keep Goals
+unchanged and keep card annotations at the default caption size.
+Keep italic descriptions outside both the pill and h4, as sibling paragraphs
+inside `opportunity-intro`. They retain body typography and green text.
+Pain pills automatically prepend the official Fluent Pin in the pill's dark red ink, with
+an accessible "Pain point:" label; pass only the pain-point text, without a prefix.
+Use a separate pill in the same named slot for each pain point, never a combined
+comma-separated label. Pain pills retain the documented red surface/text pair;
+Opportunity pills require `opportunity="differentiate"`, `"enhance"`, or
+`"emphasize"` and prepend the matching Fluent Sparkle, Arrow Trending, or Megaphone.
+The icon inherits the pill's dark-green ink and has an accessible
+"Opportunity to [type]:" label. Pass only the opportunity text, without a prefix,
+and keep one icon/text pill per opportunity. The grass surface/text pair is unchanged.
 MediaPlaceholder accepts a descriptive `label` and visibly marks missing
 media rather than rendering broken or nonfunctional embeds.
 CaseStudyStat accepts author-supplied `value` and `description`, using the

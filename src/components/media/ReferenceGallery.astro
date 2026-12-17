@@ -1,49 +1,76 @@
 ---
 import type { ImageMetadata } from "astro";
 import MediaOverlay from "./MediaOverlay.astro";
+import ImageCarousel from "./ImageCarousel.astro";
+import ComputerFrame from "./ComputerFrame.astro";
 
 interface Props {
   label: string;
   images: readonly { src: ImageMetadata; alt: string }[];
   showTitle?: boolean;
+  compact?: boolean;
+  framed?: boolean;
 }
-const { label, images, showTitle = true } = Astro.props;
+const {
+  label,
+  images,
+  showTitle = true,
+  compact = false,
+  framed = false,
+} = Astro.props;
+const carouselId = `reference-${crypto.randomUUID()}`;
 if (!images.length) {
   throw new Error(`Reference gallery "${label}" requires an image.`);
 }
 ---
 
-<reference-gallery role="group" aria-label={label}>
+<reference-gallery
+  role="group"
+  aria-label={label}
+  class:list={{
+    "reference-gallery--compact": compact,
+    "reference-gallery--framed": framed,
+  }}
+>
   {showTitle && <p class="examples-title type-label">Examples</p>}
   <div class="reference-row">
     {images.map(({ src, alt }) => (
-      <a href={src.src} data-reference aria-label={`Expand image: ${alt}`}>
-        <img
-          src={src.src}
-          alt={alt}
-          width={src.width}
-          height={src.height}
-          loading="lazy"
-          decoding="async"
-        />
+      <a
+        href={src.src}
+        data-reference
+        aria-label={`Expand image: ${alt}`}
+        aria-haspopup="dialog"
+      >
+        {framed ? (
+          <ComputerFrame src={src} alt={alt} />
+        ) : (
+          <img
+            src={src.src}
+            alt={alt}
+            width={src.width}
+            height={src.height}
+            loading="lazy"
+            decoding="async"
+          />
+        )}
       </a>
     ))}
   </div>
   <MediaOverlay label={`${label}: expanded image`} closeLabel="Close image">
-    <img class="expanded-image" alt="" />
+    <ImageCarousel id={carouselId} label={label} slides={images} overlay />
   </MediaOverlay>
 </reference-gallery>
 
 <style>
   reference-gallery {
-    --reference-border: var(--border-width) solid var(--color-sand-dark);
+    --reference-border: var(--border-width) solid var(--color-ocean-dark);
 
     display: block;
     min-width: 0;
   }
   .examples-title {
     margin-block-end: var(--space-2);
-    color: var(--color-sand-dark);
+    color: var(--color-ocean-dark);
   }
   .reference-row {
     display: flex;
@@ -61,25 +88,35 @@ if (!images.length) {
     border-radius: var(--radius-small);
   }
   .reference-row a:focus-visible {
-    outline-color: var(--color-sand-dark);
+    outline-color: var(--color-ocean-dark);
   }
   .reference-row img {
     width: 100%;
     height: var(--space-24);
     object-fit: contain;
   }
-  .expanded-image {
+  .reference-gallery--compact .reference-row a {
+    flex-basis: var(--space-24);
+    min-height: var(--space-16);
+  }
+  .reference-gallery--compact .reference-row img {
+    height: var(--space-16);
+  }
+  .reference-gallery--framed {
     width: 100%;
-    height: auto;
-    max-height: calc(100svh - var(--space-32));
-    object-fit: contain;
+  }
+  .reference-gallery--framed .reference-row a {
+    flex-basis: 100%;
+    min-height: 0;
+    padding: 0;
+    border: 0;
   }
 </style>
 
 <script>
   class ReferenceGallery extends HTMLElement {
     private dialog?: HTMLDialogElement;
-    private image?: HTMLImageElement;
+    private track?: HTMLElement;
     private open = (event: MouseEvent) => {
       if (
         event.button !== 0 ||
@@ -93,24 +130,27 @@ if (!images.length) {
         event.target instanceof Element
           ? event.target.closest<HTMLAnchorElement>("a[data-reference]")
           : null;
-      const thumbnail = link?.querySelector("img");
-      if (!link || !thumbnail || !this.dialog || !this.image) return;
+      if (!link || !this.dialog || !this.track) return;
+      const links = Array.from(this.querySelectorAll("a[data-reference]"));
+      const slide = this.track.children[links.indexOf(link)];
+      if (!(slide instanceof HTMLElement)) {
+        console.error("Reference gallery slide is missing.", this);
+        return;
+      }
       event.preventDefault();
-      this.image.src = link.href;
-      this.image.alt = thumbnail.alt;
-      this.image.width = Number(thumbnail.getAttribute("width"));
-      this.image.height = Number(thumbnail.getAttribute("height"));
       this.dialog.showModal();
+      this.track.scrollLeft = slide.offsetLeft;
+      this.track.dispatchEvent(new Event("scroll"));
     };
     connectedCallback() {
       const dialog = this.querySelector("dialog");
-      const image = dialog?.querySelector("img");
-      if (!dialog || !image) {
+      const track = dialog?.querySelector<HTMLElement>(".carousel-track");
+      if (!dialog || !track) {
         console.error("Reference gallery markup is incomplete.", this);
         return;
       }
       this.dialog = dialog;
-      this.image = image;
+      this.track = track;
       this.addEventListener("click", this.open);
     }
     disconnectedCallback() {

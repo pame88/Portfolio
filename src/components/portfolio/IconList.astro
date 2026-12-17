@@ -1,0 +1,64 @@
+---
+import TargetArrow from "../../assets/icons/target-arrow.svg";
+import InsightPill from "./InsightPill.astro";
+
+interface Props {
+  items: readonly { title: string; description: string }[];
+  icon?: "goal" | "pin";
+}
+
+const { items, icon = "goal" } = Astro.props;
+---
+
+<ul
+  class:list={[
+    "icon-list project-grid project-grid--three",
+    { "icon-list--pain": icon === "pin" },
+  ]}
+  role="list"
+>
+  {items.map(({ title, description }) => (
+    <li>
+      {icon === "goal" && (
+        <TargetArrow class="list-icon" aria-hidden="true" focusable="false" />
+      )}
+      <div>
+        <h4>
+          {icon === "pin" ? (
+            <InsightPill kind="pain" size="heading">
+              {title}
+            </InsightPill>
+          ) : (
+            title
+          )}
+        </h4>
+        <p>{description}</p>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .icon-list {
+    margin-block-end: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    grid-template-columns: var(--space-6) minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+  h4 + p {
+    margin-block-start: var(--space-2);
+  }
+  .icon-list :global(.list-icon) {
+    width: var(--space-6);
+    height: var(--space-6);
+    color: var(--color-goal-icon);
+  }
+  .icon-list--pain > li {
+    display: block;
+  }
+</style>

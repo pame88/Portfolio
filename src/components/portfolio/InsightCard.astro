@@ -1,6 +1,6 @@
 ---
 interface Props {
-  variant?: "differentiator" | "enhancement" | "opportunity";
+  variant?: "differentiator" | "enhancement" | "opportunity" | "alignment";
 }
 const { variant = "differentiator" } = Astro.props;
 const hasPill = Astro.slots.has("pill");
@@ -11,9 +11,8 @@ const hasMedia = Astro.slots.has("media");
   class:list={[
     "insight-card",
     `insight-card--${variant}`,
-    { "insight-card--media": hasMedia },
+    { "insight-card--media": hasMedia && variant !== "alignment" },
     "color-pair",
-    "color-pair--sand",
   ]}
 >
   <div class="insight-card-body">
@@ -31,6 +30,8 @@ const hasMedia = Astro.slots.has("media");
       >
         {variant === "differentiator" ? (
           <path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5ZM20 2v4m-2-2h4" />
+        ) : variant === "alignment" ? (
+          <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
         ) : (
           <path d="m5 13 7-7 7 7M12 6v14" />
         )}
@@ -39,11 +40,16 @@ const hasMedia = Astro.slots.has("media");
         {variant !== "opportunity" && (
           <p>
             <strong>
-              {variant === "differentiator" ? "Differentiator" : "Enhancement"}
+              {variant === "alignment"
+                ? "Alignment with Microsoft"
+                : variant === "differentiator"
+                  ? "Differentiator"
+                  : "Enhancement"}
             </strong>
           </p>
         )}
         <slot />
+        {hasMedia && variant === "alignment" && <slot name="media" />}
       </div>
     </div>
     {hasPill && (
@@ -52,7 +58,7 @@ const hasMedia = Astro.slots.has("media");
       </div>
     )}
   </div>
-  {hasMedia && (
+  {hasMedia && variant !== "alignment" && (
     <div class="insight-card-media">
       <slot name="media" />
     </div>
@@ -61,6 +67,8 @@ const hasMedia = Astro.slots.has("media");
 
 <style>
   .insight-card {
+    --pair-surface: transparent;
+    --pair-ink: var(--color-ocean-dark);
     --insight-text-inset: calc(var(--space-6) + var(--space-4));
 
     display: grid;
@@ -112,6 +120,9 @@ const hasMedia = Astro.slots.has("media");
     color: var(--color-text);
   }
   .insight-card-pill {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
     justify-self: start;
     margin-inline-start: var(--insight-text-inset);
     max-width: calc(100% - var(--insight-text-inset));

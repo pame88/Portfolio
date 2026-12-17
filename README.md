@@ -1,6 +1,6 @@
 # Design & creative portfolio
 
-A static, editorial portfolio built with Astro, TypeScript, typed MDX collections, and a shared CSS-token design system. It includes Dragon Admin Center, Dragon Copilot Redesign, Listening Parties, eat!, and ReXplore.
+A static, editorial portfolio built with Astro, TypeScript, typed MDX collections, and a shared CSS-token design system. It includes Dragon Admin Center, Dragon Copilot Redesign, Listening Parties, and eat!.
 
 ## Development
 

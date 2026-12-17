@@ -27,6 +27,7 @@ import ImageCarousel from "../../components/media/ImageCarousel.astro";
 import SectionHeading from "../../components/typography/SectionHeading.astro";
 import FeatureHighlight from "../../components/portfolio/FeatureHighlight.astro";
 import FeatureHeading from "../../components/typography/FeatureHeading.astro";
+import CaseStudyContents from "../../components/portfolio/CaseStudyContents.astro";
 import {
   environmentSlides,
   organizationSlides,
@@ -34,6 +35,16 @@ import {
   ehrSlides,
   processImages,
 } from "../dragon-admin-center-media";
+
+<Section>
+  <CaseStudyContents
+    items={[
+      { id: "product-overview", title: "Product overview" },
+      { id: "the-design", title: "The design" },
+      { id: "the-process", title: "The process" },
+    ]}
+  />
+</Section>
 
 <Section>
 
@@ -76,17 +87,6 @@ Microsoft HLS products.
 - Creating a design system including a component toolkit and UX patterns.
 - Creating accessibility specifications and getting them approved.
 - Reviewing implementation for consistency with specifications.
-
-<nav aria-label="Case study contents">
-  <ul>
-    <li>
-      <a href="#the-design">The design</a>
-    </li>
-    <li>
-      <a href="#the-process">The process</a>
-    </li>
-  </ul>
-</nav>
 
 </Section>
 
@@ -264,11 +264,6 @@ Microsoft HLS products.
     tone="violet"
   />
   <div class="flow">
-
-    - Audit of Microsoft Admin Centers
-    - Leveraging Microsoft Admin Design System
-    - GA design
-    - Research
 
     <SectionHeading
       id="audit-of-microsoft-admin-centers"

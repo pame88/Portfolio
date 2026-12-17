@@ -78,6 +78,10 @@ or taskbar without checking the intended treatment.
   so closed modal videos never start or preload. Keep default inline autoplay,
   reduced-motion handling, and standalone controls unchanged.
   Preserve the original-file link fallback and visible/logged playback errors.
+- For screenshot stills inside cards, use ReferenceGallery with `framed` in the
+  named `media` slot, usually with `showTitle={false}`. It composes ComputerFrame
+  for the thumbnail and opens the unchanged original screenshot in the shared
+  accessible overlay. Do not leave card screenshots as nonexpandable frames.
 - DesktopFooter renders the approved `src/assets/desktop-footer.png` original
   (2490 x 73). Replace this shared image once to update every framed screen;
   do not recreate its weather, search, app icons, or tray icons in SVG/CSS.

@@ -2,6 +2,9 @@ import type { ImageMetadata } from "astro";
 import home from "../assets/DrC/DrCVision/DrCVisionHome.png";
 import library from "../assets/DrC/DrCVision/DrCVisionLibrary.png";
 import templates from "../assets/DrC/DrCVision/DrCVisionTemplates.png";
+import patientPage from "../assets/DrC/DrCVision/Patient/PatientPage.png";
+import patientContext from "../assets/DrC/DrCVision/Patient/PatientContext.png";
+import needsAttention from "../assets/DrC/DrCVision/Patients/NeedsAttention.png";
 import navExpanded from "../assets/DrC/DrCVision/NavExpanded.png";
 import navCollapsed from "../assets/DrC/DrCVision/NavCollapsed.png";
 import copilotNav from "../assets/DrC/DrCinspo/Copilot/CopilotNav.png";
@@ -56,6 +59,18 @@ export const productImages = {
   templates: {
     src: templates,
     alt: "Dragon Copilot templates concept with separate note and section templates.",
+  },
+  patientPage: {
+    src: patientPage,
+    alt: "Dragon Copilot individual patient page with patient-specific information and workflow tools.",
+  },
+  patientContext: {
+    src: patientContext,
+    alt: "Dragon Copilot patient documentation with patient-specific context.",
+  },
+  needsAttention: {
+    src: needsAttention,
+    alt: "Dragon Copilot needs-attention view highlighting patients who require the clinician's focus.",
   },
   competitorPatient: {
     src: heidiSession,

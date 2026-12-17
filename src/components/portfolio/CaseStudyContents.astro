@@ -1,0 +1,218 @@
+---
+interface Props {
+  items: readonly { id: string; title: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<case-study-contents>
+  <nav class="case-contents" aria-label="Case study contents">
+    <ol role="list">
+      {items.map(({ id, title }, index) => {
+        const illumination =
+          items.length === 1 ? 1 : 0.1 + (0.9 * index) / (items.length - 1);
+        const terminator = 10 * (1 - 2 * illumination);
+        const moon = `M12 2A10 10 0 0 1 12 22A${Math.abs(terminator).toFixed(4)} 10 0 0 ${terminator < 0 ? 1 : 0} 12 2Z`;
+
+        return (
+          <li>
+            <a href={`#${id}`} aria-label={title}>
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d={moon} />
+              </svg>
+              <span class="contents-title type-caption">{title}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ol>
+  </nav>
+</case-study-contents>
+
+<style>
+  case-study-contents {
+    display: block;
+  }
+  case-study-contents[data-floating] {
+    min-block-size: var(--contents-height);
+  }
+  [data-floating] nav {
+    position: fixed;
+    inset-block-start: var(--space-4);
+    inset-inline-start: 50%;
+    z-index: var(--layer-header);
+    inline-size: calc(100% - var(--gutter-page) * 2);
+    padding: var(--space-2);
+    border: var(--border-rule);
+    border-color: var(--color-ocean-dark);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-page);
+    transform: translateX(-50%);
+  }
+  [data-floating] nav:not(:hover):not(:has(:focus-visible)) {
+    inline-size: calc(
+      var(--space-12) * var(--contents-count) + var(--space-4) +
+        var(--border-width) * 2
+    );
+    max-inline-size: calc(100% - var(--gutter-page) * 2);
+  }
+  [data-floating] nav:not(:hover):not(:has(:focus-visible)) a {
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+  }
+  [data-floating] nav:not(:hover):not(:has(:focus-visible)) svg {
+    width: var(--space-4);
+    height: var(--space-4);
+  }
+  [data-floating] nav:not(:hover):not(:has(:focus-visible)) .contents-title,
+  [data-floating] nav:not(:hover):not(:has(:focus-visible)) li::after {
+    display: none;
+  }
+  ol {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    min-width: 0;
+  }
+  li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(var(--space-2) + var(--space-3));
+    inset-inline-start: calc(50% + var(--space-6));
+    inset-inline-end: calc(-50% + var(--space-6));
+    border-block-start: var(--border-rule);
+    pointer-events: none;
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--space-12);
+    padding: var(--space-2) var(--space-1);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  svg {
+    flex: none;
+    width: var(--space-6);
+    height: var(--space-6);
+  }
+  .contents-title {
+    text-align: center;
+    text-transform: uppercase;
+  }
+  [data-floating] a[aria-current="location"] .contents-title {
+    font-weight: var(--weight-medium);
+  }
+  [data-floating] a:not([aria-current="location"]) svg {
+    opacity: 0.4;
+  }
+  [data-floating] a:not([aria-current="location"]) .contents-title {
+    opacity: 0.9;
+  }
+</style>
+
+<script>
+  class CaseStudyContents extends HTMLElement {
+    private nav?: HTMLElement;
+    private chapters: { link: HTMLAnchorElement; heading: HTMLElement }[] = [];
+    private active?: HTMLAnchorElement;
+    private frame = 0;
+    private observer?: ResizeObserver;
+
+    private update = () => {
+      this.frame = 0;
+      if (!this.nav) return;
+      const floating = this.getBoundingClientRect().top <= 0;
+      if (floating !== this.hasAttribute("data-floating")) {
+        if (floating) {
+          this.style.setProperty(
+            "--contents-height",
+            `${this.nav.getBoundingClientRect().height}px`,
+          );
+        } else {
+          this.style.removeProperty("--contents-height");
+        }
+        this.toggleAttribute("data-floating", floating);
+      }
+
+      let current = this.chapters[0];
+      for (const chapter of this.chapters) {
+        if (
+          chapter.heading.getBoundingClientRect().top <=
+          window.innerHeight / 3
+        ) {
+          current = chapter;
+        }
+      }
+      if (current.link !== this.active) {
+        this.active?.removeAttribute("aria-current");
+        current.link.setAttribute("aria-current", "location");
+        this.active = current.link;
+      }
+    };
+
+    private schedule = () => {
+      if (!this.frame) this.frame = requestAnimationFrame(this.update);
+    };
+
+    connectedCallback() {
+      const nav = this.querySelector("nav");
+      const links = Array.from(this.querySelectorAll<HTMLAnchorElement>("a"));
+      if (!nav || !links.length) {
+        console.error("Case study contents markup is incomplete.", this);
+        return;
+      }
+      this.chapters = [];
+      for (const link of links) {
+        const heading = document.getElementById(link.hash.slice(1));
+        if (!heading) {
+          console.error("Case study contents chapter is missing.", link);
+          return;
+        }
+        this.chapters.push({ link, heading });
+      }
+      this.nav = nav;
+      this.style.setProperty("--contents-count", String(links.length));
+      this.setAttribute("data-enhanced", "");
+      window.addEventListener("scroll", this.schedule, { passive: true });
+      window.addEventListener("resize", this.schedule);
+      this.observer = new ResizeObserver(this.schedule);
+      this.observer.observe(this);
+      this.update();
+    }
+
+    disconnectedCallback() {
+      window.removeEventListener("scroll", this.schedule);
+      window.removeEventListener("resize", this.schedule);
+      this.observer?.disconnect();
+      cancelAnimationFrame(this.frame);
+      this.frame = 0;
+      this.active?.removeAttribute("aria-current");
+      this.active = undefined;
+      this.nav = undefined;
+      this.chapters = [];
+      this.removeAttribute("data-floating");
+      this.removeAttribute("data-enhanced");
+      this.style.removeProperty("--contents-height");
+      this.style.removeProperty("--contents-count");
+    }
+  }
+  customElements.define("case-study-contents", CaseStudyContents);
+</script>

@@ -71,6 +71,9 @@
   --color-map-ink: #59432e;
   --color-case-pain-surface: #fbe4e4;
   --color-case-pain-ink: #8c2525;
+  --color-pain-icon: var(--color-ocean-dark);
+  --color-goal-icon: var(--color-ocean-dark);
+  --color-opportunity-icon: var(--color-ocean-dark);
   --art-tide-foam: #ffffff;
   --art-tide-pearl: #edf7f9;
   --art-tide-mist: #d7eff3;

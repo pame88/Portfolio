@@ -26,16 +26,16 @@ retains its original colors and files; reference photographs are not published.
 
 ## Coastal palette
 
-| Primitive token          | Color     | Use                                                            |
-| ------------------------ | --------- | -------------------------------------------------------------- |
-| `--color-grass-light`    | `#dce5ca` | Pale dune grass; footer surface                                |
-| `--color-grass-dark`     | `#4e6046` | Muted grass; footer text                                       |
-| `--color-sand-light`     | `#f8f6f0` | Original warm off-white; canvas and metadata pills             |
-| `--color-sand-dark`      | `#74634b` | Muted dark beige; callouts, reference galleries, closing rules |
-| `--color-sunset-pink`    | `#efcdd2` | Pastel sunset pink; available paired surface                   |
-| `--color-horizon-purple` | `#5f5575` | Muted blueish purple; all text and controls on pink            |
-| `--color-sky-light`      | `#d7e8ee` | Pastel sky blue; chapter wave lines                            |
-| `--color-ocean-dark`     | `#40596c` | Darker grayish-blue; body text, links, and site header         |
+| Primitive token          | Color     | Use                                                    |
+| ------------------------ | --------- | ------------------------------------------------------ |
+| `--color-grass-light`    | `#dce5ca` | Pale dune grass; footer and opportunity-pill surfaces  |
+| `--color-grass-dark`     | `#4e6046` | Muted grass; footer and opportunity-pill text          |
+| `--color-sand-light`     | `#f8f6f0` | Original warm off-white; page canvas                   |
+| `--color-sand-dark`      | `#74634b` | Muted brown; carousel controls/captions and rules      |
+| `--color-sunset-pink`    | `#efcdd2` | Pastel sunset pink; available paired surface           |
+| `--color-horizon-purple` | `#5f5575` | Muted blueish purple; all text and controls on pink    |
+| `--color-sky-light`      | `#d7e8ee` | Pastel sky blue; chapter waves and metadata-pill fills |
+| `--color-ocean-dark`     | `#40596c` | Darker grayish-blue; body text, links, and site header |
 
 Shared semantic color roles alias these eight primitives rather than defining
 additional shades. Other has an owner-requested, page-scoped parchment/sepia
@@ -62,8 +62,8 @@ All four pairings meet at least 4.5:1 contrast, including labels and links.
 Focus uses the same paired ink and exceeds 3:1. Borders are decorative,
 not sole control or focus indicators.
 
-Outside InsightCard callouts, reference galleries, labeled project pill groups,
-homepage skill pills, and the footer, all text uses the darker
+Outside inline carousel controls/captions, reference galleries, and the footer,
+all text uses the darker
 grayish-blue ocean ink, including page titles, prose, subtitles, labels,
 links, captions, and controls. The page stays off-white. The footer uses
 the complete dune-green pair: pale grass with dark-green text and links.
@@ -73,29 +73,84 @@ Other instead uses its documented parchment/sepia pair across the document.
 All surfaces retain at least 4.5:1 text contrast.
 
 Content in a card is a callout; feature/pain-point eyebrow/title pairs are
-callout headers. All InsightCard variants use the shared sand pair: light-beige
-`--color-sand-light` fill and dark-beige `--color-sand-dark` text, icons, links,
+callout headers. All InsightCard variants have no fill: transparent surfaces
+let the off-white page canvas and texture show through, with shared
+ocean-blue `--color-ocean-dark` text, icons, links,
 focus, and borders. Nested red/green InsightPills retain their semantic colors.
 This card treatment does not change callout-header styling or the existing
 blue statistic and pending-media callouts.
+Microsoft alignment uses the same InsightCard treatment, with its automatic
+"Alignment with Microsoft" title, decorative four-pane icon, and existing
+compact reference examples below the description, aligned to its left edge
+at all widths. This intentional alignment-card composition differs from the
+right-hand media column retained by other variants.
+
+Inline ImageCarousel chevrons, slide captions/descriptions, and focus rings
+use `--color-sand-dark` brown on the page canvas, including both framed and
+unframed slides. Hover and disabled endpoints retain brown ink without changing
+button semantics. Captions inside unfilled callouts also use brown, retaining
+4.5:1 contrast on the page canvas. Standalone image captions retain their existing ink. Fullscreen
+overlay chevrons and track focus retain the documented white control exception
+for contrast on the ocean-blue backdrop.
 
 Labeled project metadata groups (Role, Tools, Skills, and any supplied Timeline
-or Collaborators) use the shared sand pair. Group titles and pill text/borders
-use dark sand; pills retain their light-sand fill. Homepage skill pills use
-the same pair without recoloring the surrounding project-card copy.
+or Collaborators) use ocean-blue titles on the off-white canvas. Individual
+pills use the shared sky pair: ocean-blue text and borders on pale-blue
+fills. The metadata block itself retains the page canvas between groups.
+Homepage skill pills use the same pair without recoloring surrounding copy.
+Footer greens and semantic pain/opportunity annotation colors stay unchanged.
 
 Dragon Copilot Redesign has an author-requested annotation exception:
 InsightPill pain points use `--color-case-pain-surface` (light red) and
 `--color-case-pain-ink` (dark red), verified at 4.5:1 or better. Opportunity
-pills reuse the existing light/dark grass pair. Explicit text labels retain
-meaning without color. These semantic annotation roles do not replace the
+pills reuse the existing light/dark grass pair. Pain pills replace the visible
+"Pain point:" prefix with a dark-red Fluent Pin matching their text, accessibly labeled "Pain point:".
+Each pain point has a separate icon and text pill; multiple pills wrap with an 8px gap.
+Opportunity pills likewise replace their category prefix with a Fluent Sparkle
+(differentiate), Arrow Trending (enhance), or Megaphone (emphasize), with an
+accessible category label. Icons inherit the pill's dark-green ink.
+Each opportunity has its own icon/text pill.
+These semantic annotation roles do not replace the
 eight-color base interface palette or recolor other page content.
-ReferenceGallery uses dark-sand titles and thumbnail borders. Its native modal
-uses an 80%-opaque dark-sand backdrop and the unchanged original image with no
+Goal lists use the official Fluent System Icons Target Arrow 24 Regular
+through IconList site-wide, rather than custom-drawn icons. Overview pain-point
+lists use heading-sized InsightPills with the official Fluent Pin 24 Regular.
+Goal icons use `--color-goal-icon`, aliasing the shared ocean blue. Adjacent goal text retains
+the normal accessible ocean ink and communicates the complete meaning.
+DrC's goals and pain points each use the shared responsive three-column grid,
+with a Fluent icon, concise h4 title, and short non-italic body description per item.
+Their titles match the opportunity-type h4 titles: body font, `--type-heading-s`
+size, medium weight, heading line-height, and tracking. Descriptions sit directly
+under their titles with an 8px (`--space-2`) gap. Goals and Pain points keep their
+original h3 size and style. Opportunity lists retain their normal body text.
+An h3 followed by a three-column grid uses a 48px (`--space-12`) gap instead of
+the usual 24px flow gap. This applies to Goals, Pain points, and Opportunities
+without changing chapter, SectionHeading, or FeatureHeading spacing.
+The three opportunity types reuse the shared three-column project grid,
+progressing from one mobile column to two tablet columns and three desktop
+columns, with no card fills or new breakpoints. Each title and italic introduction
+retain their typography. Pain-point and opportunity h4 titles use
+`InsightPill size="heading"`: the existing 20px text, 24px line-height, and medium weight
+are inherited from h4, with 24px icons, a 16px icon/text gap, and 8px/16px
+vertical/horizontal padding. Pain headings use the red pair; opportunity headings
+use the green pair and matching Fluent Sparkle, Arrow Trending, or Megaphone.
+Goals stay unchanged, and card pills retain caption sizing. Opportunity h4 titles
+contain the pill; their italic paragraphs sit underneath, outside the pill.
+The shared `opportunity-intro` wrapper keeps descriptions in grass-dark green
+at their unchanged body size, with an 8px (`--space-2`) gap below the title and the
+normal flow gap before the list. DrC bullet items omit terminal periods,
+including goal and pain-point items; prose punctuation remains unchanged.
+ReferenceGallery uses ocean-blue titles and thumbnail borders. Its native modal
+uses an 80%-opaque ocean-blue backdrop and the unchanged original image with no
 solid dialog fill or border. A white X icon dismisses it without a button fill
 or border. The close target remains 48px, fixed at the viewport's top right;
 its ink and focus outline use shared MediaOverlay's local `--overlay-close-ink: #ffffff`.
-Thumbnail focus uses dark sand. While an example is open, root and dialog
+Expanded multi-image examples reuse ImageCarousel with the same white ink
+and focus for its 48px chevrons, an extension of the overlay-control exception.
+Originals fit the viewport uncropped, with no image processing or new carousel.
+Alignment thumbnails use the existing 96px and 64px spacing tokens for smaller
+content bounds; other reference thumbnails retain their original sizes.
+Thumbnail focus uses ocean blue. While an example is open, root and dialog
 scrolling and their scrollbars are disabled without reserving a gutter, and closing restores
 scrolling without moving the underlying page.
 VideoPreview reuses this overlay without a solid panel behind its framed video.
@@ -138,10 +193,37 @@ painted fonts or import the decorative greeting.
 
 ## Layout and components
 
+CaseStudyContents is an unfilled horizontal rail with ocean-blue moon markers
+and centered uppercase caption-sized chapter labels beneath them. Shared sand rules connect
+the markers. Equal-width columns stay horizontal on mobile while labels wrap,
+and link targets retain a 48px minimum height and visible ocean-blue focus.
+Static decorative moon shapes increase in illuminated area equally from a thin
+10% crescent to a full circle. The
+four-chapter sequence is 10%, 40%, 70%, 100%. There are no visible numbers or
+colored panel in the inline rail. Enhanced navigation marks the viewed chapter
+with `aria-current`. All inline chapters remain fully opaque; only in the
+floating pill do inactive moons fade to 40% and labels to 90%, a decorative-opacity
+exception with text contrast still at least 4.5:1.
+At the viewport top it becomes a centered, off-white, blue-outlined floating pill,
+16px from the top, with 16px moons and 48px targets. Hover or keyboard-visible
+focus restores the full shared page width and chapter labels. Reserve the inline
+rail's measured height and restore it when scrolling back. This behavior is
+instantaneous, including under reduced motion; the no-JavaScript rail stays inline.
+Only measured reserved height and item count use runtime custom properties.
+On Dragon Copilot Redesign it sits
+before Overview and includes Overview, Prototype, The product, and The process
+in that order. Dragon Admin Center uses the
+same component before Product overview for its three chapters: Product overview,
+The design, and The process. Neither placement changes chapter-header spacing.
+
 - Stacked feature highlights place existing introductory blue prose between the
   feature heading and hero media, with cards below the media. Preserve DOM reading
   order, all authored paragraphs, and the shared flow spacing. Do not invent missing
   introductions or change documented side-by-side feature layouts.
+- Feature callout headers default to FeatureHeading's medium sans-serif scale,
+  matching Dragon Copilot Redesign and all four Dragon Admin Center features.
+  Keep the shared eyebrow, ocean ink, and 2x/1x external header spacing; the
+  larger `l` variant remains available only when explicitly selected.
 - Shared page canvases use `--texture-sand`, a small original, seamless SVG
   grain tile inspired by the supplied texture reference, not a copy of that image.
   Sparse, irregular flecks use the existing dark-sand color at varying strengths,
@@ -196,8 +278,11 @@ painted fonts or import the decorative greeting.
   viewport-wide chapter-art region without viewport-unit breakouts or negative
   margins. The body keeps its existing gutter.
   Project narratives replace stacked Section padding with collapsing margins:
-  eyebrow/title callout headers use `--space-callout` (two body-text line-heights) above
-  and below, while chapter headers use `--space-chapter` (four) above and
+  eyebrow/title callout and section headers use `--space-callout` (two body-text
+  line-heights) above and half that token (one line-height) below. This includes
+  process section headers such as "Current pain points" and pain-point callout
+  headers such as "Dense and cumbersome UI". Chapter headers retain
+  `--space-chapter` (four) above and
   `--space-callout` (two) below. Adjacent headers
   share the larger gap. These typography-derived tokens intentionally sit
   outside the fixed spacing scale. Non-heading section boundaries retain their
@@ -366,19 +451,24 @@ painted fonts or import the decorative greeting.
 - Chapter headings retain their 24px text inset but replace filled panels
   with original SVG wave-line artwork behind the title. All use pale sky-blue
   lines and ocean-blue ink on the off-white canvas, an intentional exception
-  to the former solid-panel treatment. Ink meets 4.5:1 on both the canvas and
+  to the former solid-panel treatment. Chapter headers themselves are transparent:
+  no white/off-white fill or duplicated texture covers the underlying page canvas.
+  Ink meets 4.5:1 on both the canvas and
   the wave color. No additional shade or opacity blend is introduced. Their
   full-width heading slot lets the artwork reach both viewport edges; an
   internal PageContainer keeps labels and titles on the original alignment.
 - `--height-section-wave` sets every motif to 18rem (288px at the default root
-  size), independent of page width and shape. Three overlapping bands,
-  displaced by one third of a wave cycle, maintain a relatively constant
-  vertical envelope across the width. Each contains twelve strands with
-  irregular offsets, subtle horizontal drift, and varying vertical scale.
-  They gather, fan out, and cross instead of using uniform parallel spacing.
-  A stable section-id-derived phase shifts the composition between sections
-  without runtime randomness.
-  Their coordinates, 1-unit strokes, and transforms are original SVG
+  size), independent of page width and shape. Three overlapping bands each
+  contain twelve strands. Broad swells blend with slower bends and small
+  ripples for unequal crests and troughs; strand spacing gently gathers and fans
+  across the width. Taller swells and a wider strand fan use more of the
+  existing vertical art region without changing header height or spacing.
+  Section-id-seeded wavelengths, amplitudes, and phases give
+  each chapter slightly different geometry, not just a translated copy.
+  Generation happens at build time and is stable across reloads and hosting
+  base paths. Smooth cubic joins share the homepage tide's curve helper,
+  without changing its animated contours.
+  Their coordinates and 1-unit strokes are original SVG
   artwork, not UI spacing exceptions. Non-scaling strokes retain line weight.
   `--width-section-wave` keeps the drawing at least 75rem wide: a clipped
   viewport-wide art layer crops it centrally on narrow screens rather than
@@ -395,17 +485,22 @@ painted fonts or import the decorative greeting.
 - Pages do not render back buttons. The brand links home; primary navigation
   links to Other and About. Carousel controls retain simple line chevrons,
   not painted marks.
-- Hero-first project introductions retain labeled, wrapping metadata pills
-  below the uncropped hero. Pills remain noninteractive list items. Standard
-  introductions and demonstration warnings are unchanged.
+- All project introductions put title, description, and labeled Role, Tools,
+  and Skills pills in the left column, with the uncropped hero in the right
+  column from the shared tablet breakpoint. Optional Timeline and Collaborators
+  follow Skills. The two equal columns use the shared 48px gap and vertically
+  center their contents. Mobile stacks copy, metadata, then hero in DOM order.
+  Without hero media, copy uses a single full-width column. Pills remain
+  noninteractive list items, and demonstration warnings remain visible.
+  The legacy `introLayout` values only control the category eyebrow.
 - At tablet widths and above, project introductions intentionally use 32px
-  section padding and a 32px hero gap instead of the larger chapter spacing.
+  section padding instead of the larger chapter spacing.
   Hero images are centered at their natural aspect ratio and capped by
-  `--height-project-hero` (55svh), keeping the navigation, title, description,
-  and complete hero visible together at typical desktop viewports such as
-  1280 x 720 and 1366 x 768. This is a display-size exception to full-width
-  project media, not a crop or source-resolution change. Mobile heroes,
-  body media, cards, and other sections retain their existing sizing.
+  `--height-project-hero` (55svh). The introduction grows naturally with longer
+  titles, descriptions, metadata, or enlarged text instead of clipping to the
+  viewport. This is a display-size exception to full-width project media,
+  not a crop or source-resolution change. Body media, cards, and other sections
+  retain their existing sizing.
 
 ## Media and interaction
 

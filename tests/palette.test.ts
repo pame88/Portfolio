@@ -75,6 +75,28 @@ test("Other map ink and focus are readable on parchment and land", () => {
   }
 });
 
+test("white media controls contrast with translucent surfaces over white", () => {
+  for (const [ink, opacity] of [
+    ["sand-dark", 0.75],
+    ["ocean-dark", 0.8],
+  ] as const) {
+    const color = resolveColor(ink);
+    const composite = [1, 3, 5]
+      .map((offset) => {
+        const channel = parseInt(color.slice(offset, offset + 2), 16);
+        return Math.round(channel * opacity + 255 * (1 - opacity))
+          .toString(16)
+          .padStart(2, "0");
+      })
+      .join("");
+    const ratio = 1.05 / (hexLuminance(`#${composite}`) + 0.05);
+    assert.ok(
+      ratio >= 3,
+      `White on ${ink} at ${opacity}: ${ratio.toFixed(2)}:1`,
+    );
+  }
+});
+
 test("case-study pain and opportunity pills have readable paired inks", () => {
   for (const [surface, ink] of [
     ["case-pain-surface", "case-pain-ink"],
@@ -166,5 +188,27 @@ test("sand grain preserves text contrast even at its darkest possible pixels", (
       ratio >= 4.5,
       `${ink} on textured ${surface}: ${ratio.toFixed(2)}:1`,
     );
+    if (surface === "sand-light" && ink === "ocean-dark") {
+      const foreground = resolveColor(ink);
+      const faded = [1, 3, 5]
+        .map((offset) => {
+          const channel = parseInt(foreground.slice(offset, offset + 2), 16);
+          const background = parseInt(
+            darkest.slice(offset - 1, offset + 1),
+            16,
+          );
+          return Math.round(channel * 0.9 + background * 0.1)
+            .toString(16)
+            .padStart(2, "0");
+        })
+        .join("");
+      const fadedRatio =
+        (hexLuminance(`#${darkest}`) + 0.05) /
+        (hexLuminance(`#${faded}`) + 0.05);
+      assert.ok(
+        fadedRatio >= 4.5,
+        `Inactive contents label on grain: ${fadedRatio.toFixed(2)}:1`,
+      );
+    }
   }
 });

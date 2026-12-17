@@ -56,7 +56,6 @@ Current published project routes:
 | Dragon Copilot Redesign | `/projects/dragon-copilot-redesign/` |
 | Listening Parties       | `/projects/listening-parties/`       |
 | eat!                    | `/projects/eat/`                     |
-| ReXplore                | `/projects/rexplore/`                |
 
 ### Shared shell
 
@@ -79,7 +78,8 @@ Current published project routes:
 - Use one project per row. From the shared tablet breakpoint, pair image and
   details in equal-width columns; stack them on mobile.
 - Show the complete thumbnail, supplied category/year, project title,
-  description, and supplied skills. Skill pills use the shared beige treatment.
+  description, and supplied skills. Skill pills use ocean-blue text and borders
+  on pale sky-blue fills.
 - End the main content after Selected work, without a closing promotional section.
 - Keep the tide isolated to the introduction and its documented boundary above
   the work heading. Navigation remains real, clickable, and unobscured on focus.
@@ -109,7 +109,7 @@ Current published project routes:
 - Support the existing standard introduction and hero-first variant. Use the
   hero-first composition as the shared case-study reference.
 - Omit empty metadata groups. Role, Tools, Skills, and other supplied pill-group
-  titles, pill text, and borders use dark beige with light-beige fills.
+  titles, pill text, and borders use ocean blue with pale sky-blue pill fills.
 - Let MDX compose narrative Sections and shared media components. Preserve
   author-approved order and stable heading anchors.
 - Use full-width content with shared responsive gutters, not private reading-width
@@ -122,7 +122,8 @@ Current published project routes:
 - Consume the existing semantic tokens and complete light-surface/dark-ink color
   pairs. Do not introduce page-local colors or arbitrary spacing.
 - Use warm off-white and the original sand grain for the default canvas, ocean
-  ink for ordinary text, and the documented sand treatment for callouts and pills.
+  ink for ordinary text, and the documented component-specific treatments for
+  callouts and pills.
 - Use Georgia for page/chapter/project titles and shared header links; use
   system sans-serif for section headers, callout headers, labels, and body copy.
 - Preserve documented homepage lettering, tide artwork, About, and Other

@@ -4,16 +4,20 @@ description: "A forward-looking vision for a more intuitive, cohesive, and AI-po
 category: work
 introLayout: hero-first
 thumbnail:
-  src: "../../assets/DrC/DrCVision/DrCVisionHome.png"
-  alt: "Dragon Copilot home redesign with chat, attention items, and a clinician schedule."
+  src: "../../assets/DrC/DrCSplash.png"
+  alt: "Dragon Copilot home redesign on a laptop, surrounded by colorful shapes and interface illustrations."
 heroMedia:
   type: image
-  src: "../../assets/DrC/DrCVision/DrCVisionHome.png"
-  alt: "Dragon Copilot home redesign with chat, attention items, and a clinician schedule."
+  src: "../../assets/DrC/DrCSplash.png"
+  alt: "Dragon Copilot home redesign on a laptop, surrounded by colorful shapes and interface illustrations."
 featured: true
 published: true
 placeholder: false
 order: 2
+role: "Product Designer"
+tools: ["GitHub Copilot", "VS Code", "React", "TypeScript"]
+tags:
+  ["UX/UI Design", "UX Research", "Design Systems", "Spec-Driven Development"]
 ---
 
 import Section from "../../components/layout/Section.astro";
@@ -29,16 +33,32 @@ import MediaPlaceholder from "../../components/media/MediaPlaceholder.astro";
 import InsightPill from "../../components/portfolio/InsightPill.astro";
 import InsightCard from "../../components/portfolio/InsightCard.astro";
 import CaseStudyStat from "../../components/portfolio/CaseStudyStat.astro";
+import IconList from "../../components/portfolio/IconList.astro";
+import CaseStudyContents from "../../components/portfolio/CaseStudyContents.astro";
 import chatVideo from "../../assets/DrC/DrCVision/Chat/Chat.mp4?url";
+import homeLinksVideo from "../../assets/DrC/DrCVision/Home/HomeLinks.mp4?url";
+import homeLinksPoster from "../../assets/DrC/DrCVision/Home/HomeLinksPoster.png";
 import chatMiniVideo from "../../assets/DrC/DrCVision/Chat/ChatMini.mp4?url";
 import chatMiniPoster from "../../assets/DrC/DrCVision/Chat/ChatMiniPoster.png";
 import patientContextVideo from "../../assets/DrC/DrCVision/Chat/PatientContext.mp4?url";
 import patientContextPoster from "../../assets/DrC/DrCVision/Chat/PatientContextPoster.png";
 import addPromptVideo from "../../assets/DrC/DrCVision/Chat/AddPrompt.mp4?url";
 import addPromptPoster from "../../assets/DrC/DrCVision/Chat/AddPromptPoster.png";
-import patientsVideo from "../../assets/DrC/DrCVision/PatientsPage.mp4?url";
-import patientPageVideo from "../../assets/DrC/DrCVision/PatientPage.mp4?url";
+import patientsVideo from "../../assets/DrC/DrCVision/Patients/PatientsPage.mp4?url";
+import patientDisclosureVideo from "../../assets/DrC/DrCVision/Patients/PatientDisclosure.mp4?url";
+import patientDisclosurePoster from "../../assets/DrC/DrCVision/Patients/PatientDisclosurePoster.png";
+import filteringAndSortingVideo from "../../assets/DrC/DrCVision/Patients/FilteringAndSorting.mp4?url";
+import filteringAndSortingPoster from "../../assets/DrC/DrCVision/Patients/FilteringAndSortingPoster.png";
+import tasksAndWorkflowsVideo from "../../assets/DrC/DrCVision/Patient/TasksAndWorkflows.mp4?url";
+import tasksAndWorkflowsPoster from "../../assets/DrC/DrCVision/Patient/TasksAndWorkflowsPoster.png";
+import sectionTemplateVideo from "../../assets/DrC/DrCVision/Patient/SectionTemplate.mp4?url";
+import sectionTemplatePoster from "../../assets/DrC/DrCVision/Patient/SectionTemplatePoster.png";
 import tasksVideo from "../../assets/DrC/DrCVision/Tasks.mp4?url";
+import workflowsVideo from "../../assets/DrC/DrCVision/Workflows/Workflows.mp4?url";
+import followMeVideo from "../../assets/DrC/DrCVision/Workflows/FollowMe.mp4?url";
+import followMePoster from "../../assets/DrC/DrCVision/Workflows/FollowMePoster.png";
+import newWorkflowVideo from "../../assets/DrC/DrCVision/Workflows/NewWorkflow.mp4?url";
+import newWorkflowPoster from "../../assets/DrC/DrCVision/Workflows/NewWorkflowPoster.png";
 import {
   navigationSlides,
   productImages,
@@ -47,13 +67,14 @@ import {
 } from "../dragon-copilot-redesign-media";
 
 <Section>
-  <SectionHeading
-    slot="heading"
-    id="prototype"
-    title="Prototype"
-    label="01 / Prototype"
+  <CaseStudyContents
+    items={[
+      { id: "overview", title: "Overview" },
+      { id: "prototype", title: "Prototype" },
+      { id: "the-product", title: "The product" },
+      { id: "the-process", title: "The process" },
+    ]}
   />
-  <MediaPlaceholder label="[prototype embedded]" />
 </Section>
 
 <Section>
@@ -61,7 +82,7 @@ import {
     slot="heading"
     id="overview"
     title="Overview"
-    label="02 / Overview"
+    label="01 / Overview"
   />
   <div class="flow">
 
@@ -75,49 +96,92 @@ import {
 
     ### Goals
 
-    - Differentiate Dragon Copilot from clinical AI assistant competitors.
-    - Improve on current pain points for a better experience.
-    - Align Dragon Copilot's look and feel with other Copilot products to create
-      familiarity and brand recognition.
+    <IconList items={[
+      {
+        title: "Differentiate Dragon Copilot",
+        description: "Stand out from clinical AI assistant competitors",
+      },
+      {
+        title: "Improve the experience",
+        description: "Address current pain points for a better clinician experience",
+      },
+      {
+        title: "Align with Copilot",
+        description: "Create familiarity and brand recognition through a shared look and feel",
+      },
+    ]} />
 
     ### Pain points
 
-    - Dense and cumbersome UI.
-    - Confusing IA.
-    - Automation is inflexible and cumbersome to manage.
+    <IconList icon="pin" items={[
+      {
+        title: "Dense and cumbersome UI",
+        description: "Important features are buried in drawers and menus",
+      },
+      {
+        title: "Confusing IA",
+        description: "Global and patient-specific features lack a clear separation",
+      },
+      {
+        title: "Inflexible automation",
+        description: "Workflows require manual configuration of every step",
+      },
+    ]} />
 
     ### Opportunities
 
-    #### Opportunities to differentiate
+    <div class="project-grid project-grid--three">
+      <div class="flow">
+        <div class="opportunity-intro">
+          <h4>
+            <InsightPill kind="opportunity" opportunity="differentiate" size="heading">Opportunities to differentiate</InsightPill>
+          </h4>
+          <p><em>Things DrC can do to stand out from the field.</em></p>
+        </div>
 
-    _Things DrC can do to stand out from the field._
+        - Longitudinal workflow insights and summaries
+        - Proactive AI, such as workflow suggestions
 
-    - Longitudinal workflow insights and summaries.
-    - Proactive AI, such as workflow suggestions.
+      </div>
+      <div class="flow">
+        <div class="opportunity-intro">
+          <h4>
+            <InsightPill kind="opportunity" opportunity="enhance" size="heading">Opportunities to enhance</InsightPill>
+          </h4>
+          <p><em>Things DrC can improve to drive clinician satisfaction and parity with competitors.</em></p>
+        </div>
 
-    #### Opportunities to enhance
+        - Better navigation, look and feel
+        - Expanded documentation capabilities
+        - Improved automation experience
+        - More powerful and accessible chat
 
-    _Things DrC can improve to drive clinician satisfaction and parity with competitors._
+      </div>
+      <div class="flow">
+        <div class="opportunity-intro">
+          <h4>
+            <InsightPill kind="opportunity" opportunity="emphasize" size="heading">Opportunities to emphasize</InsightPill>
+          </h4>
+          <p><em>Things DrC already does well and can further emphasize.</em></p>
+        </div>
 
-    - Better navigation, look and feel.
-    - Expanded documentation capabilities.
-    - Improved automation experience.
-    - More powerful and accessible chat.
+        - Dictation power
+        - Documentation customization
 
-    #### Opportunities to emphasize
-
-    _Things DrC already does well and can further emphasize._
-
-    - Dictation power.
-    - Documentation customization.
+      </div>
+    </div>
 
   </div>
-  <nav aria-label="Case study contents">
-    <ul>
-      <li><a href="#the-product">The product</a></li>
-      <li><a href="#the-process">The process</a></li>
-    </ul>
-  </nav>
+</Section>
+
+<Section>
+  <SectionHeading
+    slot="heading"
+    id="prototype"
+    title="Prototype"
+    label="02 / Prototype"
+  />
+  <MediaPlaceholder label="[prototype embedded]" />
 </Section>
 
 <Section>
@@ -136,35 +200,36 @@ import {
   />
   <div class="flow">
 
-    <InsightCard variant="enhancement">
-
-    Chats are shown directly in navigation for easy access.
-
-    <InsightPill slot="pill" kind="pain">Pain point: Low chat discoverability</InsightPill>
-    </InsightCard>
-    <InsightCard variant="enhancement">
-
-    Templates and workflows are brought to the surface.
-
-    <InsightPill slot="pill" kind="pain">Pain points: Confusing IA, High clicks</InsightPill>
-    </InsightCard>
-    <InsightCard variant="enhancement">
-
-    The dictation microphone is separated from the ambient recording button.
-
-    <InsightPill slot="pill" kind="opportunity">Opportunity: Emphasize dictation as a central feature</InsightPill>
-    </InsightCard>
-
     <InsightCard>
 
     Our navigation puts the highest focus on items for the clinician's
     workflow rather than chats, differentiating it from competitors that
     are more AI-chat focused.
 
-    <InsightPill slot="pill" kind="opportunity">Opportunity to differentiate: Holistic workflow support</InsightPill>
+    <InsightPill slot="pill" kind="opportunity" opportunity="differentiate">Holistic workflow support</InsightPill>
     </InsightCard>
 
-    #### Alignment with Microsoft
+    <InsightCard variant="enhancement">
+
+    Chats are shown directly in navigation for easy access.
+
+    <InsightPill slot="pill" kind="pain">Low chat discoverability</InsightPill>
+    </InsightCard>
+    <InsightCard variant="enhancement">
+
+    Templates and workflows are brought to the surface.
+
+    <InsightPill slot="pill" kind="pain">Confusing IA</InsightPill>
+    <InsightPill slot="pill" kind="pain">High clicks</InsightPill>
+    </InsightCard>
+    <InsightCard variant="enhancement">
+
+    The dictation microphone is separated from the ambient recording button.
+
+    <InsightPill slot="pill" kind="opportunity" opportunity="emphasize">Emphasize dictation as a central feature</InsightPill>
+    </InsightCard>
+
+    <InsightCard variant="alignment">
 
     The navigation follows the common pattern in Copilots: a list of page
     navigation items, followed by a list of chats.
@@ -174,8 +239,10 @@ import {
     the patient page, to avoid a double-stack navigation. This pattern was
     also employed in Copilot Studio.
 
+    <ReferenceGallery slot="media" label="Navigation alignment references" images={alignmentImages.navigation} compact />
+    </InsightCard>
+
   </div>
-  <ReferenceGallery label="Navigation alignment references" images={alignmentImages.navigation} />
 </Section>
 
 <Section>
@@ -187,29 +254,35 @@ import {
 
     <ComputerFrame {...productImages.home} />
 
-    <InsightCard variant="enhancement">
-
-    Improves chat discoverability.
-
-    <InsightPill slot="pill" kind="pain">Pain point: Low chat discoverability</InsightPill>
-    </InsightCard>
-    <InsightCard variant="enhancement">
-
-    Decreases cognitive overload on the homepage.
-
-    <InsightPill slot="pill" kind="pain">Pain point: Dense UI</InsightPill>
-    </InsightCard>
-
     <InsightCard>
 
     The homepage is synced to the clinician's schedule and priorities,
     showing a focused set of information that will be important to that
     clinician exactly when they are viewing it.
 
-    <InsightPill slot="pill" kind="opportunity">Opportunity to differentiate: Holistic workflow support</InsightPill>
+    <InsightPill slot="pill" kind="opportunity" opportunity="differentiate">Holistic workflow support</InsightPill>
+    <VideoPreview
+      slot="media"
+      src={homeLinksVideo}
+      poster={homeLinksPoster}
+      label="Homepage links supporting the clinician's schedule and priorities in Dragon Copilot."
+    />
     </InsightCard>
 
-    #### Alignment with Microsoft
+    <InsightCard variant="enhancement">
+
+    Improves chat discoverability.
+
+    <InsightPill slot="pill" kind="pain">Low chat discoverability</InsightPill>
+    </InsightCard>
+    <InsightCard variant="enhancement">
+
+    Decreases cognitive overload on the homepage.
+
+    <InsightPill slot="pill" kind="pain">Dense UI</InsightPill>
+    </InsightCard>
+
+    <InsightCard variant="alignment">
 
     It is common for Microsoft Copilots to have a homepage with a simple
     chat input and suggestions. Given the importance of the clinician
@@ -217,8 +290,10 @@ import {
     typical. A closer match is Copilot Studio, which has actionable
     suggestions that go beyond simple prompts.
 
+    <ReferenceGallery slot="media" label="Homepage alignment references" images={alignmentImages.home} compact />
+    </InsightCard>
+
   </div>
-  <ReferenceGallery label="Homepage alignment references" images={alignmentImages.home} />
 </Section>
 
 <Section>
@@ -237,11 +312,25 @@ import {
       height={1474}
     />
 
+    <InsightCard>
+
+    The differentiator for our chat is the extensive library of prompts,
+    essentially shortcuts for prompting the AI.
+
+    <InsightPill slot="pill" kind="opportunity" opportunity="emphasize">Dictation power</InsightPill>
+    <VideoPreview
+      slot="media"
+      src={addPromptVideo}
+      poster={addPromptPoster}
+      label="Adding a prompt in Dragon Copilot chat."
+    />
+    </InsightCard>
+
     <InsightCard variant="enhancement">
 
     Chat is omnipresent and easily accessible without being distracting.
 
-    <InsightPill slot="pill" kind="pain">Pain point: Chat is hard to discover</InsightPill>
+    <InsightPill slot="pill" kind="pain">Chat is hard to discover</InsightPill>
     <VideoPreview
       slot="media"
       src={chatMiniVideo}
@@ -253,7 +342,7 @@ import {
 
     Context and tools can be added directly in chat, enabling cross-patient chat
 
-    <InsightPill slot="pill" kind="pain">Pain point: Chat is limited</InsightPill>
+    <InsightPill slot="pill" kind="pain">Chat is limited</InsightPill>
     <VideoPreview
       slot="media"
       src={patientContextVideo}
@@ -262,28 +351,16 @@ import {
     />
     </InsightCard>
 
-    <InsightCard>
-
-    The differentiator for our chat is the extensive library of prompts,
-    essentially shortcuts for prompting the AI.
-
-    <InsightPill slot="pill" kind="opportunity">Opportunity to emphasize: Dictation power</InsightPill>
-    <VideoPreview
-      slot="media"
-      src={addPromptVideo}
-      poster={addPromptPoster}
-      label="Adding a prompt in Dragon Copilot chat."
-    />
-    </InsightCard>
-
-    #### Alignment with Microsoft
+    <InsightCard variant="alignment">
 
     Many other Microsoft products, including Outlook, SharePoint, and
     OneDrive, have a chat button that serves as a quick entry point on
     hover. This would hopefully create an instantly recognizable pattern.
 
+    <ReferenceGallery slot="media" label="Chat alignment references" images={alignmentImages.chat} compact />
+    </InsightCard>
+
   </div>
-  <ReferenceGallery label="Chat alignment references" images={alignmentImages.chat} />
 </Section>
 
 <Section>
@@ -307,38 +384,59 @@ import {
       height={1474}
     />
 
-    <InsightCard variant="enhancement">
-
-    Reduced cognitive overload by using progressive disclosure: secondary
-      controls and information surface on focus or hover, while tertiary
-      information stays behind a dropdown.
-
-    <InsightPill slot="pill" kind="pain">Pain point: Dense and cumbersome UI</InsightPill>
-    </InsightCard>
-    <InsightCard variant="enhancement">
-
-    Enhanced filter and sort capabilities allow quicker navigation of the list.
-
-    <InsightPill slot="pill" kind="pain">Pain point: Dense and cumbersome UI</InsightPill>
-    </InsightCard>
-
     <InsightCard>
 
     The "needs attention" view is a feature unique to this vision, letting
     the clinician quickly get to the patients they need to focus on most
     at a given moment.
 
-    <InsightPill slot="pill" kind="opportunity">Opportunity to differentiate: Holistic workflow support</InsightPill>
+    <InsightPill slot="pill" kind="opportunity" opportunity="differentiate">Holistic workflow support</InsightPill>
+    <ReferenceGallery
+      slot="media"
+      label="Dragon Copilot needs-attention view"
+      images={[productImages.needsAttention]}
+      showTitle={false}
+      framed
+    />
     </InsightCard>
 
-    #### Alignment with Microsoft
+    <InsightCard variant="enhancement">
+
+    Reduced cognitive overload by using progressive disclosure: secondary
+      controls and information surface on focus or hover, while tertiary
+      information stays behind a dropdown.
+
+    <InsightPill slot="pill" kind="pain">Dense and cumbersome UI</InsightPill>
+    <VideoPreview
+      slot="media"
+      src={patientDisclosureVideo}
+      poster={patientDisclosurePoster}
+      label="Progressive disclosure of patient list controls and information."
+    />
+    </InsightCard>
+    <InsightCard variant="enhancement">
+
+    Enhanced filter and sort capabilities allow quicker navigation of the list.
+
+    <InsightPill slot="pill" kind="pain">Dense and cumbersome UI</InsightPill>
+    <VideoPreview
+      slot="media"
+      src={filteringAndSortingVideo}
+      poster={filteringAndSortingPoster}
+      label="Filtering and sorting the Dragon Copilot patient list."
+    />
+    </InsightCard>
+
+    <InsightCard variant="alignment">
 
     The patient list emulates the common look and feel of lists within
     Copilot, such as chats, with the goal of creating familiarity with
     navigating the interface.
 
+    <ReferenceGallery slot="media" label="Patient list alignment references" images={alignmentImages.patients} compact />
+    </InsightCard>
+
   </div>
-  <ReferenceGallery label="Patient list alignment references" images={alignmentImages.patients} />
 </Section>
 
 <Section>
@@ -351,30 +449,7 @@ import {
     showcasing any type of information the clinician might need at the
     click of a cursor.
 
-    <ComputerFrame
-      type="video"
-      src={patientPageVideo}
-      alt="Dragon Copilot individual patient page with patient-specific information and workflow tools."
-      width={2494}
-      height={1476}
-    />
-
-    <InsightCard variant="enhancement">
-
-    A consolidated navigation presents all patient content in one place.
-
-    </InsightCard>
-    <InsightCard variant="enhancement">
-
-    Added documentation capabilities, including context.
-
-    <InsightPill slot="pill" kind="opportunity">Opportunity: Expanded documentation capabilities</InsightPill>
-    </InsightCard>
-    <InsightCard variant="enhancement">
-
-    Added features such as tasks and workflows.
-
-    </InsightCard>
+    <ComputerFrame {...productImages.patientPage} />
 
     <InsightCard>
 
@@ -382,7 +457,7 @@ import {
     top, helping the clinician quickly understand context and plan for
     the visit.
 
-    <InsightPill slot="pill" kind="opportunity">Opportunity to differentiate: Holistic workflow support</InsightPill>
+    <InsightPill slot="pill" kind="opportunity" opportunity="differentiate">Holistic workflow support</InsightPill>
     </InsightCard>
 
     <InsightCard>
@@ -398,6 +473,36 @@ import {
       showTitle={false}
     />
 
+    </InsightCard>
+
+    <InsightCard variant="enhancement">
+
+    A consolidated navigation presents all patient content in one place.
+
+    </InsightCard>
+    <InsightCard variant="enhancement">
+
+    Added documentation capabilities, including context.
+
+    <InsightPill slot="pill" kind="opportunity" opportunity="enhance">Expanded documentation capabilities</InsightPill>
+    <ReferenceGallery
+      slot="media"
+      label="Dragon Copilot patient documentation context"
+      images={[productImages.patientContext]}
+      showTitle={false}
+      framed
+    />
+    </InsightCard>
+    <InsightCard variant="enhancement">
+
+    Added features such as tasks and workflows.
+
+    <VideoPreview
+      slot="media"
+      src={tasksAndWorkflowsVideo}
+      poster={tasksAndWorkflowsPoster}
+      label="Tasks and workflows on the Dragon Copilot patient page."
+    />
     </InsightCard>
 
   </div>
@@ -420,25 +525,28 @@ import {
       height={1474}
     />
 
+    <InsightCard>
+
+    AI proactively suggests tasks that are relevant, specific, and important.
+
+    <InsightPill slot="pill" kind="opportunity" opportunity="differentiate">Proactive AI</InsightPill>
+    </InsightCard>
+
     <InsightCard variant="enhancement">
 
     Tasks help bolster Dragon Copilot's workflow support while establishing
     parity with competitors.
 
     </InsightCard>
-    <InsightCard>
 
-    AI proactively suggests tasks that are relevant, specific, and important.
-
-    <InsightPill slot="pill" kind="opportunity">Opportunity to differentiate: Proactive AI</InsightPill>
-    </InsightCard>
-
-    #### Alignment with Microsoft
+    <InsightCard variant="alignment">
 
     Followed typical list-page layout and functionality.
 
+    <ReferenceGallery slot="media" label="Tasks alignment references" images={alignmentImages.tasks} compact />
+    </InsightCard>
+
   </div>
-  <ReferenceGallery label="Tasks alignment references" images={alignmentImages.tasks} />
 </Section>
 
 <Section>
@@ -452,31 +560,33 @@ import {
     rather than explaining the instructions in detail every time.
 
     <ComputerFrame {...productImages.library} />
-    <MediaPlaceholder label="Video of adding prompts from the input" />
-
-    <InsightCard variant="enhancement">
-
-    Library becomes a central feature, with higher discoverability and
-    fewer clicks to access.
-
-    <InsightPill slot="pill" kind="pain">Pain points: Confusing IA, High clicks</InsightPill>
-    </InsightCard>
 
     <InsightCard>
 
     The differentiator here is the extensive library provided by Dragon
     Copilot out of the box, which is unmatched across the industry.
 
-    <InsightPill slot="pill" kind="opportunity">Opportunity to emphasize: Dictation power</InsightPill>
+    <InsightPill slot="pill" kind="opportunity" opportunity="emphasize">Dictation power</InsightPill>
     </InsightCard>
 
-    #### Alignment with Microsoft
+    <InsightCard variant="enhancement">
+
+    Library becomes a central feature, with higher discoverability and
+    fewer clicks to access.
+
+    <InsightPill slot="pill" kind="pain">Confusing IA</InsightPill>
+    <InsightPill slot="pill" kind="pain">High clicks</InsightPill>
+    </InsightCard>
+
+    <InsightCard variant="alignment">
 
     The library uses the same layout as the Copilot library, creating a
     recognizable experience.
 
+    <ReferenceGallery slot="media" label="Library alignment references" images={alignmentImages.library} compact />
+    </InsightCard>
+
   </div>
-  <ReferenceGallery label="Library alignment references" images={alignmentImages.library} />
 </Section>
 
 <Section>
@@ -487,15 +597,6 @@ import {
     times, using the same customized format.
 
     <ComputerFrame {...productImages.templates} />
-    <MediaPlaceholder label="Video or image of applying a section template to a section" />
-
-    <InsightCard variant="enhancement">
-
-    Bringing templates to their own page opens up the UI and allows for
-    a more focused viewing and editing experience.
-
-    <InsightPill slot="pill" kind="pain">Pain point: Dense and cumbersome UI</InsightPill>
-    </InsightCard>
 
     <InsightCard>
 
@@ -503,12 +604,28 @@ import {
     customization with the lowest effort. These can be applied directly
     within the note, to specific sections.
 
-    <InsightPill slot="pill" kind="opportunity">Opportunity to emphasize: Documentation customization</InsightPill>
+    <InsightPill slot="pill" kind="opportunity" opportunity="emphasize">Documentation customization</InsightPill>
+    <VideoPreview
+      slot="media"
+      src={sectionTemplateVideo}
+      poster={sectionTemplatePoster}
+      label="Applying a section template to a note in Dragon Copilot."
+    />
     </InsightCard>
 
-    #### Alignment with Microsoft
+    <InsightCard variant="enhancement">
+
+    Bringing templates to their own page opens up the UI and allows for
+    a more focused viewing and editing experience.
+
+    <InsightPill slot="pill" kind="pain">Dense and cumbersome UI</InsightPill>
+    </InsightCard>
+
+    <InsightCard variant="alignment">
 
     Followed typical list-page layout and functionality found in Copilot.
+
+    </InsightCard>
 
   </div>
 </Section>
@@ -520,16 +637,13 @@ import {
     Workflows are used by clinicians to automate task sequences frequently
     employed in their day-to-day workflow.
 
-    <MediaPlaceholder label="[Video: New workflow, running workflow]" />
-
-    <InsightCard variant="enhancement">
-
-    Natural-language workflow building allows the clinician to describe
-    what they want the workflow to do, only digging into specific steps
-    if they desire.
-
-    <InsightPill slot="pill" kind="pain">Pain point: Automation is inflexible and cumbersome to manage</InsightPill>
-    </InsightCard>
+    <ComputerFrame
+      type="video"
+      src={workflowsVideo}
+      alt="Creating and running workflows in Dragon Copilot."
+      width={2494}
+      height={1474}
+    />
 
     <InsightCard>
 
@@ -538,13 +652,38 @@ import {
     completing the task themselves while the computer watches and
     subsequently generates an automation based on what was done.
 
+    <VideoPreview
+      slot="media"
+      src={followMeVideo}
+      poster={followMePoster}
+      label="Building a Dragon Copilot workflow by demonstrating the task in Follow me mode."
+    />
+
     </InsightCard>
-    #### Alignment with Microsoft
+
+    <InsightCard variant="enhancement">
+
+    Natural-language workflow building allows the clinician to describe
+    what they want the workflow to do, only digging into specific steps
+    if they desire.
+
+    <InsightPill slot="pill" kind="pain">Automation is inflexible and cumbersome to manage</InsightPill>
+    <VideoPreview
+      slot="media"
+      src={newWorkflowVideo}
+      poster={newWorkflowPoster}
+      label="Creating a Dragon Copilot workflow with natural-language instructions."
+    />
+    </InsightCard>
+
+    <InsightCard variant="alignment">
 
     Modeled after Copilot's design for Automations.
 
+    <ReferenceGallery slot="media" label="Workflow alignment references" images={alignmentImages.workflows} compact />
+    </InsightCard>
+
   </div>
-  <ReferenceGallery label="Workflow alignment references" images={alignmentImages.workflows} />
 </Section>
 
 <Section>
@@ -617,8 +756,8 @@ import {
   <InsightCard variant="opportunity">
     <p><strong>Opportunities to improve</strong></p>
     <ul>
-      <li>Introduce global navigation to bring important features to the surface.</li>
-      <li>Utilize progressive disclosure to prevent cognitive overload.</li>
+      <li>Introduce global navigation to bring important features to the surface</li>
+      <li>Utilize progressive disclosure to prevent cognitive overload</li>
     </ul>
   </InsightCard>
 </Section>
@@ -689,8 +828,8 @@ import {
   <InsightCard variant="opportunity">
     <p><strong>Opportunities to improve</strong></p>
     <ul>
-      <li>Consolidate global and patient-specific features into separate navigations.</li>
-      <li>More flexibility in UI: elements appear at the time and place of most relevance.</li>
+      <li>Consolidate global and patient-specific features into separate navigations</li>
+      <li>More flexibility in UI: elements appear at the time and place of most relevance</li>
     </ul>
   </InsightCard>
 </Section>
@@ -717,7 +856,7 @@ import {
   <InsightCard variant="opportunity">
     <p><strong>Opportunities to improve</strong></p>
     <ul>
-      <li>Add natural-language capabilities for workflows.</li>
+      <li>Add natural-language capabilities for workflows</li>
     </ul>
   </InsightCard>
 </Section>
@@ -757,8 +896,8 @@ import {
 
     #### Areas of opportunity
 
-    - Predictive, proactive AI.
-    - Holistic workflow support.
+    - Predictive, proactive AI
+    - Holistic workflow support
 
     Overall, I found that where other products lacked, and therefore
     where an opportunity to differentiate was present for Dragon Copilot,

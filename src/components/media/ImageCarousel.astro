@@ -7,6 +7,7 @@ interface Props {
   id: string;
   label: string;
   framed?: boolean;
+  overlay?: boolean;
   slides: readonly {
     src: ImageMetadata;
     alt: string;
@@ -14,13 +15,14 @@ interface Props {
   }[];
 }
 
-const { id, label, slides, framed = false } = Astro.props;
+const { id, label, slides, framed = false, overlay = false } = Astro.props;
 if (slides.length === 0) {
   throw new Error(`Image carousel "${label}" requires at least one slide.`);
 }
 ---
 
 <image-carousel
+  class:list={{ "carousel--overlay": overlay }}
   role="region"
   aria-roledescription="carousel"
   aria-label={label}
@@ -75,9 +77,14 @@ if (slides.length === 0) {
 
 <style>
   image-carousel {
+    --color-secondary: var(--color-sand-dark);
+    --color-focus: var(--color-sand-dark);
+    --focus-ring: 2px solid var(--color-focus);
+
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     min-width: 0;
+    color: var(--color-sand-dark);
   }
   image-carousel.has-controls {
     grid-template-columns: var(--space-12) minmax(0, 1fr) var(--space-12);
@@ -122,7 +129,7 @@ if (slides.length === 0) {
     padding: var(--space-1);
     border: none;
     background-color: transparent;
-    color: var(--color-utility-blue);
+    color: inherit;
     transition: var(--transition-color);
     cursor: pointer;
   }
@@ -140,12 +147,7 @@ if (slides.length === 0) {
     transform: scaleX(-1);
   }
   button:disabled {
-    color: var(--color-border);
     cursor: default;
-  }
-  button:not(:disabled):hover,
-  button:not(:disabled):focus-visible {
-    color: var(--color-utility-blue-complement);
   }
   .carousel-status {
     position: absolute;
@@ -154,6 +156,22 @@ if (slides.length === 0) {
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+  .carousel--overlay .carousel-slide :global(img) {
+    height: calc(100svh - var(--space-32));
+    object-fit: contain;
+  }
+  .carousel--overlay .carousel-track {
+    outline-color: var(--overlay-close-ink);
+  }
+  .carousel--overlay button,
+  .carousel--overlay button:not(:disabled):hover,
+  .carousel--overlay button:not(:disabled):focus-visible {
+    color: var(--overlay-close-ink);
+    outline-color: var(--overlay-close-ink);
+  }
+  .carousel--overlay button:disabled {
+    visibility: hidden;
   }
 </style>
 
@@ -179,8 +197,16 @@ if (slides.length === 0) {
             : nearest,
         0,
       );
+      const activeControl =
+        this.querySelector<HTMLButtonElement>("button:focus");
       previous.disabled = this.current === 0;
       next.disabled = this.current === slides.length - 1;
+      if (
+        this.classList.contains("carousel--overlay") &&
+        activeControl?.disabled
+      ) {
+        track.focus({ preventScroll: true });
+      }
       const message = `${this.current + 1} of ${slides.length}`;
       if (status.textContent !== message) status.textContent = message;
     };

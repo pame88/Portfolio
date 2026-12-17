@@ -129,12 +129,26 @@ button {
 .flow > :is(h2, h3, h4):not(:first-child) {
   margin-block-start: var(--space-12);
 }
+.flow > h3 + .project-grid--three {
+  margin-block-start: var(--space-12);
+}
+.opportunity-intro {
+  color: var(--color-grass-dark);
+}
+.opportunity-intro > h4 + p {
+  margin-block-start: var(--space-2);
+}
 .flow > :is(.feature-heading, .case-heading),
 .flow > .feature-highlight {
   margin-block-start: var(--space-callout);
 }
 .flow > .case-heading--chapter {
   margin-block-start: var(--space-chapter);
+}
+.flow
+  > :is(.feature-heading, .case-heading:not(.case-heading--chapter))
+  + :is(h2, h3, h4):not(.feature-heading, .case-heading) {
+  margin-block-start: 0;
 }
 .feature-copy > .feature-heading:first-child {
   margin-block-start: 0;
@@ -173,8 +187,15 @@ button {
 .rule {
   border-top: var(--border-rule);
 }
-.hero-media {
-  margin-block-start: var(--space-12);
+.project-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: center;
+}
+.project-copy,
+.project-hero > .hero-media {
+  min-width: 0;
 }
 
 .pill-list {
@@ -189,7 +210,7 @@ button {
   padding: var(--space-1) var(--space-3);
   border: var(--border-rule);
   border-radius: var(--radius-pill);
-  background-color: var(--color-surface);
+  background-color: var(--pair-surface);
   overflow-wrap: anywhere;
 }
 
@@ -227,8 +248,8 @@ button {
   .project-intro {
     --section-space: var(--space-8);
   }
-  .project-intro .hero-media {
-    margin-block-start: var(--space-8);
+  .project-hero--media {
+    grid-template-columns: repeat(var(--grid-columns-double), minmax(0, 1fr));
   }
   .project-intro .hero-media .media img {
     width: auto;
